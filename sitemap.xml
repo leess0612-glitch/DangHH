@@ -909,6 +909,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://danghh.com/reviews/area/%EC%9D%B8%EC%B2%9C-%EC%97%B0%EC%88%98%EA%B5%AC/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://danghh.com/reviews/area/%EC%84%9C%EC%9A%B8-%EA%B8%88%EC%B2%9C%EA%B5%AC/</loc>
     <lastmod>2026-10-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -953,12 +959,6 @@
   <url>
     <loc>https://danghh.com/reviews/area/%EC%A0%84%EB%B6%81-%EA%B5%B0%EC%82%B0%EC%8B%9C/</loc>
     <lastmod>2026-07-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://danghh.com/reviews/area/%EC%9D%B8%EC%B2%9C-%EC%97%B0%EC%88%98%EA%B5%AC/</loc>
-    <lastmod>2025-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1312,7 +1312,7 @@
   </url>
   <url>
     <loc>https://danghh.com/reviews/area/%EC%9D%B8%EC%B2%9C/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1426,7 +1426,7 @@
   </url>
   <url>
     <loc>https://danghh.com/reviews/brand/SK%EB%A7%A4%EC%A7%81/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1618,7 +1618,7 @@
   </url>
   <url>
     <loc>https://danghh.com/reviews/product/sk-jac115/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1639,6 +1639,12 @@
     <lastmod>2026-08-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://danghh.com/reviews/156407/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://danghh.com/reviews/156403/</loc>
