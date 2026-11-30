@@ -186,7 +186,7 @@
      발바닥 부품은 거의 모든 화면이 부르므로, 여기서 AI 상담 부품(dh-aichat.js)을 같이 불러옵니다.
      화면에 이미 dh-aichat.js 줄이 있으면 그 줄이 그대로 쓰이고(두 번 뜨지 않음), 다른 화면 안에 끼워진 화면(iframe)에서는 띄우지 않습니다.
      AI 상담 판을 올릴 때는 아래 AI판 숫자도 같이 올립니다. */
-  var AI판 = '10';
+  var AI판 = '11';
   var 나 = document.currentScript && document.currentScript.src;
   function AI상담붙이기() {
     try {

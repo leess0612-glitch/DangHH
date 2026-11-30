@@ -451,7 +451,8 @@
   function 보임(el) {
     if (!el) return false;
     var cs = getComputedStyle(el);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
+    /* 글 화면 부품은 발바닥 근처에서 상자·「+」를 투명하게(.dhf-off) 잠깐 감춥니다 — 그때도 자리는 그대로 둡니다(검수 1회 ①) */
+    if (cs.display === 'none' || cs.visibility === 'hidden' || (cs.opacity === '0' && !el.classList.contains('dhf-off'))) return false;
     var r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
   }
@@ -494,7 +495,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && 뭉치.classList.contains('open')) { 접기(); 더하기.focus(); } });
     뭉치.접기 = 접기;
   }
-  var 지난자리 = '';
+  var 지난자리 = '', 동그라미열쇠 = '', 동그라미보임 = false;
   function 자리정하기() {
     var 뿌리칸 = document.documentElement, 자리 = 'fab';
     var 상자 = document.querySelector('.consult-panel'), 글상자 = document.querySelector('.dhf-box'), 글더하기 = document.querySelector('.dhf-fab'), 동그라미 = document.querySelector('.floating-btns');
@@ -502,11 +503,16 @@
     else if (글상자 && 보임(글상자)) { 상자단추(글상자, 'dhf-b'); 자리 = 'box'; }
     else if (글더하기 && 보임(글더하기)) { var 목록 = 글더하기.querySelector('.dhf-menu'); if (목록) { 상자단추(목록, 'dhf-b'); 자리 = 'menu'; } }
     else if (동그라미 && 동그라미.querySelector('a')) {
-      /* 내가 숨긴 상태에서는 원래 보이는지 알 수 없어 잠깐 숨김을 풀고 잽니다(그리기 전이라 화면에 깜빡이지 않음) */
-      var 옛 = 뿌리칸.getAttribute('data-dhai-mode'); 뿌리칸.removeAttribute('data-dhai-mode');
-      var 원래보임 = 보임(동그라미);
-      if (옛) 뿌리칸.setAttribute('data-dhai-mode', 옛);
-      if (원래보임) { if (!뭉치) 뭉치만들기(동그라미); 자리 = 'stack'; }
+      /* 내가 숨긴 상태에서는 원래 보이는지 알 수 없어 잠깐 숨김을 풀고 잽니다(그리기 전이라 화면에 깜빡이지 않음).
+         배치를 다시 계산하게 하는 일이라 화면 폭이나 아래 띠 상태가 바뀔 때만 다시 잽니다(검수 1회 ⑤) */
+      var 띠 = document.querySelector('.mobile-cta-bar'), 열쇠 = window.innerWidth + '|' + window.innerHeight + '|' + (띠 ? 띠.className : '') + '|' + document.body.className;
+      if (열쇠 !== 동그라미열쇠) {
+        var 옛 = 뿌리칸.getAttribute('data-dhai-mode'); 뿌리칸.removeAttribute('data-dhai-mode');
+        동그라미보임 = 보임(동그라미);
+        if (옛) 뿌리칸.setAttribute('data-dhai-mode', 옛);
+        동그라미열쇠 = 열쇠;
+      }
+      if (동그라미보임) { if (!뭉치) 뭉치만들기(동그라미); 자리 = 'stack'; }
     }
     if (자리 !== 'stack' && 뭉치 && 뭉치.접기) 뭉치.접기();
     if (자리 !== 지난자리) { 뿌리칸.setAttribute('data-dhai-mode', 자리); 지난자리 = 자리; }
@@ -550,9 +556,12 @@
       판.style.removeProperty('--dhai-top'); 판.style.removeProperty('--dhai-h');
     }
   }
-  var 앞초점 = null;
+  var 앞초점 = null, 기록넣음 = false;
+  /* 휴대폰 「뒤로」 = 창 닫기(신청창과 같은 방식, 검수 1회 ③) */
+  window.addEventListener('popstate', function () { if (기록넣음 && 판 && !판.hidden) { 기록넣음 = false; 닫기(true); } else 기록넣음 = false; });
   function 열기() {
     앞초점 = document.activeElement;
+    try { if (!기록넣음) { history.pushState({ dhai: 1 }, ''); 기록넣음 = true; } } catch (e) { }
     판.hidden = false; 가림.hidden = false; 단추.hidden = true; document.documentElement.classList.add('dhai-open');
     높이맞추기();
     if (보이는곳) { 보이는곳.addEventListener('resize', 높이맞추기); 보이는곳.addEventListener('scroll', 높이맞추기); }
@@ -560,14 +569,24 @@
     표장치().catch(function () { /* 보낼 때 다시 시도 */ });
     if (window.matchMedia('(min-width:641px)').matches) 입력.focus({ preventScroll: true });
     else 판.querySelector('[data-dhai-close]').focus({ preventScroll: true });
-    document.documentElement.style.overflow = 'hidden';
+    /* 화면 고정은 휴대폰만 — 컴퓨터는 스크롤 막대가 사라지며 화면이 옆으로 밀려서(검수 1회 ④) */
+    if (window.matchMedia('(max-width:640px)').matches) document.documentElement.style.overflow = 'hidden';
     통계('ai_chat_open');
   }
-  function 닫기() {
+  function 닫기(기록그대로) {
+    if (판.hidden) return;
     판.hidden = true; 가림.hidden = true; 단추.hidden = false; document.documentElement.classList.remove('dhai-open');
     if (보이는곳) { 보이는곳.removeEventListener('resize', 높이맞추기); 보이는곳.removeEventListener('scroll', 높이맞추기); }
     document.documentElement.style.overflow = '';
-    if (앞초점 === 단추) { try { 단추.focus({ preventScroll: true }); } catch (e) { } }
+    /* 뒤로 단추가 아닌 닫기(X·Esc·바깥)는 넣어 둔 기록 한 칸을 되돌립니다. 신청으로 넘어갈 때는 신청창이 기록을 쓰므로 그대로 둡니다 */
+    if (기록넣음 && 기록그대로 !== true) { 기록넣음 = false; try { history.back(); } catch (e) { } }
+    /* 연 자리로 초점을 돌려줍니다 — 「+」 목록 안에서 열었으면 접힌 뒤라 「+」로(검수 1회 ②) */
+    try {
+      var 갈곳 = 앞초점;
+      if (갈곳 && 뭉치 && 뭉치.contains(갈곳)) 갈곳 = 뭉치.querySelector('.dhai-plus');
+      if (갈곳 && 갈곳 !== document.body && document.body.contains(갈곳) && 갈곳.getClientRects().length > 0) 갈곳.focus({ preventScroll: true });
+      else if (!단추.hidden && getComputedStyle(단추).display !== 'none') 단추.focus({ preventScroll: true });
+    } catch (e) { }
   }
   function 통계(이름, 덧) {
     try { if (window.gtag) window.gtag('event', 이름, 덧 || {}); } catch (e) { /* 무시 */ }
@@ -580,12 +599,12 @@
       /* 신청창 대신 화면 안에 신청 칸(#apply)이 있는 화면(렌탈 첫 화면 등) — 그리로 내려가 요청사항을 채웁니다 */
       var 칸자리 = document.getElementById('apply');
       if (!칸자리) { location.href = 'tel:' + 전화; return; }
-      닫기();
+      닫기(true);
       (document.getElementById('formContent') || 칸자리).scrollIntoView({ behavior: 'smooth', block: 'start' });   /* 신청 칸(이름 칸)부터 보이게 */
       요청사항채우기(품목글);
       return;
     }
-    닫기();
+    닫기(true);
     window.신청창열기();
     /* 렌탈 칸은 누를 때마다 켜졌다 꺼지므로(11/6 재검수) 꺼져 있을 때만 켭니다. 정수기 화면은 인터넷 칸이 켜져 있으면 끕니다(메인은 그대로) */
     try {
