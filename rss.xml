@@ -6,7 +6,35 @@
 <atom:link href="https://danghh.com/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷·TV 가입 현금 사은품과 정수기·가전 렌탈 요금 비교, 당현함</description>
 <language>ko</language>
-<lastBuildDate>Sun, 29 Nov 2026 00:00:00 +0900</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0900</lastBuildDate>
+<item>
+<title>인터넷 가입·정수기·가전렌탈 가이드 | 당현함</title>
+<link>https://danghh.com/guide/</link>
+<guid isPermaLink="true">https://danghh.com/guide/</guid>
+<pubDate>Mon, 30 Nov 2026 00:00:00 +0900</pubDate>
+<description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
+</item>
+<item>
+<title>정수기 렌탈 사은품, 많이 주는 곳은 가격 비교부터 | 당현함</title>
+<link>https://danghh.com/guide/water-rental-gift-guide/</link>
+<guid isPermaLink="true">https://danghh.com/guide/water-rental-gift-guide/</guid>
+<pubDate>Mon, 30 Nov 2026 00:00:00 +0900</pubDate>
+<description>정수기 렌탈 사은품을 누가 주는지, 해지하면 돌려줘야 하는지 브랜드 약관으로 견주고, 사은품 많은 곳을 정수기 렌탈 가격 비교로 따지는 계산법과 신청 전 확인 순서를 담았습니다.</description>
+</item>
+<item>
+<title>인터넷 가입 사은품 받는 법과 계약 전에 확인할 것 | 당현함</title>
+<link>https://danghh.com/guide/internet-gift-guide/</link>
+<guid isPermaLink="true">https://danghh.com/guide/internet-gift-guide/</guid>
+<pubDate>Mon, 30 Nov 2026 00:00:00 +0900</pubDate>
+<description>인터넷 가입 사은품을 주는 이유, 금액이 달라지는 조건과 통신사별 지급표, 현금 사은품 지급일, 해지 때 반환, 미지급 때 대처와 정부 경품 기준을 공식 자료로 설명합니다.</description>
+</item>
+<item>
+<title>설치 후기 게시판 | 인터넷·정수기 고객 후기 | 당현함</title>
+<link>https://danghh.com/reviews/</link>
+<guid isPermaLink="true">https://danghh.com/reviews/</guid>
+<pubDate>Mon, 30 Nov 2026 00:00:00 +0900</pubDate>
+<description>당현함 고객이 남긴 인터넷·TV 가입, 정수기·가전 렌탈 설치 후기 모음입니다. 지역별·브랜드별로 실제 설치 사진과 후기를 볼 수 있습니다.</description>
+</item>
 <item>
 <title>당현함 | 인터넷 가입 사은품 많이 주는 곳 비교사이트, 현금지원금 당일입금 | 인터넷·티비 설치 신청 변경 SKT SK KT LG U플러스 | 정수기렌탈</title>
 <link>https://danghh.com/</link>
@@ -15,25 +43,11 @@
 <description>약정 끝난 인터넷·TV·정수기 그대로 두면 최대 132만원을 버리는 겁니다. 전체 통신사 비교로 내 지원금을 무료로 확인하세요. ☎ 1600-4670</description>
 </item>
 <item>
-<title>인터넷 가입·정수기·가전렌탈 가이드 | 당현함</title>
-<link>https://danghh.com/guide/</link>
-<guid isPermaLink="true">https://danghh.com/guide/</guid>
-<pubDate>Sun, 29 Nov 2026 00:00:00 +0900</pubDate>
-<description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
-</item>
-<item>
 <title>TV렌탈, 구독으로 들이면 사는 것보다 나을까요? | 당현함</title>
 <link>https://danghh.com/guide/tv-rental-choice/</link>
 <guid isPermaLink="true">https://danghh.com/guide/tv-rental-choice/</guid>
 <pubDate>Sun, 29 Nov 2026 00:00:00 +0900</pubDate>
 <description>TV렌탈과 구매를 무상 A/S 기간, TV구독 약정·소유권, 관리 방식, 중도 해지 위약금·회수비, 벽걸이·이전 설치로 비교합니다. LG전자·삼성전자 TV 구독 공식 안내 기준 계산법을 담았습니다.</description>
-</item>
-<item>
-<title>설치 후기 게시판 | 인터넷·정수기 고객 후기 | 당현함</title>
-<link>https://danghh.com/reviews/</link>
-<guid isPermaLink="true">https://danghh.com/reviews/</guid>
-<pubDate>Sun, 29 Nov 2026 00:00:00 +0900</pubDate>
-<description>당현함 고객이 남긴 인터넷·TV 가입, 정수기·가전 렌탈 설치 후기 모음입니다. 지역별·브랜드별로 실제 설치 사진과 후기를 볼 수 있습니다.</description>
 </item>
 <item>
 <title>인천 연수 인터넷 설치·가입, 정수기 렌탈 후기 9건 | 당현함</title>
@@ -321,13 +335,6 @@
 <guid isPermaLink="true">https://danghh.com/guide/internet-signup-steps/</guid>
 <pubDate>Sat, 21 Nov 2026 00:00:00 +0900</pubDate>
 <description>인터넷 가입 방법을 신청부터 설치·개통까지 6단계로 설명합니다. 가입 전에 정할 것, 필요한 서류, 통신사별 인터넷 설치비와 설치 시간, 첫 청구서 확인까지 담았습니다.</description>
-</item>
-<item>
-<title>인터넷 가입 사은품 받는 법과 계약 전에 확인할 것 | 당현함</title>
-<link>https://danghh.com/guide/internet-gift-guide/</link>
-<guid isPermaLink="true">https://danghh.com/guide/internet-gift-guide/</guid>
-<pubDate>Sat, 21 Nov 2026 00:00:00 +0900</pubDate>
-<description>인터넷 가입 사은품을 주는 이유, 금액이 달라지는 조건과 통신사별 지급표, 현금 사은품 지급일, 해지 때 반환, 미지급 때 대처와 정부 경품 기준을 공식 자료로 설명합니다.</description>
 </item>
 <item>
 <title>울산 인터넷 설치·가입, 정수기 렌탈 후기 40건 | 당현함</title>
