@@ -400,9 +400,15 @@
   <!-- 가이드 글 시작 (당현함가이드/build.py 가 고침, 손으로 고치지 말 것) -->
   <url>
     <loc>https://danghh.com/guide/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://danghh.com/guide/water-rental-gift-guide/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://danghh.com/guide/tv-rental-choice/</loc>
@@ -562,7 +568,7 @@
   </url>
   <url>
     <loc>https://danghh.com/guide/internet-gift-guide/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
