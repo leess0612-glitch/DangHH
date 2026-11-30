@@ -571,8 +571,10 @@
   }
   window.addEventListener('popstate', function () {
     if (내가뒤로) return 되돌림끝();
-    if (판 && !판.hidden && !내칸()) 닫기(true);
+    if (판 && !판.hidden && !내칸()) { 닫기(true); try { history.scrollRestoration = 'auto'; } catch (e) { } }
   });
+  /* 4) 다른 화면에 갔다가 저장본으로 되살아난 화면: 창은 열려 있는데 내 칸이 없으면 닫습니다(검수 3회 ④) */
+  window.addEventListener('pageshow', function (e) { if (e.persisted && 판 && !판.hidden && !내칸()) 닫기(true); });
   function 열기() {
     앞초점 = document.activeElement;
     try {
@@ -582,6 +584,8 @@
       if (메뉴 && 메뉴.classList.contains('open') && typeof window.closeMobileMenu === 'function') window.closeMobileMenu(true);
       if (메뉴칸) history.replaceState({ dhai: 1 }, '');
       else if (!내칸()) history.pushState({ dhai: 1 }, '');
+      /* 창이 열린 동안 「뒤로」로 닫아도 브라우저가 스크롤을 옛 자리로 돌리지 않게(검수 3회 ③) */
+      history.scrollRestoration = 'manual';
     } catch (e) { }
     판.hidden = false; 가림.hidden = false; 단추.hidden = true; document.documentElement.classList.add('dhai-open');
     높이맞추기();
@@ -604,8 +608,16 @@
       내가뒤로 = true; 되돌림뒤 = 그다음 || null; 지킬스크롤 = window.pageYOffset || 0;
       try { history.scrollRestoration = 'manual'; } catch (e) { }
       try { history.back(); } catch (e) { }
-      되돌림시계 = setTimeout(되돌림끝, 400);   /* 신호가 안 오는 브라우저 대비 */
-    } else if (그다음) 그다음();
+      되돌림시계 = setTimeout(function 대비(n) { n = n || 0;
+        if (!내가뒤로) return;
+        /* 느린 휴대폰: 아직 되돌림이 안 끝났으면(지금 칸이 내 칸) 조금 더 기다립니다(검수 3회 ①) */
+        if (내칸() && n < 4) { 되돌림시계 = setTimeout(function () { 대비(n + 1); }, 300); return; }
+        되돌림끝();
+      }, 400);   /* 신호가 안 오는 브라우저 대비 */
+    } else {
+      try { history.scrollRestoration = 'auto'; } catch (e) { }
+      if (그다음) 그다음();
+    }
     /* 연 자리로 초점을 돌려줍니다 — 「+」 목록 안에서 열었으면 접힌 뒤라 「+」로(검수 1회 ②) */
     try {
       var 갈곳 = 앞초점;
@@ -749,8 +761,11 @@
     if (t.hasAttribute('data-dhai-ev')) 통계('ai_chat_' + t.getAttribute('data-dhai-ev'));
     if (t.tagName === 'A' && !t.target && /^https?:/i.test(t.href || '') && 내칸() && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
       e.preventDefault();
-      if (t.href.split('#')[0] === location.href.split('#')[0]) { 닫기(false, function () { location.hash = t.hash; }); return; }
-      location.replace(t.href);
+      if (t.href.split('#')[0] === location.href.split('#')[0]) { 닫기(false, t.hash ? function () { location.hash = t.hash; } : null); return; }
+      var 갈곳 = t.href;
+      닫기(true);
+      try { history.scrollRestoration = 'auto'; } catch (e2) { }
+      location.replace(갈곳);
     }
   }
 
