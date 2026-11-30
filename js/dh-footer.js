@@ -181,4 +181,21 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', 그리기);
   else 그리기();
+
+  /* 2026-11-30 — AI 상담 단추를 모든 화면에 (사장님 「모바일 포함 모든 곳에 넣어줘」).
+     발바닥 부품은 거의 모든 화면이 부르므로, 여기서 AI 상담 부품(dh-aichat.js)을 같이 불러옵니다.
+     화면에 이미 dh-aichat.js 줄이 있으면 그 줄이 그대로 쓰이고(두 번 뜨지 않음), 다른 화면 안에 끼워진 화면(iframe)에서는 띄우지 않습니다.
+     AI 상담 판을 올릴 때는 아래 AI판 숫자도 같이 올립니다. */
+  var AI판 = '10';
+  var 나 = document.currentScript && document.currentScript.src;
+  function AI상담붙이기() {
+    try {
+      /* 화면 끝에 dh-aichat.js 줄이 있는지는 화면을 다 읽은 뒤에야 알 수 있어 이때 봅니다 */
+      if (!나 || window.__dhAiChat || window.top !== window || window.DH_NO_AICHAT || document.querySelector('script[src*="dh-aichat.js"]')) return;
+      var 상담 = document.createElement('script');
+      상담.src = 나.replace(/dh-footer\.js(\?.*)?$/, 'dh-aichat.js?v=' + AI판);
+      (document.head || document.documentElement).appendChild(상담);
+    } catch (e) { /* AI 상담 단추가 없어도 화면은 그대로 */ }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', AI상담붙이기); else AI상담붙이기();
 })();

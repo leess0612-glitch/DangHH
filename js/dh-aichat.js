@@ -1,8 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════════
    당현함 AI 상담 창 · js/dh-aichat.js  (2026-11-06 처음 만듦)
 
-   정수기 화면에 「AI 상담」 단추를 띄우고, 누르면 대화창이 열립니다.
-   부르는 법: <script src="../js/dh-aichat.js?v=7" defer></script>  (다른 공용 파일처럼 한 줄)
+   모든 화면에 「AI 상담」 단추를 띄우고, 누르면 대화창이 열립니다.
+   부르는 법: 발바닥 부품(js/dh-footer.js)이 모든 화면에서 자동으로 불러옵니다(2026-11-30). 발바닥 부품이 없는 화면만 <script src="../js/dh-aichat.js?v=10" defer></script> 한 줄
    ★ AI 열쇠는 여기 없습니다 — 중간 다리(danghh-ai.danghh.workers.dev)가 갖고 있습니다.
    ★ 요금 숫자는 AI 가 아니라 사이트 계산기(dh-calc3.js) 셈으로 미리 만든 자료에서 옵니다.
    ★ 크레딧 부족·하루 상한·장애 때는 다리가 {쉼, 말} 을 보내고, 여기서는 오류 글자 없이
@@ -20,77 +20,143 @@
   var 전화 = '1600-4670';
   var 저장열쇠 = 'dh-aichat-v2';   /* v2: 화면 HTML 대신 글 자료로 저장(11/6) */
 
-  /* ── 모양 ── 디자인보드 값 이름표(--c-*)를 쓰고, 없으면 같은 색으로 */
-  /* ── 모양 ── 11/6 디자인 손질: 상자 겹침 없애기, 글자 12·13·14·15·16 / 모서리 4·8·12·알약 / 색은 사이트 이름표(--c-*, --dh-*)만 */
+  /* ── 모양 ── 2026-11-30 새 디자인(사장님이 준 시안 danghh-design-reference 를 보고):
+     · 오른쪽 아래 남색 단추 = 헤드셋 쓴 마스코트 얼굴 + 「AI 상담」
+     · 누르면 오른쪽에서 화면 높이 가득 미끄러져 나오는 대화창(뒤는 어둡게), 휴대폰은 화면 전체
+     · 남색 머리띠 + 마스코트, 말풍선, 알약 모양 입력칸 + 동그란 보내기 단추
+     색: 남색 #152F52·#112B51→#174C91, 파랑 #1954AB·#204E94, 바탕 #F5F7FB, 선 #DCE4EE */
+  var 뿌리 = (function () { try { var s = document.currentScript && document.currentScript.src; if (s && /\/js\/dh-aichat\.js/.test(s)) return s.replace(/js\/dh-aichat\.js.*$/, ''); } catch (e) { } return 'https://danghh.com/'; })();
+  var 그림 = 뿌리 + 'img/aichat/';
   var 모양 = [
-    '.dhai-fab{position:fixed;right:16px;bottom:calc(16px + var(--dhai-bar,0px) + env(safe-area-inset-bottom,0px));z-index:960;display:flex;align-items:center;gap:6px;',
-    'height:44px;padding:0 16px 0 13px;border:1px solid var(--c-strong-bg,#EFF6FF);border-radius:999px;background:#fff;color:var(--c-strong,#1257C9);font-family:inherit;font-size:14px;font-weight:700;line-height:1;',
-    'box-shadow:0 8px 32px rgba(11,46,92,.16);cursor:pointer;-webkit-tap-highlight-color:transparent}',
-    '.dhai-fab svg{width:20px;height:20px;flex:none}',
+    /* 떠 있는 단추 */
+    '.dhai-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + var(--dhai-bar,0px) + env(safe-area-inset-bottom,0px));z-index:960;display:flex;align-items:center;gap:9px;',
+    'height:60px;padding:0 20px 0 7px;border:0;border-radius:16px;background:#152F52;color:#fff;font-family:inherit;font-size:18px;font-weight:750;letter-spacing:-.03em;line-height:1;',
+    'box-shadow:0 6px 20px rgba(20,45,80,.28);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .15s}',
+    '.dhai-fab:hover{background:#20436E}.dhai-fab:active{transform:scale(.97)}',
+    '.dhai-fab:focus-visible{outline:3px solid #1954AB;outline-offset:3px}',
+    '.dhai-face{position:relative;width:46px;height:46px;flex:none;border-radius:50%;background:#fff url("' + 그림 + 'face.webp") center/cover no-repeat}',
+    '.dhai-face::after{content:"";position:absolute;right:0;bottom:1px;width:11px;height:11px;border-radius:50%;background:#22C55E;border:2px solid #152F52}',
     '.dhai-fab[hidden]{display:none}',
-    '.dhai-panel{position:fixed;right:16px;bottom:calc(16px + var(--dhai-bar-wide,0px));z-index:1000;width:400px;max-width:calc(100vw - 32px);height:min(660px,calc(100vh - 96px - var(--dhai-bar-wide,0px)));',
-    'margin:0;padding:0;box-sizing:border-box;background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(11,46,92,.16);border:1px solid var(--c-line,#EEEFF3);display:flex;flex-direction:column;overflow:hidden;color:var(--c-body,#0F172A);font-family:inherit}',
+    '@media (max-width:640px){.dhai-fab{right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + var(--dhai-bar,0px) + env(safe-area-inset-bottom,0px));height:50px;padding:0 14px 0 5px;gap:6px;border-radius:14px;font-size:15px}.dhai-face{width:40px;height:40px}.dhai-face::after{width:10px;height:10px}}',
+    /* 뒤 가림막 + 대화창 */
+    '.dhai-dim{position:fixed;inset:0;z-index:2147483000;background:rgba(14,29,54,.43);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}',
+    '.dhai-dim[hidden]{display:none}',
+    '.dhai-panel{position:fixed;top:var(--dhai-top,0px);right:0;z-index:2147483001;width:min(480px,100%);height:var(--dhai-h,100vh);height:var(--dhai-h,100dvh);margin:0;padding:0;box-sizing:border-box;',
+    'background:#F5F7FB;border-radius:24px 0 0 24px;box-shadow:-14px 0 64px rgba(13,30,58,.21);display:flex;flex-direction:column;overflow:hidden;color:#223652;font-family:inherit;text-align:left}',
     '.dhai-panel[hidden]{display:none}',
     '.dhai-panel *,.dhai-panel *::before,.dhai-panel *::after{box-sizing:border-box}',
-    '@media (max-width:640px){.dhai-panel{right:0;left:0;bottom:0;top:0;width:auto;max-width:none;height:auto;border-radius:0;border:0}}',
-    '.dhai-head{display:flex;align-items:center;gap:10px;padding:12px 10px 12px 16px;border-bottom:1px solid var(--c-line,#EEEFF3);flex:none}',
-    '.dhai-logo{width:28px;height:28px;flex:none;display:block}',
-    '.dhai-title{flex:1;min-width:0}.dhai-title b{display:block;font-size:16px;font-weight:700;line-height:1.3;color:var(--c-title,#0F172A);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dhai-title span{display:block;font-size:13px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--c-sub,#465368)}',
-    '.dhai-agent{flex:none;height:32px;padding:0 10px;border:1px solid var(--c-line,#EEEFF3);border-radius:8px;background:#fff;color:var(--c-body,#0F172A);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}',
-    '.dhai-icon{flex:none;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--c-sub,#465368);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}',
-    '.dhai-icon:hover,.dhai-agent:hover{background:var(--dh-gray-100,#F5F6F8)}',
+    '@media (prefers-reduced-motion:no-preference){.dhai-panel:not([hidden]){animation:dhai-in .24s ease-out}.dhai-dim:not([hidden]){animation:dhai-fade .24s ease-out}}',
+    '@keyframes dhai-in{from{opacity:.4;transform:translateX(32px)}}@keyframes dhai-fade{from{opacity:0}}',
+    '@media (max-width:640px){.dhai-panel{width:100%;border-radius:0;box-shadow:none}}',
+    /* 머리띠 */
+    '.dhai-head{position:relative;isolation:isolate;overflow:hidden;flex:none;min-height:128px;padding:20px 24px;padding-top:calc(20px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;justify-content:flex-end;color:#fff;',
+    'background:radial-gradient(ellipse at 89% 105%,#517FC9 0%,transparent 53%),linear-gradient(112deg,#112B51,#174C91)}',
+    '.dhai-logo{width:24px;height:auto;display:block;margin-bottom:9px;filter:brightness(0) invert(1)}',
+    '.dhai-title{max-width:calc(100% - 120px)}',
+    '.dhai-title b{display:block;font-size:25px;font-weight:800;line-height:1.2;letter-spacing:-.05em;color:#fff}',
+    '.dhai-title span{display:block;margin-top:5px;font-size:13px;line-height:1.45;color:#D9E6FC;word-break:keep-all}',
+    '.dhai-mascot{position:absolute;right:44px;bottom:-6px;z-index:-1;width:96px;aspect-ratio:299/270;background:url("' + 그림 + 'mascot.webp") center/contain no-repeat;transform:rotate(-5deg);pointer-events:none}',
+    '.dhai-tools{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;display:flex;gap:6px}',
+    '.dhai-icon{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .15s}',
+    '.dhai-icon:hover{background:rgba(255,255,255,.26)}.dhai-icon:focus-visible{outline:2px solid #fff;outline-offset:2px}',
     '.dhai-icon svg{width:20px;height:20px}',
-    '.dhai-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:16px;background:#fff;overscroll-behavior:contain}',
-    '.dhai-me{align-self:flex-end;max-width:85%;background:var(--c-strong,#1257C9);color:#fff;padding:10px 14px;border-radius:12px 12px 4px 12px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:15px;line-height:1.6}',
-    '.dhai-ai{align-self:stretch;font-size:16px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;color:var(--c-body,#0F172A)}',
-    '.dhai-ai p{margin:0 0 14px}.dhai-ai p:last-child{margin-bottom:0}.dhai-ai ul{margin:0 0 14px;padding-left:20px}.dhai-ai li{margin:4px 0}',
-    '.dhai-ai a{color:var(--c-strong,#1257C9)}',
-    '.dhai-q{font-size:16px;font-weight:700;margin:4px 0 2px}.dhai-hint{font-size:13px;line-height:1.6;color:var(--c-sub,#465368);margin:0 0 4px}.dhai-picked{font-size:13px;color:var(--c-sub,#465368);margin-bottom:8px}',
-    '.dhai-note-pv{font-size:12px;line-height:1.6;color:var(--c-dim,#8A9099);margin-top:12px}',
-    '.dhai-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}',
-    '.dhai-chips button{height:40px;border:0;background:var(--c-strong-bg,#EFF6FF);color:var(--c-strong,#1257C9);border-radius:999px;padding:0 16px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}',
-    '.dhai-chips button.dhai-chip-sub{background:var(--dh-gray-100,#F5F6F8);color:var(--c-sub,#465368);font-weight:500}',
+    '@media (max-width:640px){.dhai-head{min-height:108px;padding:16px 20px;padding-top:calc(16px + env(safe-area-inset-top,0px))}.dhai-title b{font-size:22px}.dhai-mascot{width:82px;right:30px}}',
+    /* 대화 */
+    '.dhai-body{flex:1;min-height:0;overflow-y:auto;padding:22px 20px;display:flex;flex-direction:column;gap:18px;background:#F5F7FB;overscroll-behavior:contain}',
+    '@media (max-width:640px){.dhai-body{padding:18px 14px}}',
+    '.dhai-me{align-self:flex-end;max-width:85%;background:#204E94;color:#fff;padding:11px 16px;border-radius:17px 4px 17px 17px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;font-size:15px;line-height:1.6}',
+    '.dhai-ai{align-self:stretch;min-width:0;font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;color:#223652}',
+    '.dhai-who{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:13px;font-weight:700;color:#53647A}',
+    '.dhai-who i{width:26px;height:26px;flex:none;border-radius:50%;background:#fff url("' + 그림 + 'face.webp") center/cover no-repeat;border:1px solid #DCE4EE}',
+    '.dhai-bub{display:block;width:fit-content;max-width:100%;background:#fff;border:1px solid #DCE4EE;border-radius:4px 17px 17px 17px;padding:13px 16px;box-shadow:0 1px 2px rgba(20,45,80,.04)}',
+    '.dhai-bub p{margin:0 0 12px}.dhai-bub p:last-child{margin-bottom:0}.dhai-bub ul{margin:0 0 12px;padding-left:20px}.dhai-bub ul:last-child{margin-bottom:0}.dhai-bub li{margin:4px 0}',
+    '.dhai-ai a{color:#184B94}',
+    '.dhai-q{font-size:16px;font-weight:750;color:#14294A;margin:2px 0 2px}.dhai-hint{font-size:13px;line-height:1.6;color:#53647A;margin:2px 0 0}.dhai-picked{font-size:13px;color:#53647A;margin-bottom:8px}',
+    '.dhai-note-pv{font-size:12px;line-height:1.6;color:#7A8899;margin-top:12px}',
+    '.dhai-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}',
+    '.dhai-chips button{min-height:38px;border:1px solid #CCD9EA;background:#fff;color:#284C7C;border-radius:19px;padding:7px 14px;font-family:inherit;font-size:14px;font-weight:650;line-height:1.3;cursor:pointer;transition:background .15s,border-color .15s}',
+    '.dhai-chips button:hover{background:#E2EDFD;border-color:#9BB6DD}',
+    '.dhai-chips button.dhai-chip-sub{background:transparent;border-color:transparent;color:#53647A;font-weight:550;text-decoration:underline;text-underline-offset:3px;padding:7px 8px}',
     '.dhai-chips button:active{transform:scale(.98)}',
-    '.dhai-cmps{display:flex;flex-direction:column;gap:12px;margin:4px 0 16px}',
-    '.dhai-cmp{border:1px solid var(--c-line,#EEEFF3);border-radius:12px;background:#fff}',
-    '.dhai-cmp-h{font-size:15px;font-weight:700;line-height:1.4;color:var(--c-title,#0F172A);padding:12px 14px 0}',
+    '.dhai-bub .dhai-cmps{margin:4px 0 12px}.dhai-bub .dhai-cmps:last-child{margin-bottom:0}',
+    '.dhai-cmps{display:flex;flex-direction:column;gap:10px}',
+    '.dhai-cmp{border:1px solid #E3E9F2;border-radius:12px;background:#F8FAFD}',
+    '.dhai-cmp-h{font-size:15px;font-weight:750;line-height:1.4;color:#14294A;padding:12px 14px 0}',
     '.dhai-cmp dl{display:grid;grid-template-columns:88px 1fr;gap:8px 12px;margin:0;padding:10px 14px 14px}',
-    '.dhai-cmp dt{color:var(--c-sub,#465368);font-size:14px;line-height:1.5}',
-    '.dhai-cmp dd{margin:0;font-size:14px;line-height:1.5;font-weight:600;color:var(--c-body,#0F172A)}',
-    '.dhai-wait{align-self:flex-start;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--c-sub,#465368)}',
-    '.dhai-dots{display:inline-flex;gap:4px;color:var(--c-strong,#1257C9)}.dhai-dots i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:dhai-b 1.2s infinite ease-in-out}',
+    '.dhai-cmp dt{color:#53647A;font-size:14px;line-height:1.5}',
+    '.dhai-cmp dd{margin:0;font-size:14px;line-height:1.5;font-weight:650;color:#223652}',
+    '.dhai-wait{align-self:flex-start;display:flex;align-items:center;gap:10px;font-size:14px;color:#53647A;background:#fff;border:1px solid #DCE4EE;border-radius:4px 17px 17px 17px;padding:11px 16px}',
+    '.dhai-dots{display:inline-flex;gap:4px;color:#1954AB}.dhai-dots i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:dhai-b 1.2s infinite ease-in-out}',
     '.dhai-dots i:nth-child(2){animation-delay:.2s}.dhai-dots i:nth-child(3){animation-delay:.4s}',
     '@keyframes dhai-b{0%,80%,100%{opacity:.2}40%{opacity:1}}',
     '@media (prefers-reduced-motion:reduce){.dhai-dots i{animation:none;opacity:.6}}',
-    '.dhai-cards{display:flex;gap:10px;overflow-x:auto;margin:4px -16px 0;padding:0 16px 4px;scroll-padding:0 16px;scrollbar-width:none;scroll-snap-type:x mandatory}',
+    /* 제품 카드 */
+    '.dhai-cards{display:flex;gap:10px;overflow-x:auto;margin:12px -20px 0;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none;scroll-snap-type:x mandatory}',
+    '@media (max-width:640px){.dhai-cards{margin:12px -14px 0;padding:0 14px 4px;scroll-padding:0 14px}}',
     '.dhai-cards::-webkit-scrollbar{display:none}',
-    '.dhai-card{flex:none;width:200px;scroll-snap-align:start;background:#fff;border:1px solid var(--c-line,#EEEFF3);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}',
+    '.dhai-card{flex:none;width:208px;scroll-snap-align:start;background:#fff;border:1px solid #DCE4EE;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(21,51,88,.05)}',
     '.dhai-card>a{display:block;color:inherit;text-decoration:none}',
     '.dhai-cb a{color:inherit;text-decoration:none}',
     '.dhai-card img{width:100%;height:132px;object-fit:contain;background:#fff;display:block;padding:10px}',
     '.dhai-cb{padding:4px 14px 12px;display:flex;flex-direction:column;gap:2px;flex:1}',
-    '.dhai-brand{color:var(--c-sub,#465368);font-size:13px;line-height:1.4}.dhai-name{font-size:15px;font-weight:700;line-height:1.4;word-break:keep-all;color:var(--c-title,#0F172A)}',
-    '.dhai-model{color:var(--c-dim,#8A9099);font-size:12px;line-height:1.5}',
-    '.dhai-price{display:block;margin-top:8px;font-weight:800;color:var(--c-strong,#1257C9);font-size:18px;line-height:1.3}',
-    '.dhai-cond{display:block;font-size:13px;color:var(--c-sub,#465368);line-height:1.5}',
+    '.dhai-brand{color:#53647A;font-size:13px;line-height:1.4}.dhai-name{font-size:15px;font-weight:750;line-height:1.4;word-break:keep-all;color:#14294A}',
+    '.dhai-model{color:#7A8899;font-size:12px;line-height:1.5}',
+    '.dhai-price{display:block;margin-top:8px;font-weight:800;color:#1954AB;font-size:18px;line-height:1.3}',
+    '.dhai-cond{display:block;font-size:13px;color:#53647A;line-height:1.5}',
     '.dhai-opt{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}',
-    '.dhai-opt button{border:1px solid var(--c-line,#EEEFF3);background:#fff;color:var(--c-sub,#465368);border-radius:4px;padding:5px 10px;font-family:inherit;font-size:13px;line-height:1.3;cursor:pointer;max-width:100%;text-align:left;word-break:keep-all}',
-    '.dhai-opt button.on{border-color:var(--c-strong,#1257C9);background:var(--c-strong-bg,#EFF6FF);color:var(--c-strong,#1257C9);font-weight:700}',
-    '.dhai-rounds{margin:8px 0 4px;background:var(--dh-gray-100,#F5F6F8);border-radius:8px;padding:4px 10px;font-size:13px}',
+    '.dhai-opt button{border:1px solid #DCE4EE;background:#fff;color:#53647A;border-radius:6px;padding:5px 10px;font-family:inherit;font-size:13px;line-height:1.3;cursor:pointer;max-width:100%;text-align:left;word-break:keep-all}',
+    '.dhai-opt button.on{border-color:#1954AB;background:#EDF3FD;color:#184B94;font-weight:750}',
+    '.dhai-rounds{margin:8px 0 4px;background:#F5F7FB;border-radius:8px;padding:4px 10px;font-size:13px}',
     '.dhai-rounds div{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:28px}',
-    '.dhai-rounds span{color:var(--c-sub,#465368);white-space:nowrap}.dhai-rounds b{white-space:nowrap;font-weight:700;color:var(--c-body,#0F172A)}',
-    '.dhai-note{display:block;color:var(--c-sub,#465368);font-size:12px;line-height:1.5}',
+    '.dhai-rounds span{color:#53647A;white-space:nowrap}.dhai-rounds b{white-space:nowrap;font-weight:750;color:#223652}',
+    '.dhai-note{display:block;color:#53647A;font-size:12px;line-height:1.5}',
     '.dhai-cbtn{padding:0 14px 14px}',
-    '.dhai-cbtn button{width:100%;height:40px;border:1px solid var(--c-strong,#1257C9);background:#fff;color:var(--c-strong,#1257C9);border-radius:8px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}',
-    '.dhai-act{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}',
-    '.dhai-act button,.dhai-act a{height:44px;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:14px;font-weight:700;border-radius:8px;text-decoration:none;cursor:pointer;border:0;padding:0 6px;white-space:nowrap}',
-    '.dhai-act .ap{background:var(--c-strong,#1257C9);color:#fff}.dhai-act .kk{background:var(--c-kakao,#FEE500);color:rgba(0,0,0,.85)}.dhai-act .tel{background:#fff;color:var(--c-body,#0F172A);border:1px solid var(--c-line,#EEEFF3)}',
-    '.dhai-warn{margin-top:10px;font-size:12px;line-height:1.6;color:var(--c-dim,#8A9099)}',
-    '.dhai-foot{flex:none;border-top:1px solid var(--c-line,#EEEFF3);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;background:#fff}',
-    '.dhai-foot textarea{flex:1;resize:none;overflow:hidden;height:44px;max-height:110px;border:1px solid transparent;border-radius:8px;padding:11px 12px;font-family:inherit;font-size:16px;line-height:1.3;background:var(--dh-gray-100,#F5F6F8);color:var(--c-body,#0F172A)}',
-    '.dhai-foot textarea:focus{outline:none;border-color:var(--c-strong,#1257C9);background:#fff}',
-    '.dhai-send{flex:none;height:44px;border:0;border-radius:8px;padding:0 16px;background:var(--c-strong,#1257C9);color:#fff;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}',
-    '.dhai-send:disabled{background:var(--c-dim,#8A9099);cursor:default}'
+    '.dhai-cbtn button{width:100%;height:40px;border:0;background:#EDF3FD;color:#184B94;border-radius:9px;font-family:inherit;font-size:14px;font-weight:750;cursor:pointer}',
+    '.dhai-cbtn button:hover{background:#E2EDFD}',
+    /* 상담 단추 3칸 */
+    '.dhai-act{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}',
+    '.dhai-act button,.dhai-act a{height:44px;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:14px;font-weight:750;border-radius:10px;text-decoration:none;cursor:pointer;border:0;padding:0 6px;white-space:nowrap}',
+    '.dhai-act .ap{background:#1954AB;color:#fff}.dhai-act .ap:hover{background:#0F4594}.dhai-act .kk{background:#FEE500;color:rgba(0,0,0,.85)}.dhai-act .tel{background:#fff;color:#223652;border:1px solid #DCE4EE}',
+    '.dhai-warn{margin-top:10px;font-size:12px;line-height:1.6;color:#7A8899}',
+    /* 입력칸 */
+    '.dhai-foot{flex:none;border-top:1px solid #DDE4EE;padding:12px 16px calc(8px + env(safe-area-inset-bottom,0px));background:#fff}',
+    '.dhai-form{display:flex;align-items:flex-end;gap:8px;padding:5px 5px 5px 16px;border:1px solid #C8D3E2;border-radius:24px;background:#F8FAFD;transition:border-color .15s,box-shadow .15s}',
+    '.dhai-form:focus-within{border-color:#3266AC;box-shadow:0 0 0 3px #E3ECFA;background:#fff}',
+    '.dhai-form textarea{flex:1;min-width:0;resize:none;overflow:hidden;height:40px;max-height:110px;border:0;outline:0;padding:10px 0;margin:0;font-family:inherit;font-size:16px;line-height:1.25;background:transparent;color:#223652;box-shadow:none}',
+    '.dhai-form textarea::placeholder{color:#8A97A8}',
+    '.dhai-send{flex:none;width:40px;height:40px;border:0;border-radius:50%;padding:0;background:#1954AB;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}',
+    '.dhai-send:hover{background:#0F4594}.dhai-send svg{width:21px;height:21px}',
+    '.dhai-send:disabled{background:#AEB9C8;cursor:default}',
+    '.dhai-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 6px 0;font-size:12px;color:#7A8899}',
+    '.dhai-agent{border:0;background:none;padding:6px 0 6px 4px;color:#1954AB;font-family:inherit;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}',
+    '@media (max-width:640px){.dhai-foot{padding:10px 12px calc(6px + env(safe-area-inset-bottom,0px))}}',
+    /* 2026-11-30 2차(사장님) — ① 오른쪽 연락 상자가 있으면 그 안에 「AI 상담」 단추를 넣고 따로 뜨는 단추는 숨김
+       ② 동그란 전화·카톡 단추가 있는 화면은 「+」 하나로 뭉치고 누르면 AI 상담·전화·카톡이 펼쳐짐 */
+    'html[data-dhai-mode=box] .dhai-fab,html[data-dhai-mode=menu] .dhai-fab,html[data-dhai-mode=stack] .dhai-fab{display:none!important}',
+    'html[data-dhai-mode=stack] .floating-btns{display:none!important}',
+    '.dhai-inbox{display:flex!important;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;margin:0 0 8px;padding:0 10px;border:0!important;border-radius:8px;background:#152F52!important;color:#fff!important;font-family:inherit;font-size:15px;font-weight:750;letter-spacing:-.02em;line-height:1;cursor:pointer;box-sizing:border-box}',
+    '.dhai-inbox:hover{background:#20436E!important}',
+    '.dhai-inbox .dhai-face{width:28px;height:28px}.dhai-inbox .dhai-face::after{width:8px;height:8px;border-width:1.5px}',
+    '.dhf-fab .dhai-inbox{width:auto;margin:0;padding:0 18px 0 6px;border-radius:22px;box-shadow:0 4px 12px rgba(0,0,0,.10)}',
+    '.dhf-box .dhai-inbox{margin:0}',
+    '.dhai-stack{display:none;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + var(--dhai-bar,0px) + env(safe-area-inset-bottom,0px));z-index:960;flex-direction:column;align-items:flex-end;gap:10px;font-family:inherit}',
+    'html[data-dhai-mode=stack] .dhai-stack{display:flex}',
+    'html.dhai-open .dhai-stack{display:none!important}',
+    '.dhai-menu{display:flex;flex-direction:column;align-items:flex-end;gap:9px;visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .18s,transform .18s,visibility 0s .18s}',
+    '.dhai-stack.open .dhai-menu{visibility:visible;opacity:1;transform:none;transition:opacity .18s,transform .18s}',
+    '.dhai-mi{display:flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 8px;border:0;border-radius:24px;font-family:inherit;font-size:15px;font-weight:750;letter-spacing:-.02em;line-height:1;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(20,45,80,.18);text-decoration:none}',
+    '.dhai-mi i{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center}',
+    '.dhai-mi i svg{width:18px;height:18px}',
+    '.dhai-mi-ai{background:#152F52;color:#fff}.dhai-mi-ai .dhai-face{width:34px;height:34px}.dhai-mi-ai .dhai-face::after{width:9px;height:9px}',
+    '.dhai-mi-tel{background:#1257C9;color:#fff}.dhai-mi-tel i{background:rgba(255,255,255,.18)}',
+    '.dhai-mi-kk{background:#FEE500;color:rgba(0,0,0,.85)}.dhai-mi-kk i{background:rgba(0,0,0,.08)}',
+    '.dhai-plus{position:relative;width:58px;height:58px;border:0;border-radius:50%;padding:0;background:#152F52;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(20,45,80,.3);-webkit-tap-highlight-color:transparent}',
+    '.dhai-plus svg{width:26px;height:26px;transition:transform .2s}',
+    '.dhai-stack.open .dhai-plus svg{transform:rotate(45deg)}',
+    '.dhai-plus b{position:absolute;top:-6px;right:-6px;min-width:26px;height:20px;padding:0 6px;border-radius:10px;background:#22C55E;color:#fff;font-size:11px;font-weight:800;line-height:20px;letter-spacing:0;border:2px solid #fff}',
+    '.dhai-stack.open .dhai-plus b{display:none}',
+    '@media (max-width:640px){.dhai-stack{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + var(--dhai-bar,0px) + env(safe-area-inset-bottom,0px))}.dhai-plus{width:54px;height:54px}.dhai-mi{height:46px;font-size:14px}}',
+    '@media (prefers-reduced-motion:reduce){.dhai-menu,.dhai-plus svg{transition:none}}'
   ].join('');
 
   function 이스케이프(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -231,19 +297,22 @@
     글.push('맞는 걸로 추천해 주세요.');
     return 글.join(' ');
   }
+  var 누구 = '<div class="dhai-who"><i aria-hidden="true"></i>당현함 AI</div>';
   function 도우미글() {
     if (상태.도우미.끝 || 상태.기록.length) return '';
     var 답 = 상태.도우미.답, 다음 = 순서(답).filter(function (k) { return !(k in 답); })[0];
     if (!다음) return '';
     var q = 물음[다음], 고른 = Object.keys(답).map(function (k) { return 답[k]; });
-    return '<div class="dhai-ai">' +
+    return '<div class="dhai-ai">' + 누구 +
+      '<div class="dhai-bub">' +
       (고른.length ? '<div class="dhai-picked">고른 것: ' + 고른.map(이스케이프).join(' · ') + '</div>'
                    : '<p>안녕하세요, 당현함 AI 상담입니다. 몇 가지를 고르시면 맞는 제품을 찾아 드립니다. 궁금한 점을 바로 적으셔도 됩니다.</p>') +
       '<div class="dhai-q">' + 이스케이프(q.물음) + '</div>' + (q.풀이 ? '<div class="dhai-hint">' + 이스케이프(q.풀이) + '</div>' : '') +
+      '</div>' +
       '<div class="dhai-chips">' + q.고름.map(function (x) { return '<button type="button" data-dhai-key="' + 다음 + '" data-dhai-val="' + 이스케이프(x) + '">' + 이스케이프(x) + '</button>'; }).join('') +
       (고른.length ? '<button type="button" class="dhai-chip-sub" data-dhai-back>이전으로</button><button type="button" class="dhai-chip-sub" data-dhai-reset>처음부터</button>' : '') +
       '<button type="button" class="dhai-chip-sub" data-dhai-skip>직접 물어볼게요</button></div>' +
-      (고른.length ? '' : '<p class="dhai-note-pv">이름·전화번호 같은 개인정보는 적지 말아 주세요. 질문은 답을 만드는 데만 쓰고 30일 뒤 지웁니다. <a href="https://danghh.com/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>') + '</div>';
+      (고른.length ? '' : '<p class="dhai-note-pv">질문은 답을 만드는 데만 쓰고 30일 뒤 지웁니다. <a href="https://danghh.com/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a></p>') + '</div>';
   }
 
   /* ── 제품 카드 ── 약정·관리 단추로 회차별 월 요금 줄을 바꿔 봅니다. 고른 것은 기록 항목(고름)에 남아 다른 화면에서도 그대로 */
@@ -309,30 +378,42 @@
   }
   function 항목글(항목, k) {
     if (항목.종류 === 'me') return '<div class="dhai-me">' + 이스케이프(항목.글) + '</div>';
-    if (항목.종류 === '쉼') return '<div class="dhai-ai"><p>' + 이스케이프(항목.말) + '</p>' + 연결단추(항목.질문) + '</div>';
-    return '<div class="dhai-ai">' + 꾸미기(항목.답) + 카드들(항목, k) + 연결단추(항목.질문) +
+    if (항목.종류 === '쉼') return '<div class="dhai-ai">' + 누구 + '<div class="dhai-bub"><p>' + 이스케이프(항목.말) + '</p></div>' + 연결단추(항목.질문) + '</div>';
+    return '<div class="dhai-ai">' + 누구 + '<div class="dhai-bub">' + 꾸미기(항목.답) + '</div>' + 카드들(항목, k) + 연결단추(항목.질문) +
       '<div class="dhai-warn">AI 답변은 정확하지 않을 수 있어요. 실제 조건은 상담에서 확인해 주세요.</div></div>';
   }
 
   /* ── 화면 만들기 ── */
-  var 판, 몸, 입력, 보내기, 단추, 바쁨 = false;
+  var 판, 가림, 몸, 입력, 보내기, 단추, 바쁨 = false;
   function 만들기() {
     var st = document.createElement('style'); st.textContent = 모양; document.head.appendChild(st);
     단추 = document.createElement('button');
     단추.type = 'button'; 단추.className = 'dhai-fab'; 단추.setAttribute('aria-label', 'AI 상담 열기');
-    단추.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>AI 상담';
+    단추.innerHTML = '<span class="dhai-face" aria-hidden="true"></span>AI 상담';
+    가림 = document.createElement('div'); 가림.className = 'dhai-dim'; 가림.hidden = true; 가림.setAttribute('aria-hidden', 'true');
     판 = document.createElement('div');   /* section 은 사이트 모양(위아래 32px 여백)을 물려받아 div 로 */
-    판.className = 'dhai-panel'; 판.hidden = true; 판.setAttribute('role', 'dialog'); 판.setAttribute('aria-label', '당현함 AI 상담');
-    판.innerHTML = '<div class="dhai-head"><img class="dhai-logo" src="https://danghh.com/favicon.svg" alt="" aria-hidden="true">' +
-      '<div class="dhai-title"><b>당현함 상담</b><span>AI 답변 · 상담원 연결</span></div>' +
-      '<button type="button" class="dhai-agent" data-dhai-apply="AI 상담 창에서 상담원 연결 요청">상담원 연결</button>' +
-      '<button type="button" class="dhai-icon" data-dhai-new aria-label="새 대화" title="새 대화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>' +
-      '<button type="button" class="dhai-icon" data-dhai-close aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
+    판.className = 'dhai-panel'; 판.hidden = true; 판.setAttribute('role', 'dialog'); 판.setAttribute('aria-modal', 'true'); 판.setAttribute('aria-label', '당현함 AI 상담');
+    판.innerHTML = '<div class="dhai-head"><span class="dhai-mascot" aria-hidden="true"></span>' +
+      '<img class="dhai-logo" src="' + 뿌리 + 'images/logo.svg" alt="" aria-hidden="true">' +
+      '<div class="dhai-title"><b>당현함 AI 상담</b><span>정수기·인터넷 요금을 바로 찾아 드려요</span></div>' +
+      '<div class="dhai-tools"><button type="button" class="dhai-icon" data-dhai-new aria-label="새 대화" title="새 대화"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>' +
+      '<button type="button" class="dhai-icon" data-dhai-close aria-label="닫기" title="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div>' +
       '<div class="dhai-body" aria-live="polite"></div>' +
-      '<div class="dhai-foot"><textarea rows="1" maxlength="500" placeholder="궁금한 걸 적어 주세요" aria-label="질문"></textarea><button type="button" class="dhai-send">보내기</button></div>';
-    document.body.appendChild(단추); document.body.appendChild(판);
+      '<div class="dhai-foot"><div class="dhai-form"><textarea rows="1" maxlength="500" placeholder="궁금한 점을 물어보세요" aria-label="질문"></textarea>' +
+      '<button type="button" class="dhai-send" aria-label="질문 보내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>' +
+      '<div class="dhai-sub"><span>이름·연락처는 적지 말아 주세요.</span><button type="button" class="dhai-agent" data-dhai-apply="AI 상담 창에서 상담원 연결 요청">상담원 연결</button></div></div>';
+    document.body.appendChild(단추); document.body.appendChild(가림); document.body.appendChild(판);
+    가림.addEventListener('click', 닫기);
+    /* 글이 길어지면 입력칸을 몇 줄까지 늘립니다 */
+    입력 = 판.querySelector('textarea');
+    입력.addEventListener('input', function () { 입력.style.height = '40px'; 입력.style.height = Math.min(110, 입력.scrollHeight) + 'px'; 입력.style.overflowY = 입력.scrollHeight > 110 ? 'auto' : 'hidden'; });
     몸 = 판.querySelector('.dhai-body'); 입력 = 판.querySelector('textarea'); 보내기 = 판.querySelector('.dhai-send');
-    아래띠맞추기();
+    띠찾기(); 아래띠맞추기();
+    var 찾기예약 = 0;
+    window.addEventListener('resize', function () { clearTimeout(찾기예약); 찾기예약 = setTimeout(function () { 띠찾기(); 아래띠맞추기(); }, 300); });
+    /* 스크롤하다가 새로 나타나는 띠(.dlbar 등)도 잡게, 스크롤 중에는 2초에 한 번만 다시 훑습니다 */
+    var 마지막훑기 = 0;
+    window.addEventListener('scroll', function () { var 지금 = Date.now(); if (지금 - 마지막훑기 < 2000) return; 마지막훑기 = 지금; setTimeout(function () { 띠찾기(); 아래띠맞추기(); }, 400); }, { passive: true });
     window.addEventListener('resize', 띠살피기);
     window.addEventListener('load', 띠살피기);
     window.addEventListener('scroll', 띠살피기, { passive: true });
@@ -341,19 +422,106 @@
     document.addEventListener('transitionend', 띠살피기, true);
     document.addEventListener('click', 띠살피기, true);   /* 「비교」를 눌러 비교 띠가 새로 생기거나 사라질 때 */   /* 띠가 미끄러져 다 올라온 뒤 한 번 더 */
     /* 아래 띠는 다른 부품(dh-bar3.js)이 나중에 만들기도 해서 처음 몇 초 동안 몇 번 더 봅니다 */
-    [300, 1000, 2500, 5000].forEach(function (ms) { setTimeout(function () { 아래띠맞추기(); if (window.ResizeObserver && 지켜봄) Array.prototype.forEach.call(document.querySelectorAll(비킬것), function (el) { 지켜봄.observe(el); }); }, ms); });
+    [300, 1000, 2500, 5000].forEach(function (ms) { setTimeout(function () { 띠찾기(); 아래띠맞추기(); if (window.ResizeObserver && 지켜봄) Array.prototype.forEach.call(document.querySelectorAll(비킬것), function (el) { 지켜봄.observe(el); }); if (지켜봄) 찾은띠.forEach(function (el) { 지켜봄.observe(el); }); }, ms); });
   }
   /* 화면 아래·오른쪽에 고정된 것(정수기 화면 아래 띠 .bar3, 렌탈 첫 화면 아래 띠·떠 있는 전화/카톡) 위로 단추·창을 올립니다.
      띠는 스크롤하면 나타나거나 높이가 바뀌므로 크기 변화와 스크롤을 지켜봅니다(11/6 렌탈 첫 화면 붙이기) */
   /* 2026-11-13 — 정수기 비교 띠(.cmp3-bar, js/dh-compare3.js)도 비킵니다. 휴대폰에서 단추가 「비교 N」을 덮어 비교 창이 안 열렸음(검수에서 발견) */
   var 비킬것 = '.bar3, .mobile-cta-bar, .desk-cta-bar, .floating-btns, .cmp3-bar';
-  function 아래띠맞추기() {
-    var 높이 = 0, 띠만 = 0, 폭 = window.innerWidth, 키 = window.innerHeight;   /* 높이: 단추가 피할 것 전부 · 띠만: 대화창이 피할 가로 띠만 */
-    Array.prototype.forEach.call(document.querySelectorAll(비킬것), function (el) {
+  /* 2026-11-30 — 모든 화면에 붙이면서, 이름을 모르는 아래 고정 띠(광고 도착 화면 .bar·.dlbar 등)도 찾아서 비킵니다.
+     화면 전체를 훑는 일은 무거워서 처음 몇 번·화면 크기 바뀔 때만 하고, 찾은 것만 스크롤마다 잽니다. */
+  var 찾은띠 = [];
+  function 띠찾기() {
+    var 키 = window.innerHeight, 새 = [];
+    Array.prototype.forEach.call(document.body.querySelectorAll('*'), function (el) {
+      if (el.className && String(el.className).indexOf('dhai-') >= 0) return;
       var cs = getComputedStyle(el);
-      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      if (cs.position !== 'fixed' || cs.display === 'none') return;
+      var r = el.getBoundingClientRect();
+      if (r.height > 0 && r.height < 키 * 0.5 && r.bottom > 키 * 0.6) 새.push(el);
+    });
+    찾은띠 = 새;
+  }
+  /* ── 자리 고르기(2026-11-30 2차) ──
+     box   : 오른쪽 연락 상자(.consult-panel · 글 화면 .dhf-box)가 보이면 그 맨 위에 「AI 상담」을 넣음
+     menu  : 글 화면의 「+」 단추(.dhf-fab)가 보이면 그 펼침 목록 맨 위에 넣음
+     stack : 동그란 전화·카톡 단추(.floating-btns)가 보이면 셋을 「+」 하나로 뭉침
+     fab   : 그 밖에는 따로 뜨는 「AI 상담」 단추 */
+  var 뭉치 = null;
+  function 보임(el) {
+    if (!el) return false;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function 상자단추(자리, 클래스) {
+    if (자리.querySelector('.dhai-inbox')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = (클래스 ? 클래스 + ' ' : '') + 'dhai-inbox'; b.setAttribute('aria-label', 'AI 상담 열기');
+    b.innerHTML = '<span class="dhai-face" aria-hidden="true"></span>AI 상담';
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 열기(); });
+    자리.insertBefore(b, 자리.firstChild);
+  }
+  function 뭉치만들기(원) {
+    var 전화원 = 원.querySelector('a[href^="tel:"]'), 카톡원 = 원.querySelector('a[href*="kakao"]');
+    뭉치 = document.createElement('div'); 뭉치.className = 'dhai-stack';
+    var 전화아이콘 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>';
+    var 카톡아이콘 = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.667 1.556 5.011 3.9 6.4L5 21l4.1-2.7c.94.2 1.91.3 2.9.3 5.523 0 10-3.477 10-7.5S17.523 3 12 3z"/></svg>';
+    뭉치.innerHTML = '<div class="dhai-menu" id="dhai-menu">' +
+      '<button type="button" class="dhai-mi dhai-mi-ai" data-k="ai"><span class="dhai-face" aria-hidden="true"></span>AI 상담</button>' +
+      (전화원 ? '<button type="button" class="dhai-mi dhai-mi-tel" data-k="tel"><i>' + 전화아이콘 + '</i>전화 상담</button>' : '') +
+      (카톡원 ? '<button type="button" class="dhai-mi dhai-mi-kk" data-k="kk"><i>' + 카톡아이콘 + '</i>카톡 상담</button>' : '') +
+      '</div><button type="button" class="dhai-plus" aria-expanded="false" aria-controls="dhai-menu" aria-label="상담 단추 펼치기">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>상담</b></button>';
+    document.body.appendChild(뭉치);
+    var 더하기 = 뭉치.querySelector('.dhai-plus');
+    function 접기() { 뭉치.classList.remove('open'); 더하기.setAttribute('aria-expanded', 'false'); 더하기.setAttribute('aria-label', '상담 단추 펼치기'); }
+    더하기.addEventListener('click', function () {
+      var 열림 = 뭉치.classList.toggle('open');
+      더하기.setAttribute('aria-expanded', String(열림)); 더하기.setAttribute('aria-label', 열림 ? '상담 단추 접기' : '상담 단추 펼치기');
+      if (열림) 통계('ai_stack_open');
+    });
+    뭉치.querySelector('.dhai-menu').addEventListener('click', function (e) {
+      var t = e.target.closest('[data-k]'); if (!t) return;
+      var k = t.getAttribute('data-k'); 접기();
+      if (k === 'ai') return 열기();
+      /* 전화·카톡은 원래 동그란 단추를 대신 눌러 줍니다 — 원래 단추에 걸린 전환 기록이 그대로 남게 */
+      var 원단추 = k === 'tel' ? 전화원 : 카톡원;
+      if (원단추) 원단추.click();
+    });
+    document.addEventListener('click', function (e) { if (뭉치.classList.contains('open') && !뭉치.contains(e.target)) 접기(); }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && 뭉치.classList.contains('open')) { 접기(); 더하기.focus(); } });
+    뭉치.접기 = 접기;
+  }
+  var 지난자리 = '';
+  function 자리정하기() {
+    var 뿌리칸 = document.documentElement, 자리 = 'fab';
+    var 상자 = document.querySelector('.consult-panel'), 글상자 = document.querySelector('.dhf-box'), 글더하기 = document.querySelector('.dhf-fab'), 동그라미 = document.querySelector('.floating-btns');
+    if (상자 && 보임(상자)) { 상자단추(상자); 자리 = 'box'; }
+    else if (글상자 && 보임(글상자)) { 상자단추(글상자, 'dhf-b'); 자리 = 'box'; }
+    else if (글더하기 && 보임(글더하기)) { var 목록 = 글더하기.querySelector('.dhf-menu'); if (목록) { 상자단추(목록, 'dhf-b'); 자리 = 'menu'; } }
+    else if (동그라미 && 동그라미.querySelector('a')) {
+      /* 내가 숨긴 상태에서는 원래 보이는지 알 수 없어 잠깐 숨김을 풀고 잽니다(그리기 전이라 화면에 깜빡이지 않음) */
+      var 옛 = 뿌리칸.getAttribute('data-dhai-mode'); 뿌리칸.removeAttribute('data-dhai-mode');
+      var 원래보임 = 보임(동그라미);
+      if (옛) 뿌리칸.setAttribute('data-dhai-mode', 옛);
+      if (원래보임) { if (!뭉치) 뭉치만들기(동그라미); 자리 = 'stack'; }
+    }
+    if (자리 !== 'stack' && 뭉치 && 뭉치.접기) 뭉치.접기();
+    if (자리 !== 지난자리) { 뿌리칸.setAttribute('data-dhai-mode', 자리); 지난자리 = 자리; }
+  }
+  function 아래띠맞추기() {
+    try { 자리정하기(); } catch (e) { /* 자리 고르기가 안 돼도 따로 뜨는 단추는 그대로 */ }
+    var 높이 = 0, 띠만 = 0, 폭 = window.innerWidth, 키 = window.innerHeight;   /* 높이: 단추가 피할 것 전부 · 띠만: 대화창이 피할 가로 띠만 */
+    var 볼것 = Array.prototype.slice.call(document.querySelectorAll(비킬것));
+    찾은띠.forEach(function (el) { if (볼것.indexOf(el) < 0 && document.body.contains(el)) 볼것.push(el); });
+    볼것.forEach(function (el) {
+      var cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0' || cs.position !== 'fixed' && !el.matches(비킬것)) return;
       /* 렌탈 첫 화면 아래 띠는 스크롤하면 미끄러져 올라옴(.visible) — 움직이는 중에도 「다 올라온 높이」로 셉니다 */
-      if (el.classList.contains('mobile-cta-bar')) { if (el.classList.contains('visible')) { 높이 = Math.max(높이, el.offsetHeight + (parseFloat(cs.bottom) || 0)); 띠만 = Math.max(띠만, el.offsetHeight + (parseFloat(cs.bottom) || 0)); } return; }
+      /* 2026-11-30 — 요금표·가이드·후기 화면은 이 띠가 .visible 없이 늘 떠 있어서, 그때는 아래 「실제 자리」로 잽니다 */
+      if (el.classList.contains('mobile-cta-bar') && el.classList.contains('visible')) { 높이 = Math.max(높이, el.offsetHeight + (parseFloat(cs.bottom) || 0)); 띠만 = Math.max(띠만, el.offsetHeight + (parseFloat(cs.bottom) || 0)); return; }
       var r = el.getBoundingClientRect();
       if (r.height <= 0 || r.top >= 키) return;
       /* 아래 띠는 컴퓨터 화면에서 가운데 좁게 놓이기도 해서(정수기 .bar3) 이름으로도 띠로 셉니다 */
@@ -372,17 +540,34 @@
     if (내말 && 내말.length) 몸.scrollTop = Math.max(0, 내말[내말.length - 1].offsetTop - 몸.offsetTop - 8);
     else 몸.scrollTop = 몸.scrollHeight;
   }
+  /* 휴대폰 자판이 올라오면 보이는 높이만큼만 창을 씁니다(입력칸이 자판 뒤로 숨지 않게) */
+  var 보이는곳 = window.visualViewport;
+  function 높이맞추기() {
+    if (보이는곳 && 보이는곳.scale === 1) {
+      판.style.setProperty('--dhai-top', 보이는곳.offsetTop + 'px');
+      판.style.setProperty('--dhai-h', 보이는곳.height + 'px');
+    } else {
+      판.style.removeProperty('--dhai-top'); 판.style.removeProperty('--dhai-h');
+    }
+  }
+  var 앞초점 = null;
   function 열기() {
-    판.hidden = false; 단추.hidden = true;
+    앞초점 = document.activeElement;
+    판.hidden = false; 가림.hidden = false; 단추.hidden = true; document.documentElement.classList.add('dhai-open');
+    높이맞추기();
+    if (보이는곳) { 보이는곳.addEventListener('resize', 높이맞추기); 보이는곳.addEventListener('scroll', 높이맞추기); }
     그리기();
     표장치().catch(function () { /* 보낼 때 다시 시도 */ });
-    if (window.matchMedia('(min-width:641px)').matches) 입력.focus();
-    if (window.matchMedia('(max-width:640px)').matches) document.documentElement.style.overflow = 'hidden';
+    if (window.matchMedia('(min-width:641px)').matches) 입력.focus({ preventScroll: true });
+    else 판.querySelector('[data-dhai-close]').focus({ preventScroll: true });
+    document.documentElement.style.overflow = 'hidden';
     통계('ai_chat_open');
   }
   function 닫기() {
-    판.hidden = true; 단추.hidden = false;
+    판.hidden = true; 가림.hidden = true; 단추.hidden = false; document.documentElement.classList.remove('dhai-open');
+    if (보이는곳) { 보이는곳.removeEventListener('resize', 높이맞추기); 보이는곳.removeEventListener('scroll', 높이맞추기); }
     document.documentElement.style.overflow = '';
+    if (앞초점 === 단추) { try { 단추.focus({ preventScroll: true }); } catch (e) { } }
   }
   function 통계(이름, 덧) {
     try { if (window.gtag) window.gtag('event', 이름, 덧 || {}); } catch (e) { /* 무시 */ }
@@ -425,7 +610,7 @@
     상태.도우미.끝 = true;
     상태.대화.push({ role: 'user', content: 글.slice(0, 500) });
     상태.기록.push({ 종류: 'me', 글: 글 });
-    입력.value = '';
+    입력.value = ''; 입력.style.height = ''; 입력.style.overflowY = '';
     바쁨 = true; 보내기.disabled = true;
     그리기();
     var 단계 = ['질문을 살피고 있어요', '맞는 제품을 추리고 있어요', '약정·관리별 요금을 맞춰 보고 있어요', '답을 정리하고 있어요'];
