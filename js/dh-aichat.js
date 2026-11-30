@@ -556,12 +556,33 @@
       판.style.removeProperty('--dhai-top'); 판.style.removeProperty('--dhai-h');
     }
   }
-  var 앞초점 = null, 기록넣음 = false;
-  /* 휴대폰 「뒤로」 = 창 닫기(신청창과 같은 방식, 검수 1회 ③) */
-  window.addEventListener('popstate', function () { if (기록넣음 && 판 && !판.hidden) { 기록넣음 = false; 닫기(true); } else 기록넣음 = false; });
+  /* ── 휴대폰 「뒤로」 = 창 닫기(신청창 부품과 같은 방식, 검수 1회 ③ · 2회에서 다듬음) ──
+     · 기록 칸에는 {dhai:1} 표시를 달고, 늘 「지금 칸이 내 칸인가」를 실제 기록(history.state)으로 확인합니다.
+     · X·Esc·바깥으로 닫으면 내 칸을 한 번 되돌리되, 그 사이 스크롤 자리는 그대로 지킵니다.
+     · 신청창·신청 칸으로 넘어갈 때는 되돌림이 끝난 뒤에 엽니다(신청창 칸과 섞이지 않게). */
+  var 앞초점 = null, 내가뒤로 = false, 되돌림뒤 = null, 지킬스크롤 = 0, 되돌림시계 = 0;
+  function 내칸() { try { return !!(history.state && history.state.dhai); } catch (e) { return false; } }
+  function 되돌림끝() {
+    if (!내가뒤로) return;
+    내가뒤로 = false; clearTimeout(되돌림시계);
+    try { window.scrollTo(0, 지킬스크롤); history.scrollRestoration = 'auto'; } catch (e) { }
+    var 할일 = 되돌림뒤; 되돌림뒤 = null;
+    if (할일) 할일();
+  }
+  window.addEventListener('popstate', function () {
+    if (내가뒤로) return 되돌림끝();
+    if (판 && !판.hidden && !내칸()) 닫기(true);
+  });
   function 열기() {
     앞초점 = document.activeElement;
-    try { if (!기록넣음) { history.pushState({ dhai: 1 }, ''); 기록넣음 = true; } } catch (e) { }
+    try {
+      /* 휴대폰 메뉴가 열린 채면 기록은 그대로 두고 메뉴만 닫은 뒤, 메뉴가 쓰던 칸을 이어 씁니다 */
+      var 메뉴 = document.getElementById('mobileMenu');
+      var 메뉴칸 = 메뉴 && 메뉴.classList.contains('open') && typeof window.closeMobileMenu === 'function' && history.state && history.state.dh창;
+      if (메뉴 && 메뉴.classList.contains('open') && typeof window.closeMobileMenu === 'function') window.closeMobileMenu(true);
+      if (메뉴칸) history.replaceState({ dhai: 1 }, '');
+      else if (!내칸()) history.pushState({ dhai: 1 }, '');
+    } catch (e) { }
     판.hidden = false; 가림.hidden = false; 단추.hidden = true; document.documentElement.classList.add('dhai-open');
     높이맞추기();
     if (보이는곳) { 보이는곳.addEventListener('resize', 높이맞추기); 보이는곳.addEventListener('scroll', 높이맞추기); }
@@ -573,18 +594,23 @@
     if (window.matchMedia('(max-width:640px)').matches) document.documentElement.style.overflow = 'hidden';
     통계('ai_chat_open');
   }
-  function 닫기(기록그대로) {
-    if (판.hidden) return;
+  function 닫기(기록그대로, 그다음) {
+    if (판.hidden) { if (그다음) 그다음(); return; }
     판.hidden = true; 가림.hidden = true; 단추.hidden = false; document.documentElement.classList.remove('dhai-open');
     if (보이는곳) { 보이는곳.removeEventListener('resize', 높이맞추기); 보이는곳.removeEventListener('scroll', 높이맞추기); }
     document.documentElement.style.overflow = '';
     /* 뒤로 단추가 아닌 닫기(X·Esc·바깥)는 넣어 둔 기록 한 칸을 되돌립니다. 신청으로 넘어갈 때는 신청창이 기록을 쓰므로 그대로 둡니다 */
-    if (기록넣음 && 기록그대로 !== true) { 기록넣음 = false; try { history.back(); } catch (e) { } }
+    if (기록그대로 !== true && 내칸()) {
+      내가뒤로 = true; 되돌림뒤 = 그다음 || null; 지킬스크롤 = window.pageYOffset || 0;
+      try { history.scrollRestoration = 'manual'; } catch (e) { }
+      try { history.back(); } catch (e) { }
+      되돌림시계 = setTimeout(되돌림끝, 400);   /* 신호가 안 오는 브라우저 대비 */
+    } else if (그다음) 그다음();
     /* 연 자리로 초점을 돌려줍니다 — 「+」 목록 안에서 열었으면 접힌 뒤라 「+」로(검수 1회 ②) */
     try {
       var 갈곳 = 앞초점;
       if (갈곳 && 뭉치 && 뭉치.contains(갈곳)) 갈곳 = 뭉치.querySelector('.dhai-plus');
-      if (갈곳 && 갈곳 !== document.body && document.body.contains(갈곳) && 갈곳.getClientRects().length > 0) 갈곳.focus({ preventScroll: true });
+      if (갈곳 && 갈곳 !== document.body && document.body.contains(갈곳) && 갈곳.getClientRects().length > 0 && !(갈곳.closest && 갈곳.closest('.dhf-off'))) 갈곳.focus({ preventScroll: true });
       else if (!단추.hidden && getComputedStyle(단추).display !== 'none') 단추.focus({ preventScroll: true });
     } catch (e) { }
   }
@@ -599,12 +625,15 @@
       /* 신청창 대신 화면 안에 신청 칸(#apply)이 있는 화면(렌탈 첫 화면 등) — 그리로 내려가 요청사항을 채웁니다 */
       var 칸자리 = document.getElementById('apply');
       if (!칸자리) { location.href = 'tel:' + 전화; return; }
-      닫기(true);
-      (document.getElementById('formContent') || 칸자리).scrollIntoView({ behavior: 'smooth', block: 'start' });   /* 신청 칸(이름 칸)부터 보이게 */
-      요청사항채우기(품목글);
+      닫기(false, function () {
+        (document.getElementById('formContent') || 칸자리).scrollIntoView({ behavior: 'smooth', block: 'start' });   /* 신청 칸(이름 칸)부터 보이게 */
+        요청사항채우기(품목글);
+      });
       return;
     }
-    닫기(true);
+    닫기(false, function () { 신청창으로(품목글); });
+  }
+  function 신청창으로(품목글) {
     window.신청창열기();
     /* 렌탈 칸은 누를 때마다 켜졌다 꺼지므로(11/6 재검수) 꺼져 있을 때만 켭니다. 정수기 화면은 인터넷 칸이 켜져 있으면 끕니다(메인은 그대로) */
     try {
@@ -718,6 +747,11 @@
       return 신청(글);
     }
     if (t.hasAttribute('data-dhai-ev')) 통계('ai_chat_' + t.getAttribute('data-dhai-ev'));
+    if (t.tagName === 'A' && !t.target && /^https?:/i.test(t.href || '') && 내칸() && !e.defaultPrevented && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+      e.preventDefault();
+      if (t.href.split('#')[0] === location.href.split('#')[0]) { 닫기(false, function () { location.hash = t.hash; }); return; }
+      location.replace(t.href);
+    }
   }
 
   function 시작() {
