@@ -302,7 +302,7 @@
       if (window.아래띠) window.아래띠.값바꾸기({});
       return;
     }
-    if (설) 설.innerHTML = 결.말 + (결.더말 ? '<br>' + 결.더말 : '');
+    if (설) 설.innerHTML = [결.말, 결.더말].filter(Boolean).join('<br>')   /* 12/1 본 안내가 빈 칸(3년 등)이면 빈 줄 없이 */;
     var 소유칸 = document.querySelector('.it-term');
     /* 사장님 11/16 「개월수 말고 년으로」 — 12로 나눠떨어지면 「5년」, 아니면 개월 그대로 */
     var 소유개월 = 결.소유권 ? parseInt(결.소유권, 10) : 0;
