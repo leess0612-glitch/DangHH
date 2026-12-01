@@ -76,6 +76,15 @@
        목록 카드에 보인 그 조합으로 계산기를 엽니다(안 그러면 카드 값과 상세 값이 달라 보입니다).
        자료에 없는 조합이면 무시하고 원래대로 엽니다. */
     try {
+      /* ★ 2026-12-01 짧은 주소 「#p=5.1」(약정 5년 · 관리 방식 2번째) — 사장님 「손님께 보낼 주소가 너무 길다」.
+         옛 「#pick=5년 약정|셀프 (12개월방문)」 주소도 그대로 열립니다. */
+      var 짧 = /[#&]p=(\d+)\.(\d+)/.exec(location.hash);
+      if (짧) {
+        var 짧관 = 관리목록(p)[+짧[2]];
+        var 짧약 = Object.keys(p.요금 || {}).map(function (k) { return k.split('|')[0]; })
+          .filter(function (a) { return a.indexOf(짧[1] + '년') === 0; })[0];
+        if (짧약 && 짧관 && (p.요금 || {})[짧약 + '|' + 짧관]) 첫 = { 약정: 짧약, 관리: 짧관 };
+      }
       var 찍 = /[#&]pick=([^&]*)/.exec(location.hash);
       if (찍) {
         var 쌍 = decodeURIComponent(찍[1]);
@@ -117,7 +126,7 @@
         고르개('관리 방식', p.관리 || [], 첫.관리, (p.관리 || []).length === 2) +
         (타사있나 ? 고르개('지금 쓰는 정수기', ['없어요', '있어요'], '없어요', true) : '') +
       '</div>' +
-      '<p class="it-after" id="설명"></p>' +
+      '<div class="it-after" id="설명"></div>' +
 
       ((p.상세 && p.상세.length)
         ? '<div class="it-detail"><h2>제품 상세</h2>' +
@@ -285,9 +294,54 @@
     });
   }
 
+  function 관리목록(p) {
+    if (p.관리 && p.관리.length) return p.관리;
+    var 목 = [];
+    Object.keys(p.요금 || {}).forEach(function (k) { var 관 = k.split('|')[1]; if (목.indexOf(관) < 0) 목.push(관); });
+    return 목;
+  }
+  function 짧은표시(p, 약, 관) {
+    var 년 = /^(\d+)년/.exec(약 || ''), 번 = 관리목록(p).indexOf(관);
+    return 년 && 번 >= 0 ? '#p=' + 년[1] + '.' + 번 : '';
+  }
+  window.짧은선택표시 = 짧은표시;
+
+  /* ★ 2026-12-01 사장님 「사람이 보는 글 문구를 더 깔끔하게 정렬·정리」
+     계산기가 한 줄로 이어 준 글(「1~3회차 월 5,500원 → 4~6회차 반값 15,450원 · 그 밖 기간은 30,900원」)을
+     ① 회차별 한 줄씩(왼쪽 기간 · 오른쪽 금액) ② 알릴 말(타사보상 증빙 등)은 아래 작은 글 ③ 순신규 혜택은 따로 한 줄로 나눠 보여 줍니다.
+     계산기 글(결.말)은 그대로 두므로 AI 상담 자료는 바뀌지 않습니다. */
+  function 안내정리(결) {
+    var 부분 = 결.말 ? 결.말.split(' · ') : [], 일정 = [], 메모 = [];
+    부분.forEach(function (t, i) {
+      var 평 = t.replace(/<[^>]+>/g, '');
+      if (i === 0 && /회차|처음|이후/.test(평)) {
+        t.split(/ → |입니다\. /).forEach(function (s) { 일정.push(s.replace(/입니다\.?$/, '')); });
+      } else if (/^그 밖 기간은|^<b>\d+회차부터/.test(t)) 일정.push(t);
+      else 메모.push(t);
+    });
+    function 줄(s) {
+      var 평 = s.replace(/<[^>]+>/g, '').trim();
+      var m = /^(처음 \d+개월|\d+(~\d+)?회차부터|\d+(~\d+)?회차|이후|그 밖 기간은)\s*(.*)$/.exec(평);
+      if (!m) return '<li><span class="it-sch-v">' + s + '</span></li>';
+      var 값글 = m[4].replace(/^요금$/, 셈부품.돈(결.값) + '원').replace(/^반값 /, '반값 ');
+      return '<li><span class="it-sch-k">' + m[1].replace('그 밖 기간은', '그 밖 기간') + '</span>' +
+             '<span class="it-sch-v">' + 값글.replace(/([\d,]+원)/g, '<b>$1</b>') + '</span></li>';
+    }
+    var 글 = '';
+    if (일정.length) 글 += '<ul class="it-sch">' + 일정.map(줄).join('') + '</ul>';
+    if (결.더말) 글 += '<p class="it-plus"><em>순신규</em>' + 결.더말 + '</p>';
+    if (메모.length) 글 += '<p class="it-note">' + 메모.join('<br>') + '</p>';
+    return 글;
+  }
+
   function 다시셈() {
     흐림표시();
     var 약 = 고름('약정'), 관 = 고름('관리 방식');
+    /* ★ 2026-12-01 지금 고른 약정·관리를 짧은 주소로 적어 둡니다 — 주소를 복사해 손님께 보내면 같은 조합으로 열림 */
+    try {
+      var 짧주 = 짧은표시(p, 약, 관);
+      if (짧주 && history.replaceState && location.hash !== 짧주) history.replaceState(null, '', location.pathname + location.search + 짧주);
+    } catch (e) {}
     var 타 = 고름('지금 쓰는 정수기') === '있어요';
     var 결 = 셈부품.셈(p, 약, 관, 타, 고른색());
     /* 색 이름 옆에 「+1,000원」을 붙여 줍니다 (감추지 않습니다) */
@@ -302,7 +356,7 @@
       if (window.아래띠) window.아래띠.값바꾸기({});
       return;
     }
-    if (설) 설.innerHTML = [결.말, 결.더말].filter(Boolean).join('<br>')   /* 12/1 본 안내가 빈 칸(3년 등)이면 빈 줄 없이 */;
+    if (설) 설.innerHTML = 안내정리(결);;
     var 소유칸 = document.querySelector('.it-term');
     /* 사장님 11/16 「개월수 말고 년으로」 — 12로 나눠떨어지면 「5년」, 아니면 개월 그대로 */
     var 소유개월 = 결.소유권 ? parseInt(결.소유권, 10) : 0;
@@ -313,7 +367,7 @@
          그 밖에는 예전과 같이 기본요금이고, 할인이 아예 없으면 기본요금으로 되돌립니다. */
       window.아래띠.값바꾸기({
         정상: (결.취소 != null ? 결.취소 : 결.기본),
-        프로모션: 결.값, 카드: 결.카드, 딱지: 결.딱글
+        프로모션: 결.값, 카드: 결.카드, 딱지: 결.딱글, 딱지들: 결.딱글들
       });
     }
   }

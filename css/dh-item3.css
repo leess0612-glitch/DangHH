@@ -92,9 +92,22 @@
 /* 2026-10-24 — 브랜드가 팔지 않는 약정·관리 짝(js/dh-item3.js 흐림표시). 누르면 다른 줄이 짝 있는 값으로 옮겨 갑니다 */
 .it-opt.짝없음{color:var(--c-sub);border-style:dashed;opacity:.5}
 
-.it-after{margin:16px 0 0;font-size:var(--t-sub);font-weight:var(--w-sub);
-  line-height:var(--lh-sub);color:var(--c-body)}
-.it-after b{color:var(--c-title);font-weight:700}
+/* ★ 2026-12-01 사장님 「프로모션 내용이 너무 작아 보기 어려워, 눈에 띄게」 — 연파랑 상자 · 글자 15px · 금액 파랑 */
+.it-after{margin:16px 0 0;padding:12px 14px;border-radius:12px;
+  background:var(--c-strong-bg);border:1px solid rgba(18,89,214,.18);
+  font-size:15px;font-weight:500;line-height:1.65;color:var(--c-title)}
+.it-after b{color:var(--c-strong);font-weight:800}
+.it-after:empty{display:none}
+.it-sch{list-style:none;margin:0;padding:0}
+.it-sch li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:3px 0}
+.it-sch li + li{border-top:1px dashed rgba(18,89,214,.18)}
+.it-sch-k{color:var(--c-sub);font-size:14px;font-weight:600;white-space:nowrap}
+.it-sch-v{text-align:right}
+.it-plus{margin:8px 0 0;font-size:14px;line-height:1.55}
+.it-plus em{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;font-style:normal;
+  font-size:12px;font-weight:700;background:var(--c-strong);color:#fff;vertical-align:1px}
+.it-note{margin:8px 0 0;font-size:13px;line-height:1.55;color:var(--c-sub)}
+.it-sch + .it-plus,.it-sch + .it-note{padding-top:8px;border-top:1px solid rgba(18,89,214,.18)}
 .it-after:empty{display:none}
 
 /* ── 제품 상세 그림 ────────────────────────────────────

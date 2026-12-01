@@ -98,3 +98,7 @@ body.bar3-on .mobile-cta-bar{display:none}
 @media(max-width:480px){
   .bar-cta{font-size:var(--t-h3)}
 }
+
+/* ★ 2026-12-01 딱지가 둘 이상이면 좁은 화면에서 다음 줄로 */
+.bar-key{flex-wrap:wrap;row-gap:4px}
+.bar-badge{white-space:nowrap}

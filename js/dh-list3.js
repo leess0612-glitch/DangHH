@@ -28,6 +28,23 @@
   var 고른거름 = { 브랜드: 코웨이칸 ? '코웨이' : (브랜드칸이름 || '전체'), 형태: '전체', 정수: '전체', 관리: '전체', 약정: '전체' };
   var 고른정렬 = '인기순';
   var 모두 = [];
+  /* ★ 2026-12-01 사장님 「뒤로가기 눌렀더니 필터가 다 빠졌어. 필터 유지해」
+     고른 필터·정렬·더보기 수를 이 탭(sessionStorage)에 적어 두고, **뒤로가기로 돌아왔을 때만** 되살립니다.
+     (메뉴로 새로 들어오면 처음 상태 — 예전과 같음) */
+  var 상태열쇠 = 'dh_목록상태:' + location.pathname;
+  function 상태적기() {
+    try { sessionStorage.setItem(상태열쇠, JSON.stringify({ 거름: 고른거름, 갈래: 고른갈래, 정렬: 고른정렬, 보임: 보임 })); } catch (e) {}
+  }
+  try {
+    var 들어옴 = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+    var 저장 = 들어옴 === 'back_forward' ? JSON.parse(sessionStorage.getItem(상태열쇠) || 'null') : null;
+    if (저장) {
+      Object.keys(저장.거름 || {}).forEach(function (k) { if (k in 고른거름) 고른거름[k] = 저장.거름[k]; });
+      if (저장.갈래) 고른갈래 = 저장.갈래;
+      if (저장.정렬) 고른정렬 = 저장.정렬;
+      if (저장.보임 > 보임) 보임 = 저장.보임;
+    }
+  } catch (e) {}
 
   function 막(s) {
     return String(s == null ? '' : s)
@@ -156,6 +173,14 @@
   }
 
   /* ── 카드 한 장 ────────────────────────────────────── */
+  /* ★ 2026-12-01 상세 화면으로 넘길 짧은 표시 #p=약정년.관리번호 (dh-item3.js 와 같은 규칙, 못 만들면 옛 #pick=) */
+  function 짧은표시(p, 약, 관) {
+    var 목 = (p.관리 && p.관리.length) ? p.관리 : [];
+    if (!목.length) Object.keys(p.요금 || {}).forEach(function (k) { var 관2 = k.split('|')[1]; if (목.indexOf(관2) < 0) 목.push(관2); });
+    var 년 = /^(\d+)년/.exec(약 || ''), 번 = 목.indexOf(관);
+    return 년 && 번 >= 0 ? '#p=' + 년[1] + '.' + 번 : '#pick=' + encodeURIComponent(약 + '|' + 관);
+  }
+
   function 카드만들기(p, 숨김) {
     var 값 = 대표값(p);
     if (!값) return '';
@@ -174,7 +199,7 @@
     return '<div class="li-item"' + (숨김 ? ' hidden' : '') + '>' +
       /* 약정·관리 유형을 골랐으면 카드에 보인 조합(약정·관리)으로 상세 계산기가 열리게 주소 끝에 적어 넘깁니다 */
       '<a class="li-card" href="' + 막(상세주소(p) +
-        ((고른거름.약정 !== '전체' || 고른거름.관리 !== '전체') ? '#pick=' + encodeURIComponent(값.약정 + '|' + 값.관리) : '')) + '">' +
+        ((고른거름.약정 !== '전체' || 고른거름.관리 !== '전체') ? 짧은표시(p, 값.약정, 값.관리) : '')) + '">' +   /* 12/1 짧은 주소 #p=5.1 */
       '<div class="li-photo"><img src="' + 밑동() + 'img/' + 막(p.사진) + '.jpg" alt="' + 막(p.이름) +
         '" loading="lazy" width="112" height="112"></div>' +
       '<div class="li-info">' +
@@ -376,6 +401,7 @@
       뒤채움 = setTimeout(채우기, 30);
     }
     뒤채움 = setTimeout(채우기, 300);
+    상태적기();
   }
   /* 찾기칸을 비웠을 때 찾기 부품(js/dh-find.js)이 부릅니다 — 목록을 처음처럼 24개로 다시 그립니다 (2026-11-03) */
   window.정수기목록처음 = function () { 보임 = 처음보임; 목록그리기(); };

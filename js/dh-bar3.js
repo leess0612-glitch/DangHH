@@ -108,6 +108,14 @@
       딱.hidden = !값.딱지;
       딱.className = 'bar-badge' +
         (값.딱지 && window.요금셈 ? ' ' + window.요금셈.딱지갈래(값.딱지) : '');
+      /* ★ 2026-12-01 프로모션이 둘 이상이면(1~3회차 5,500원 → 4~6회차 반값) 딱지 하나에 「+」로 이어 씁니다.
+         사장님 「딱지도 한 줄로 정리, 필요하면 줄 내려」 — 자리가 모자라면 딱지째 다음 줄로 내려갑니다(css .bar-key 줄바꿈). */
+      var 옛덧 = 딱.parentNode ? 딱.parentNode.querySelectorAll('.bar-badge.덧') : [];
+      Array.prototype.forEach.call(옛덧, function (e) { e.remove(); });
+      if (값.딱지들 && 값.딱지들.length > 1) {
+        딱.textContent = 값.딱지들.join(' + ');
+        딱.className = 'bar-badge' + (window.요금셈 ? ' ' + window.요금셈.딱지갈래(값.딱지들[0]) : '');
+      }
     }
 
     /* 가려 둘 때는 모든 제품에 같은 한 줄을 보입니다 (값은 적지 않습니다).
