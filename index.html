@@ -1503,7 +1503,7 @@ body.apply-open{ overflow:hidden; }
 
         <div class="dh-calc-result">
           <div class="dh-calc-result-label">받으실 수 있는 금액</div>
-          <div class="dh-calc-result-num"><em>최대</em> <strong id="dhCalcSum">0</strong>만원 <span class="dh-calc-plus">+ 추가혜택</span></div>
+          <div class="dh-calc-result-num"><em>최대</em> <strong id="dhCalcSum">0</strong>만원 <span class="dh-calc-plus">+ 비밀지원금</span></div>
           <div class="dh-calc-break" id="dhCalcBreak"></div>
           <!-- 2026-09-02: 맨 아래 '추가혜택 …… 상담 시 안내' 줄을 뺐다 (사장님 지시).
                같은 낱말이 한 화면에 세 번 나와 강조가 아니라 반복으로 읽혔다.
@@ -2099,7 +2099,7 @@ function promiseZoom(src){ document.getElementById('promiseViewerImg').src=src; 
         <h3>현금 지원 업계 최고<br>당일 바로 입금</h3>
         <div class="benefit-amount-highlight">
           <span class="amount-main">현금 지원 최대 132만원+α<br class="mob-br"> 업계 1등</span>
-          <span class="amount-sub">인터넷 52만원 + 유심 30만원 + 렌탈 50만원 + 추가혜택</span>
+          <span class="amount-sub">인터넷 52만원 + 유심 30만원 + 렌탈 50만원 + 비밀지원금</span>
         </div>
         <p>요금은 통신사 본사 그대로,<br>현금은 업계 최고 수준으로 드립니다.<br>타 업체가 더 준다면<br>차액의 120%를 보상해드려요.</p>
         <div class="benefit-guarantee">타 업체가 더 준다면<br class="mob-br"> 차액 120% 보상</div>
@@ -3275,7 +3275,7 @@ function dh계산기그리기() {
     /* 2026-09-02: '추가혜택 (상담 시 안내)'를 이 줄로 되돌렸다 (사장님 지시).
        아래에 따로 있던 주황 칸은 없앴다 — 한 화면에 같은 말이 세 번 나와 반복으로 읽혔다.
        금액이 없는 항목이라 주황(#F26100)으로 다른 항목과 구분한다. */
-    조각.push('<b class="extra">추가혜택</b> <span class="soft">(상담 시 안내)</span>');
+    조각.push('<b class="extra">비밀지원금</b> <span class="soft">(상담 시 안내)</span>');
     내역칸.innerHTML = 조각.join(' + ');
   }
 }

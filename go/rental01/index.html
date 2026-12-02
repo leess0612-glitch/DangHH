@@ -311,7 +311,7 @@ a{color:inherit;text-decoration:none}
     <label class="agree"><input type="checkbox" checked> (필수) 개인정보 수집·이용 동의(당현함) <a href="#" class="pvopen">보기</a></label>
     <label class="agree"><input type="checkbox" checked> (필수) 개인정보 제3자 제공 동의 <a href="#" class="pvopen">보기</a></label>
     <div class="err"></div>
-    <div class="dl" id="dlForm"><span class="dlm">🔥 지금 접수 고객 전용 추가 혜택</span><span class="dlt"></span></div>
+    <div class="dl" id="dlForm"><span class="dlm">🔥 지금 접수 고객 전용 비밀지원금</span><span class="dlt"></span></div>
     <button class="cta" type="submit">내 최대 지원금 확인하기</button>
   </form>
   <div class="mini"><span>상담 무료</span><span>본사 프로모션 동일 제공</span><span>차액 120% 보상</span></div>
@@ -509,7 +509,7 @@ a{color:inherit;text-decoration:none}
 </div>
 
 <!-- 아래 고정 띠: 전화·카톡·신청 세 길을 늘 보이게 -->
-<div class="dlbar" id="dlBar"><span class="dlm">🔥 지금 접수 고객 전용 추가 혜택</span><span class="dlt"></span></div>
+<div class="dlbar" id="dlBar"><span class="dlm">🔥 지금 접수 고객 전용 비밀지원금</span><span class="dlt"></span></div>
 <nav class="bar">
   <a class="t" href="tel:1600-4670">📞 전화<small>바로 연결</small></a>
   <a class="k" href="https://pf.kakao.com/_yxgTAs" target="_blank" rel="noopener">💬 카톡<small>편하게 문의</small></a>
@@ -653,7 +653,7 @@ document.getElementById('closeDone').onclick=function(){document.getElementById(
     칸.forEach(function(el){ if(!el) return;
       var m=el.querySelector('.dlm'), t=el.querySelector('.dlt');
       if(r>0){ el.classList.remove('off'); el.classList.toggle('hot',r<=600);
-        m.textContent='🔥 지금 접수 고객 전용 추가 혜택';
+        m.textContent='🔥 지금 접수 고객 전용 비밀지원금';
         t.innerHTML='<i>마감</i> <b>'+두(Math.floor(r/3600))+'</b><i>:</i><b>'+두(Math.floor(r%3600/60))+'</b><i>:</i><b>'+두(r%60)+'</b>'; t.style.display='';
       } else { el.classList.add('off'); el.classList.remove('hot');
         m.textContent='지금 신청해도 혜택 상담 가능해요'; t.style.display='none'; }
