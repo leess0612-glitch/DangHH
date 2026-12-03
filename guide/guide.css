@@ -160,7 +160,12 @@
 .gd-v2 .gd-table:has(th:nth-child(5)) td:first-child, .gd-v2 .gd-table:has(th:nth-child(5)) th:first-child { min-width: 9.5em; }
 .gd-v2 .gd-table table { min-width: 0; }   /* 11/23 검수: 칸 4개 이하 표는 화면 폭에 맞춤 */
 .gd-v2 .gd-table:has(th:nth-child(5)) table { min-width: 560px; }
-.gd-wrap:has(.gd-v2) .gd-summary { display: -webkit-box !important; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; height: auto !important; max-height: none !important; padding-bottom: 0 !important; border-bottom: 18px solid var(--c-strong-bg); }
+/* 12/3 사장님 「모바일에서 글이 잘려」: 세 줄 접힘에 펼치기 단추가 없었고, 아래 띠(테두리)는 폰 어두운 화면에서 색이 어긋남 → 상자(gd-sumbox)가 배경을 갖고 단추로 펼침 */
+.gd-sum-more { display: none; }
+.gd-wrap:has(.gd-v2) .gd-sumbox { background: var(--c-strong-bg); border-radius: 12px; padding: 18px 20px 6px; margin: 0 0 24px; }
+.gd-wrap:has(.gd-v2) .gd-summary { display: -webkit-box !important; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; height: auto !important; max-height: none !important; background: none; padding: 0; margin: 0; border: 0; border-radius: 0; }
+.gd-wrap:has(.gd-v2) .gd-summary.is-open { display: block !important; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.gd-wrap:has(.gd-v2) .gd-sum-more { display: block; width: 100%; margin: 6px 0 0; padding: 8px 0 10px; background: none; border: 0; color: var(--c-strong); font: inherit; font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; }
 
 @media (max-width: 600px) { .gd-v2 .gd-table.is-wide::before { content: "← 옆으로 밀어 보세요 →"; display: block; position: sticky; left: 0; padding: 6px 10px 2px; font-size: 12px; color: #8a8f98; } }
 
