@@ -469,14 +469,14 @@
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 열기(); });
     자리.insertBefore(b, 자리.firstChild);
   }
-  /* 아래 띠 단추 줄: 전화·카톡 다음, 큰 신청 단추 앞에 넣음 */
+  /* 아래 띠 단추 줄: 맨 끝(파란 신청 단추 오른쪽)에 넣음 */
   function 띠단추(칸) {
     if (칸.querySelector('.dhai-inbar')) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'dhai-inbar'; b.setAttribute('aria-label', 'AI 상담 열기');
     b.innerHTML = '<span class="dhai-face" aria-hidden="true"></span>AI 상담';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 열기(); });
-    칸.insertBefore(b, 칸.querySelector('.bar-cta'));
+    칸.appendChild(b);
   }
   function 뭉치만들기(원) {
     var 전화원 = 원.querySelector('a[href^="tel:"]'), 카톡원 = 원.querySelector('a[href*="kakao"]');
