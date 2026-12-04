@@ -645,7 +645,7 @@ document.getElementById('closeDone').onclick=function(){document.getElementById(
     if(!시작){ var 전=null; try{ 전=parseInt(localStorage.getItem(열쇠),10); }catch(e){}
       시작=(전&&지금()-전<길이)?전:지금();
       try{ sessionStorage.setItem(열쇠,String(시작)); localStorage.setItem(열쇠,String(시작)); }catch(e){} } }
-  function 남은(){ return 시작+길이-지금(); }
+  function 남은(){ var r=시작+길이-지금(); if(r<=0){ 시작=지금(); r=길이; try{ sessionStorage.setItem(열쇠,String(시작)); localStorage.setItem(열쇠,String(시작)); }catch(e){} } return r; } /* 시계고침 12/4: 끝나면 다시 60분 */
   function 두(n){return (n<10?'0':'')+n;}
   var 칸=[document.getElementById('dlForm'),document.getElementById('dlBar')];
   function 그리기(){
