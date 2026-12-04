@@ -1,0 +1,204 @@
+/* 가전렌탈 목록·상세 꾸밈 · dh-appl.css (2026-12-02, 목록 12-04 다시 짬) — 색·글자 값은 dh-frame.css 의 이름표만 씀
+   목록: 아정당·상부점·렌탈앤캐시처럼 컴퓨터는 왼쪽 거르개 + 오른쪽 결과, 폰은 아래에서 올라오는 거르개 창 */
+.ap-wrap{max-width:1080px;min-width:0;overflow-x:clip;margin:0 auto;padding:24px 16px calc(var(--bar-h,120px) + 24px)}
+.ap-wrap.ap-wide{max-width:1240px;overflow-x:visible}
+.ap-title{font-size:var(--t-h1);line-height:var(--lh-h1);font-weight:var(--w-h1);color:var(--c-title);margin:4px 0 6px;letter-spacing:-.02em}
+.ap-lead{color:var(--c-sub);font-size:15px;line-height:1.6;margin:0 0 20px;word-break:keep-all}
+
+/* 품목 줄 — 밑줄 탭 */
+.ap-tabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 22px;border-bottom:1px solid var(--c-line);scrollbar-width:none}
+.ap-tabs::-webkit-scrollbar{display:none}
+.ap-tabs a{flex:0 0 auto;position:relative;background:none;border-radius:0;padding:12px 14px 13px;color:var(--c-sub);text-decoration:none;font-weight:600;font-size:16px}
+.ap-tabs a:hover{color:var(--c-title)}
+.ap-tabs a[aria-current="page"]{color:var(--c-title);font-weight:800;background:none}
+.ap-tabs a[aria-current="page"]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:2px 2px 0 0;background:var(--c-title)}
+
+/* 틀: 왼쪽 거르개 + 오른쪽 결과 */
+.ap-shop{display:grid;grid-template-columns:232px minmax(0,1fr);gap:36px;align-items:start}
+.ap-side{position:sticky;top:calc(var(--h-header,64px) + 16px);max-height:calc(100vh - var(--h-header,64px) - var(--bar-h,90px) - 32px);display:flex;flex-direction:column}
+.ap-side-head{display:flex;align-items:center;justify-content:space-between;padding:2px 0 12px;border-bottom:2px solid var(--c-title)}
+.ap-side-head h2{margin:0;font-size:17px;font-weight:800;color:var(--c-title)}
+.ap-reset{border:0;background:none;padding:4px 0;font:inherit;font-size:13px;color:var(--c-sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ap-reset:hover{color:var(--c-title)}
+.ap-side-x,.ap-side-foot,.ap-side-dim,.ap-filter-btn{display:none}
+.ap-side-scroll{overflow-y:auto;overscroll-behavior:contain;padding:0 4px 8px 0;scrollbar-width:none}
+.ap-side-scroll::-webkit-scrollbar{width:0}
+.ap-side:hover .ap-side-scroll{scrollbar-width:thin;scrollbar-color:#D5D9E0 transparent}
+.ap-side-search{padding:14px 0 10px}
+.ap-side-search input{width:100%;height:40px;border:1px solid #D5D9E0;border-radius:6px;padding:0 12px;font:inherit;font-size:14px;background:#fff;color:var(--c-body)}
+.ap-side-search input:focus{outline:2px solid var(--c-strong);outline-offset:-1px;border-color:transparent}
+.ap-multi{display:flex;align-items:center;gap:8px;padding:4px 0 14px;font-size:14px;font-weight:600;color:var(--c-title);cursor:pointer;border-bottom:1px solid var(--c-line)}
+.ap-multi input,.ap-ck input{width:17px;height:17px;margin:0;flex:none;accent-color:var(--c-strong);cursor:pointer}
+.ap-shop .ap-fg{border-bottom:1px solid var(--c-line);padding:0;margin:0;background:none}
+.ap-fg h3{margin:0;padding:0}
+.ap-fg-head{display:flex;align-items:center;gap:6px;width:100%;padding:15px 0;border:0;background:none;font:inherit;font-size:15px;font-weight:700;color:var(--c-title);cursor:pointer;text-align:left}
+.ap-fg-head em{font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--c-strong);border-radius:9px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 5px}
+.ap-fg-head svg{margin-left:auto;color:var(--c-dim);transition:transform .15s}
+.ap-fg.on .ap-fg-head svg{transform:rotate(180deg)}
+.ap-fg-body{padding:0 0 14px}
+.ap-opts-list{list-style:none;margin:0;padding:0}
+.ap-opts-list.ap-two{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+.ap-ck{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;color:var(--c-body);cursor:pointer}
+.ap-ck .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-ck .n{font-size:12px;color:var(--c-dim);font-variant-numeric:tabular-nums}
+.ap-ck:hover .nm{color:var(--c-strong)}
+.ap-ck.zero{color:#B4B9C2}
+.ap-ck input:checked + .nm{font-weight:700;color:var(--c-title)}
+.ap-fg-more{margin:6px 0 0;padding:0;border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--c-strong);cursor:pointer}
+
+/* 결과 위 줄 */
+.ap-bar{display:flex;align-items:center;gap:12px;padding:2px 0 12px;border-bottom:1px solid var(--c-line)}
+.ap-count{margin:0;font-size:15px;color:var(--c-sub)}
+.ap-count b{color:var(--c-title);font-weight:800}
+.ap-sort{display:flex;margin-left:auto}
+.ap-sort button{position:relative;border:0;background:none;padding:4px 10px;font:inherit;font-size:14px;color:var(--c-dim);cursor:pointer}
+.ap-sort button + button::before{content:"";position:absolute;left:0;top:50%;width:1px;height:11px;margin-top:-5px;background:#D5D9E0}
+.ap-sort button[aria-pressed="true"]{color:var(--c-title);font-weight:700}
+.ap-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.ap-chips:empty{display:none}
+.ap-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 12px;border:1px solid var(--c-strong);border-radius:15px;background:#fff;
+  font:inherit;font-size:13px;font-weight:600;color:var(--c-strong);cursor:pointer}
+.ap-chip:hover{background:var(--c-strong-bg)}
+.ap-chip-reset{height:30px;padding:0 6px;border:0;background:none;font:inherit;font-size:13px;color:var(--c-sub);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* 상품 칸 */
+.ap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px;margin-top:20px}
+@media (min-width:1200px){.ap-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 18px}}
+.ap-card{display:flex;flex-direction:column;color:var(--c-body);text-decoration:none}
+.ap-card-img{position:relative;aspect-ratio:1/1;background:var(--dh-gray-100);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ap-card-img img{width:84%;height:84%;object-fit:contain;mix-blend-mode:multiply;transition:transform .25s ease}
+.ap-card:hover .ap-card-img img{transform:scale(1.04)}
+.ap-card-tag{position:absolute;left:10px;top:10px;padding:4px 8px;border-radius:4px;background:#fff;color:var(--c-strong);font-size:12px;font-weight:700;line-height:1.2;box-shadow:0 0 0 1px rgba(18,87,201,.18)}
+.ap-noimg{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--c-dim);font-weight:700;font-size:15px}
+.ap-card-body{padding:14px 2px 0;display:flex;flex-direction:column;flex:1}
+.ap-card-brand{margin:0 0 4px;display:flex;gap:6px;align-items:baseline;font-size:13px;color:var(--c-sub);min-width:0}
+.ap-card-brand b{font-weight:700;color:var(--c-body);flex:none}
+.ap-card-brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--c-dim)}
+.ap-card-name{margin:0 0 12px;font-size:15px;line-height:22px;font-weight:600;color:var(--c-title);word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:44px}
+.ap-card:hover .ap-card-name{text-decoration:underline;text-underline-offset:3px}
+.ap-card-price,.ap-card-cardp{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ap-card-price{margin-top:auto}
+.ap-card-price .k,.ap-card-cardp .k{font-size:13px;color:var(--c-sub)}
+.ap-card-price .v{font-size:14px;color:var(--c-title)}
+.ap-card-price .v b{font-size:19px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.ap-card-cardp{margin-top:2px}
+.ap-card-cardp .k,.ap-card-cardp .v{color:var(--c-highlight-text)}
+.ap-card-cardp .v{font-size:13px}
+.ap-card-cardp .v b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+.ap-card-co{margin:10px 0 0;padding-top:9px;border-top:1px solid var(--c-line);font-size:12px;color:var(--c-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-more-wrap{text-align:center;margin:40px 0 8px}
+.ap-more{height:46px;padding:0 32px;border-radius:6px;border:1px solid #C9CED6;background:#fff;font:inherit;font-size:15px;font-weight:700;color:var(--c-title);cursor:pointer}
+.ap-more:hover{border-color:var(--c-title)}
+.ap-empty{grid-column:1/-1;text-align:center;color:var(--c-sub);padding:56px 0}
+.ap-empty p{margin:0 0 16px}
+
+/* 태블릿·폰: 거르개는 「필터」 단추로 여는 창 */
+@media (max-width:1023px){
+  .ap-shop{grid-template-columns:minmax(0,1fr);gap:0}
+  .ap-filter-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #C9CED6;border-radius:6px;background:#fff;
+    font:inherit;font-size:14px;font-weight:700;color:var(--c-title);cursor:pointer;order:-1}
+  .ap-filter-btn em{font-style:normal;font-size:12px;color:#fff;background:var(--c-strong);border-radius:9px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 5px}
+  .ap-bar{flex-wrap:wrap;row-gap:8px}
+  .ap-count{order:0}
+  .ap-sort{order:1;margin-left:auto}
+  .ap-side{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:2000;max-height:86vh;max-height:86dvh;background:#fff;border-radius:16px 16px 0 0;
+    padding:0 20px;box-shadow:0 -8px 30px rgba(15,23,42,.18);transform:translateY(105%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+  .ap-side.open{transform:none;visibility:visible;transition:transform .22s ease}
+  .ap-side-head{padding:18px 0 12px;border-bottom-width:1px;border-color:var(--c-line);gap:12px}
+  .ap-side-head h2{margin-right:auto}
+  .ap-side-x{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:-8px;border:0;background:none;color:var(--c-title);cursor:pointer}
+  .ap-side-scroll{flex:1;min-height:0}
+  .ap-side-foot{display:block;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--c-line)}
+  .ap-side-go{width:100%;height:50px;border:0;border-radius:8px;background:var(--c-strong);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+  .ap-side-dim{display:block;position:fixed;inset:0;z-index:1999;background:rgba(15,23,42,.45)}
+  .ap-side-dim[hidden]{display:none}
+  html.ap-lock,html.ap-lock body{overflow:hidden}
+  .ap-ck{min-height:40px;font-size:15px}
+  .ap-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 14px}
+}
+@media (max-width:720px){
+  .ap-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+  .ap-sort{width:100%;margin-left:-10px;order:2}
+  .ap-card-name{font-size:14px;line-height:20px;min-height:40px;margin-bottom:10px}
+  .ap-card-price .v b{font-size:17px}
+  .ap-card-price .k{font-size:12px}
+  .ap-card-cardp .k{font-size:11.5px}
+  .ap-card-tag{left:6px;top:6px;font-size:11px;padding:3px 6px}
+}
+@media (prefers-reduced-motion:reduce){.ap-side,.ap-card-img img,.ap-fg-head svg{transition:none}}
+
+/* 품목 첫 화면 */
+.ap-hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 28px}
+@media (max-width:720px){.ap-hub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ap-hub a{display:flex;flex-direction:column;gap:4px;padding:20px 16px;border:1px solid var(--c-line);border-radius:14px;
+  text-decoration:none;color:var(--c-body);background:var(--c-card)}
+.ap-hub a b{font-size:18px}
+.ap-hub a span{font-size:13px;color:var(--c-sub)}
+.ap-hub a:hover{border-color:var(--c-strong)}
+
+/* 상세 */
+.ap-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.ap-detail{grid-template-columns:minmax(0,1fr);gap:16px}}
+.ap-photo{background:var(--dh-gray-100);border-radius:10px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ap-photo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.ap-brand{margin:0 0 4px;font-size:var(--t-sub);color:var(--c-sub);font-weight:600}
+.ap-name{margin:0 0 14px;font-size:var(--t-h1);line-height:var(--lh-h1);font-weight:var(--w-h1);color:var(--c-title)}
+.ap-opt-row{margin:0 0 12px}
+.ap-opts{display:flex;flex-wrap:wrap;gap:6px}
+.ap-opts .it-opt{min-width:0;flex:0 0 auto;padding:8px 12px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.3}
+.ap-opts .it-opt small{font-size:12px;font-weight:600;color:var(--c-sub)}
+.ap-opts .it-opt[aria-pressed="true"] small{color:inherit}
+/* 12/4 흐림 없앰 — 맞지 않는 조합을 눌러도 다른 칸이 알아서 맞춰져 모두 고를 수 있음(사장님 「막힌 것처럼 보여」) */
+.ap-price{margin:16px 0 0;padding:18px;border:1px solid var(--c-line);border-radius:10px;background:var(--c-card)}
+.ap-price-main{display:flex;justify-content:space-between;align-items:baseline}
+.ap-price-key{font-weight:700;color:var(--c-sub)}
+.ap-price-val b{font-size:var(--t-money);line-height:var(--lh-money);font-weight:var(--w-money);color:var(--c-title)}
+.ap-promo{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.ap-promo li{font-size:14px;color:var(--c-body)}
+.ap-promo em{font-style:normal;font-size:12px;font-weight:700;color:var(--c-highlight-text);background:var(--c-highlight-bg);
+  border:1px solid var(--c-highlight-line);border-radius:6px;padding:1px 6px;margin-right:6px}
+.ap-card-line{display:flex;flex-direction:column;gap:2px;width:100%;margin:12px 0 0;padding:10px 12px;border:1px solid var(--c-line);
+  border-radius:10px;background:var(--dh-gray-100);text-align:left;font:inherit;font-size:14px;cursor:pointer;color:var(--c-body)}
+.ap-card-line span:first-child{font-weight:700}
+.ap-card-line b{color:var(--c-highlight-text)}
+.ap-total{margin:12px 0 0;font-size:14px;color:var(--c-sub)}
+.ap-total b{color:var(--c-title)}
+.ap-note{margin:8px 0 0;font-size:12px;line-height:18px;color:var(--c-dim)}
+.ap-apply{width:100%;height:52px;margin:14px 0 0;border:0;border-radius:8px;background:var(--c-strong);color:#fff;font:inherit;font-weight:800;font-size:16px;cursor:pointer}
+.ap-sec{margin:36px 0 0}
+.ap-h2{font-size:var(--t-h2);line-height:var(--lh-h2);font-weight:var(--w-h2);margin:0 0 6px;color:var(--c-title)}
+.ap-sub{margin:0 0 12px;font-size:14px;color:var(--c-sub)}
+.ap-table-wrap{position:relative;overflow-x:auto;border:1px solid var(--c-line);border-radius:8px}
+.ap-table{width:100%;border-collapse:collapse;font-size:var(--t-table);min-width:520px}
+.ap-table th,.ap-table td{padding:10px 12px;border-bottom:1px solid var(--c-line);text-align:right;white-space:nowrap}
+.ap-table thead th{background:var(--dh-gray-100);font-size:13px;color:var(--c-sub);font-weight:700}
+.ap-table th[scope="row"],.ap-table thead th:first-child{text-align:left}
+.ap-table tr:last-child th,.ap-table tr:last-child td{border-bottom:0}
+.ap-table tr.on{background:var(--c-strong-bg)}
+.ap-table td.low{color:var(--c-strong);font-weight:800}
+.ap-table td.cd{color:var(--c-sub);font-size:13px}
+.ap-table-2{min-width:0}
+.ap-table-2 td{white-space:normal}
+.ap-pick{height:32px;padding:0 12px;border:1px solid var(--c-line);border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+tr.on .ap-pick{background:var(--c-strong);border-color:var(--c-strong);color:#fff}
+.ap-total-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 10px}
+@media (max-width:720px){.ap-total-pick{grid-template-columns:minmax(0,1fr)}}
+.ap-total-pick label{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--c-sub)}
+.ap-total-pick label{min-width:0}
+.ap-total-pick select{width:100%;min-width:0;height:44px;border:1px solid var(--c-line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px;background:#fff;max-width:100%}
+.ap-diff{margin:10px 0 0;font-size:15px}
+.ap-diff b{color:var(--c-strong)}
+.ap-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ap-desc img{display:block;width:100%;max-width:860px;margin:0 auto;height:auto}
+.ap-desc-none{padding:24px;border:1px dashed var(--c-line);border-radius:12px;color:var(--c-sub);text-align:center}
+.it-term{font-style:normal;font-weight:500;color:var(--c-sub);font-size:13px}
+
+/* 12-04: 컴퓨터에서는 사진이 따라 내려와 조건을 고르는 동안 늘 보이게 */
+@media (min-width:861px){.ap-detail > .ap-photo{position:sticky;top:calc(var(--h-header,64px) + 20px)}}
+
+/* 12/4 품목 탭 맨 끝 — 다른 가전 카톡 문의(첫 화면을 없애며 옮김) */
+.ap-tabs{align-items:center}
+.ap-tabs a.ap-tab-ask{margin-left:auto;padding:7px 14px;border:1px solid var(--c-line);border-radius:8px;background:#FEE500;border-color:#FEE500;color:#191919;font-size:14px;font-weight:700}
+.ap-tabs a.ap-tab-ask:hover{background:#F5DC00;color:#191919}
+@media (max-width:720px){.ap-tabs{flex-wrap:wrap;gap:0}.ap-tabs a{padding:11px 10px 12px;font-size:15px}.ap-tabs a[aria-current="page"]::after{left:10px;right:10px}.ap-tabs a.ap-tab-ask{order:-1;flex:1 0 100%;margin:0 0 8px;padding:10px 12px;text-align:center;font-size:14px}}
