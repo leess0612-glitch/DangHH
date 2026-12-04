@@ -652,7 +652,10 @@
     if (typeof window.신청창열기 !== 'function') {
       /* 신청창 대신 화면 안에 신청 칸(#apply)이 있는 화면(렌탈 첫 화면 등) — 그리로 내려가 요청사항을 채웁니다 */
       var 칸자리 = document.getElementById('apply');
-      if (!칸자리) { location.href = 'tel:' + 전화; return; }
+      if (!칸자리) {
+        try { if (typeof window.dhTrack === 'function') window.dhTrack('phone_click'); } catch (e) { }   /* 2026-12-04 링크 누름이 아니라 전화 신호가 빠지던 곳 — 문의(Contact)로 셈 */
+        location.href = 'tel:' + 전화; return;
+      }
       닫기(false, function () {
         (document.getElementById('formContent') || 칸자리).scrollIntoView({ behavior: 'smooth', block: 'start' });   /* 신청 칸(이름 칸)부터 보이게 */
         요청사항채우기(품목글);
