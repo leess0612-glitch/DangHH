@@ -511,21 +511,21 @@ document.getElementById('closeDone').onclick=function(){document.getElementById(
   window.addEventListener('popstate',function(){var 열린=ms.filter(function(m){return m.classList.contains('on')});if(!열린.length)return;뒤로중=true;열린.forEach(function(m){m.classList.remove('on')});setTimeout(function(){뒤로중=false},0)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')ms.forEach(function(m){m.classList.remove('on')})});})();</script>
 <script>
-/* 추가 혜택 시계(2026-11-23) — 손님이 처음 들어온 때부터 60분. 새로고침·재방문해도 다시 60분이 되지 않음
-   (같은 방문 안 새로고침은 이어짐, 시간이 끝난 뒤 새로 들어오면 다시 60분). */
+/* 추가 혜택 시계(2026-11-23) — 손님이 처음 들어온 때부터 60분. 새로고침·새 탭에서도 이어짐
+   (12/4 고침: 60분이 끝나면 그 자리에서 바로 다시 60분). */
 (function(){
   var 길이=3600, 다시=24*3600, 열쇠='dh_bonus_start', 시작=null;
   var 흉내초=null;
   var 지금=function(){return Math.floor(Date.now()/1000);};
   if(흉내초!=null){ 시작=지금()-길이+parseInt(흉내초,10); }
   else {
-    /* 같은 방문(같은 탭) 안에서는 새로고침해도 이어짐 → 시간이 끝났으면 끝난 채로.
+    /* 같은 방문(같은 탭) 안에서는 새로고침해도 이어짐 → 시간이 끝났으면 아래 남은()이 다시 60분.
        시간이 남아 있으면 새 탭에서도 이어짐. 시간이 끝난 뒤 새로 들어오면(새 방문) 다시 60분. */
     try{ 시작=parseInt(sessionStorage.getItem(열쇠),10); }catch(e){}
     if(!시작){ var 전=null; try{ 전=parseInt(localStorage.getItem(열쇠),10); }catch(e){}
       시작=(전&&지금()-전<길이)?전:지금();
       try{ sessionStorage.setItem(열쇠,String(시작)); localStorage.setItem(열쇠,String(시작)); }catch(e){} } }
-  function 남은(){ var r=시작+길이-지금(); if(r<=0){ 시작=지금(); r=길이; try{ sessionStorage.setItem(열쇠,String(시작)); localStorage.setItem(열쇠,String(시작)); }catch(e){} } return r; } /* 시계고침 12/4: 끝나면 다시 60분 */
+  function 남은(){ var r=시작+길이-지금(); if(r<=0&&흉내초==null){ 시작=지금(); r=길이; try{ sessionStorage.setItem(열쇠,String(시작)); localStorage.setItem(열쇠,String(시작)); }catch(e){} } return r; } /* 시계고침 12/4: 끝나면 다시 60분 */
   function 두(n){return (n<10?'0':'')+n;}
   var 칸=[document.getElementById('dlForm'),document.getElementById('dlBar')];
   function 그리기(){
