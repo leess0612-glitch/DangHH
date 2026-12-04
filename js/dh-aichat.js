@@ -132,7 +132,12 @@
     '@media (max-width:640px){.dhai-foot{padding:10px 12px calc(6px + env(safe-area-inset-bottom,0px))}}',
     /* 2026-11-30 2차(사장님) — ① 오른쪽 연락 상자가 있으면 그 안에 「AI 상담」 단추를 넣고 따로 뜨는 단추는 숨김
        ② 동그란 전화·카톡 단추가 있는 화면은 「+」 하나로 뭉치고 누르면 AI 상담·전화·카톡이 펼쳐짐 */
-    'html[data-dhai-mode=box] .dhai-fab,html[data-dhai-mode=menu] .dhai-fab,html[data-dhai-mode=stack] .dhai-fab{display:none!important}',
+    'html[data-dhai-mode=box] .dhai-fab,html[data-dhai-mode=menu] .dhai-fab,html[data-dhai-mode=stack] .dhai-fab,html[data-dhai-mode=bar] .dhai-fab{display:none!important}',
+    /* 2026-12-04 사장님 — 컴퓨터 화면에서 아래 띠(.bar3) 오른쪽에 「AI 상담」이 혼자 떠 있어서 띠 안(카톡 옆)으로 넣음. 폰은 띠가 좁아 그대로 */
+    '.bar-acts .dhai-inbar{flex:none;display:inline-flex;align-items:center;gap:8px;height:var(--h-control,48px);margin:0;padding:0 18px 0 6px;border:0;border-radius:var(--r-control,10px);background:#152F52;color:#fff;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1;cursor:pointer;white-space:nowrap}',
+    '.bar-acts .dhai-inbar:hover{background:#20436E}.bar-acts .dhai-inbar:active{transform:translateY(1px)}',
+    '.bar-acts .dhai-inbar .dhai-face{width:36px;height:36px}.bar-acts .dhai-inbar .dhai-face::after{width:9px;height:9px;border-width:2px}',
+    'html:not([data-dhai-mode=bar]) .dhai-inbar{display:none!important}',
     'html[data-dhai-mode=stack] .floating-btns{display:none!important}',
     '.dhai-inbox{display:flex!important;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;margin:0 0 8px;padding:0 10px;border:0!important;border-radius:8px;background:#152F52!important;color:#fff!important;font-family:inherit;font-size:15px;font-weight:750;letter-spacing:-.02em;line-height:1;cursor:pointer;box-sizing:border-box}',
     '.dhai-inbox:hover{background:#20436E!important}',
@@ -464,6 +469,15 @@
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 열기(); });
     자리.insertBefore(b, 자리.firstChild);
   }
+  /* 아래 띠 단추 줄: 전화·카톡 다음, 큰 신청 단추 앞에 넣음 */
+  function 띠단추(칸) {
+    if (칸.querySelector('.dhai-inbar')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'dhai-inbar'; b.setAttribute('aria-label', 'AI 상담 열기');
+    b.innerHTML = '<span class="dhai-face" aria-hidden="true"></span>AI 상담';
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 열기(); });
+    칸.insertBefore(b, 칸.querySelector('.bar-cta'));
+  }
   function 뭉치만들기(원) {
     var 전화원 = 원.querySelector('a[href^="tel:"]'), 카톡원 = 원.querySelector('a[href*="kakao"]');
     뭉치 = document.createElement('div'); 뭉치.className = 'dhai-stack';
@@ -499,7 +513,9 @@
   function 자리정하기() {
     var 뿌리칸 = document.documentElement, 자리 = 'fab';
     var 상자 = document.querySelector('.consult-panel'), 글상자 = document.querySelector('.dhf-box'), 글더하기 = document.querySelector('.dhf-fab'), 동그라미 = document.querySelector('.floating-btns');
-    if (상자 && 보임(상자)) { 상자단추(상자); 자리 = 'box'; }
+    var 띠칸 = document.querySelector('.bar3 .bar-acts');
+    if (띠칸 && window.innerWidth >= 720 && 보임(띠칸)) { 띠단추(띠칸); 자리 = 'bar'; }
+    else if (상자 && 보임(상자)) { 상자단추(상자); 자리 = 'box'; }
     else if (글상자 && 보임(글상자)) { 상자단추(글상자, 'dhf-b'); 자리 = 'box'; }
     else if (글더하기 && 보임(글더하기)) { var 목록 = 글더하기.querySelector('.dhf-menu'); if (목록) { 상자단추(목록, 'dhf-b'); 자리 = 'menu'; } }
     else if (동그라미 && 동그라미.querySelector('a')) {
