@@ -84,6 +84,9 @@
 .it-calc{margin-top:24px;padding-top:20px;border-top:1px solid var(--c-line)}
 .it-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px}
 .it-opts.two{grid-template-columns:1fr 1fr}
+/* 2026-12-04 삼성 — 「삼성구독 · 셀프관리 6개월 주기」처럼 긴 선택지는 한 줄에 다 읽히게 넓은 칸으로(폰에서는 한 줄에 하나) */
+.it-opts.wide{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.it-opts.wide .it-opt{padding:8px 14px;line-height:1.35}
 .it-opt{letter-spacing:var(--ls-chip);min-height:var(--h-control);padding:0 12px;cursor:pointer;
   background:var(--c-card);border:1px solid var(--c-line);border-radius:var(--r-pill);
   color:var(--c-body);font-family:inherit;font-size:var(--t-body);font-weight:500}

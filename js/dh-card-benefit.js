@@ -20,7 +20,7 @@ window.카드가림 = false;   /* true 로 바꾸면 9/11 처럼 「제휴카드
 window.제휴카드자료 = {};
 
 (function () {
-  var 브랜드들 = ['coway', 'sk', 'cuckoo', 'lg', 'chungho', 'qming', 'wells'];  /* 루헨스 2026-11-06 렌탈 종료로 뺌 */
+  var 브랜드들 = ['coway', 'sk', 'cuckoo', 'lg', 'chungho', 'qming', 'wells', 'samsung'];  /* 루헨스 2026-11-06 렌탈 종료로 뺌 */
 
   function 돈(n) { return Number(n).toLocaleString('ko-KR'); }
   function 막(s) {
@@ -36,13 +36,18 @@ window.제휴카드자료 = {};
         var 추가 = g[2] || 0;
         return { 실적: g[0], 기본: g[1], 추가: 추가, 합: g[1] + 추가 };
       });
-      return { 이름: c.이름, 구간: 구간, 메모: c.메모 || '' };
+      return { 이름: c.이름, 구간: 구간, 메모: c.메모 || '', 렌탈사: c.렌탈사 || '' };
     });
 
-    var 깎을돈 = 0;
+    var 깎을돈 = 0, 깎을돈들 = null;
     카드들.forEach(function (c) {
-      if (c.구간[0] && c.구간[0].실적 === 30) 깎을돈 = Math.max(깎을돈, c.구간[0].합);
+      if (c.구간[0] && c.구간[0].실적 === 30) {
+        깎을돈 = Math.max(깎을돈, c.구간[0].합);
+        /* 2026-12-04 삼성 — 카드가 렌탈사마다 다릅니다(삼성구독·이니·스마트…). 렌탈사별 30만원 구간 최대값을 따로 둡니다. */
+        if (c.렌탈사) { 깎을돈들 = 깎을돈들 || {}; 깎을돈들[c.렌탈사] = Math.max(깎을돈들[c.렌탈사] || 0, c.구간[0].합); }
+      }
     });
+    if (카드들.some(function (c) { return c.렌탈사; })) 깎을돈들 = 깎을돈들 || {};
     /* 좋은 카드가 위로 — 30만원 구간 합계가 큰 순서, 30만원 구간이 없는 카드는 아래 */
     카드들.sort(function (a, b) {
       var x = a.구간[0].실적 === 30 ? a.구간[0].합 : -1;
@@ -52,6 +57,14 @@ window.제휴카드자료 = {};
 
     window.제휴카드자료[브랜드] = {
       깎을돈: 깎을돈,
+      /* 고른 선택지(관리 칸 = 「렌탈사 · …」)의 카드 할인. 렌탈사 카드가 없으면 null(그 렌탈사는 제휴카드 없음).
+         렌탈사를 적지 않은 브랜드는 늘 깎을돈 */
+      깎기: function (관리) {
+        if (!깎을돈들) return 깎을돈;
+        var s = String(관리 || '');
+        for (var k in 깎을돈들) if (s.indexOf(k + ' · ') === 0) return 깎을돈들[k];
+        return null;
+      },
       기준: '전월 30만원 이상',
       달: 자료.달,
       표: function () { return 표그리기(자료, 카드들); }

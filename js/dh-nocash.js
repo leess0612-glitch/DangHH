@@ -95,7 +95,7 @@
        → 일반 정수기(/water/)의 다른 브랜드 제품·브랜드 목록은 아무것도 바꾸지 않습니다(세기 0).
        코웨이 전용판(/water-c/) 안과 코웨이 문 손님은 전과 같이 막습니다
        (브랜드 목록은 알약으로 코웨이를 고를 수 있어 세기 2, 제품은 세기 1). */
-    else if (/\/water-c\//.test(길) || 코웨이문) 세기 = /^(sk|cuckoo|lg|chungho|wells|ruhens|qming)$/i.test(폴더) ? 2 : 1;
+    else if (/\/water-c\//.test(길) || 코웨이문) 세기 = /^(sk|cuckoo|lg|chungho|wells|ruhens|qming|samsung)$/i.test(폴더) ? 2 : 1;
     else 세기 = 0;
   } else if (/\/reviews(?:\/|\.html|$)/.test(길)) {
     /* ★ 2026-11-03 — 설치 후기 게시판(/reviews/)은 코웨이 후기가 함께 실리므로 늘 전부 바꿉니다.

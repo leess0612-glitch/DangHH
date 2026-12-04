@@ -123,7 +123,7 @@
 
       '<div class="it-calc">' +
         고르개('약정', p.열 || [], 첫.약정, false) +
-        고르개('관리 방식', p.관리 || [], 첫.관리, (p.관리 || []).length === 2) +
+        고르개('관리 방식', p.관리 || [], 첫.관리, (p.관리 || []).length === 2, 자료 && 자료.관리제목) +
         (타사있나 ? 고르개('지금 쓰는 정수기', ['없어요', '있어요'], '없어요', true) : '') +
       '</div>' +
       '<div class="it-after" id="설명"></div>' +
@@ -165,10 +165,13 @@
     달기();
   }
 
-  function 고르개(이름, 목, 고름, 두칸) {
+  function 고르개(이름, 목, 고름, 두칸, 보임) {
     if (!목.length) return '';
-    return '<div class="it-row"><span class="it-label">' + 막(이름) + (이름 === '약정' ? ' <em class="it-term"></em>' : '') + '</span>' +
-      '<div class="it-opts' + (두칸 ? ' two' : '') + '" data-고르개="' + 막(이름) + '">' +
+    /* 보임 = 화면에 쓰는 이름(2026-12-04 삼성 「렌탈사·관리」). 이름은 고름()이 찾는 열쇠라 그대로 둡니다. */
+    return '<div class="it-row"><span class="it-label">' + 막(보임 || 이름) + (이름 === '약정' ? ' <em class="it-term"></em>' : '') + '</span>' +
+      '<div class="it-opts' + (두칸 ? ' two' : '') +
+        (목.some(function (v) { return / · /.test(String(v)); }) ? ' wide' : '') +   /* 12/4 렌탈사·관리를 글로 적은 선택지(삼성)만 넓은 칸 */
+        '" data-고르개="' + 막(이름) + '">' +
       목.map(function (v) {
         return '<button type="button" class="it-opt" aria-pressed="' + (v === 고름) +
                '" data-값="' + 막(v) + '">' + 막(셈부품.짧게(v)) + '</button>';
@@ -462,6 +465,8 @@
            (예전에는 색 이름만 바꿔서 비싼 색을 골라도 싼 값이 그대로 보였습니다) */
         /* ★ 2026-10-06 — 큰 사진도 그 색으로 바꿉니다(예전에는 사진이 한 장 그대로였습니다) */
         사진바꾸기(색.getAttribute('data-이름'));
+        /* 12/4 삼성 — 바꾼 색을 안 파는 렌탈사를 고르고 있었으면 같은 약정에서 파는 첫 선택지로 옮깁니다 */
+        짝맞추기(document.querySelector('[data-고르개="약정"]'));
         다시셈();
         return;
       }
@@ -472,6 +477,16 @@
           x.setAttribute('aria-pressed', x === 옵 ? 'true' : 'false');
         });
         짝맞추기(옵칸);
+        /* 12/4 삼성 — 그래도 짝이 없으면(그 렌탈사가 지금 색을 안 팖) 색을 그 렌탈사가 파는 첫 색으로 바꿉니다 */
+        var 관지금 = 고름('관리 방식'), 허용 = p.색제한 && p.색제한[관지금];
+        if (허용 && 허용.indexOf(고른색()) < 0) {
+          var 새색 = document.querySelector('.it-color[data-이름="' + 허용[0].replace(/"/g, '') + '"]');
+          if (새색) {
+            [].forEach.call(새색.parentElement.children, function (x) { x.setAttribute('aria-pressed', x === 새색 ? 'true' : 'false'); });
+            사진바꾸기(허용[0]);
+            짝맞추기(옵칸);
+          }
+        }
         다시셈();
         return;
       }
