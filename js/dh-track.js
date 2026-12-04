@@ -92,6 +92,10 @@ function dhTrack(action, opts){
     var metaName = { lead_submit:'Lead', kakao_click:'Contact', phone_click:'Contact' }[action];
     if(metaName) fbq('track', metaName, { content_name: DH_PAGE + '/' + action });
     else fbq('trackCustom', action, { content_name: DH_PAGE });
+    /* 2026-12-04 이성수 사장님 「고쳐. 사이트의 모든 곳」 — 메타 광고 세트가 배우는 「문의(Contact)」에
+       신청서 제출도 넣는다. 우리 판정(전화+카톡+신청서)과 메타가 찾는 손님 기준을 같게 맞추기 위함.
+       신청(Lead) 신호는 위에서 그대로 따로 나간다(잠재 고객 숫자는 바뀌지 않음). */
+    if(action === 'lead_submit') fbq('track', 'Contact', { content_name: DH_PAGE + '/lead_submit' });
   }
   /* 3) 네이버 (ID를 채운 경우에만)
      2026-08-28 : 옛 방식 wcs.cnv 는 전환을 번호로만 구분해 신청·카톡·전화가 한 덩어리로 뭉쳤다.
