@@ -235,6 +235,84 @@ a{color:inherit;text-decoration:none}
 <meta property="og:title" content="당현함 | 설치한 날 저녁 6시 현금 지급">
 <meta property="og:url" content="https://danghh.com/go/internet01/">
 <meta property="og:image" content="https://danghh.com/images/share-main.png">
+<style>
+.same{max-width:400px;margin:20px auto 0;display:grid;gap:8px}
+.same .r{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;text-align:left}
+.same .k{font-weight:900;font-size:15px;letter-spacing:-.4px}
+.same .v{font-size:14px;color:var(--sub);font-weight:700;letter-spacing:-.3px}
+.same .t{font-size:13px;font-weight:900;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.same .t.eq{background:#EEF2F7;color:var(--sub)}
+.same .r.big{border:2px solid var(--b6);box-shadow:0 6px 18px rgba(18,87,201,.14)}
+.same .r.big .k,.same .r.big .v{color:var(--b6)}
+.same .t.df{background:var(--yel);color:var(--b9)}
+.tcar{margin:20px -20px 0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tcar::-webkit-scrollbar{display:none}
+.trk{display:flex;gap:10px;padding:4px 20px 8px}
+.tc{flex:0 0 84%;max-width:340px;scroll-snap-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;text-align:left;box-shadow:0 4px 14px rgba(15,23,42,.06);display:flex;flex-direction:column}
+.tc .tb{align-self:flex-start;font-size:12.5px;font-weight:900;color:var(--b6);background:#EAF1FD;border-radius:999px;padding:3px 10px}
+.tc .tt3{margin-top:10px;font-size:16px;font-weight:900;line-height:1.4;letter-spacing:-.5px}
+.tc .tx{margin-top:8px;font-size:14px;line-height:1.6;color:#374151;letter-spacing:-.3px;flex:1}
+.tc .tm{margin-top:12px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--sub);font-weight:700}
+.tc .st{color:#F5B301;letter-spacing:1px}
+.tdots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.tdots i{width:6px;height:6px;border-radius:50%;background:#CBD5E1;transition:all .25s}
+.tdots i.on{width:18px;border-radius:3px;background:var(--b6)}
+.reviews.one{grid-template-columns:1fr;margin-top:18px}
+.stats.onblue{margin-top:0}
+.formmid{background:var(--b6);padding:30px 0}
+.formmid .formcard{margin:0 14px}
+.stats.onblue div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.stats.onblue b{color:var(--yel)}
+.stats.onblue span{color:#DCE7FB}
+</style>
+<style>
+.mr-row i{transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.mr-row:nth-child(2) i{transition-delay:.5s}
+.mr-row:nth-child(3) i{transition-delay:1s}
+.mr-row.me i{transition-delay:1.7s;transition-duration:1.3s}
+.mr-row.me b{transition:opacity .4s 2.9s}
+.mr:not(.on) .mr-row i,.mr:not(.on) .mr-row.me b{transition-duration:0s;transition-delay:0s}
+</style>
+<style>
+#diffbox .same .r{opacity:0;transform:translateX(-24px);transition:opacity .45s,transform .55s cubic-bezier(.2,.9,.3,1.2)}
+#diffbox.on .same .r{opacity:1;transform:none}
+#diffbox.on .same .r:nth-child(2){transition-delay:.12s}
+#diffbox.on .same .r:nth-child(1),#diffbox.on .same .r:nth-child(2){animation:dfDim .4s .75s forwards}
+@keyframes dfDim{to{opacity:.45;filter:grayscale(1)}}
+#diffbox .same .r.big{transform:scale(.7)}
+#diffbox.on .same .r.big{transform:scale(1.04);transition-delay:.3s;transition-duration:.4s,.5s}
+#diffbox.on .same .t.df{animation:dfPulse 1.1s .8s infinite}
+@keyframes dfPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,214,0,.7)}50%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(255,214,0,0)}}
+.darr{display:flex;flex-direction:column;align-items:center;margin:14px 0 6px;opacity:0;transition:opacity .25s .7s}
+#diffbox.on .darr{opacity:1}
+.darr i{width:14px;height:14px;border-right:4px solid var(--b6);border-bottom:4px solid var(--b6);transform:rotate(45deg);margin-top:-6px;animation:dfArr 1.2s infinite}
+.darr i:nth-child(2){animation-delay:.2s}
+@keyframes dfArr{0%,100%{opacity:.25}50%{opacity:1}}
+.cashwin{position:relative;overflow:hidden;max-width:400px;margin:0 auto;background:linear-gradient(135deg,var(--b9),var(--b6));border-radius:20px;padding:22px 16px 20px;color:#fff;text-align:center;box-shadow:0 12px 28px rgba(18,87,201,.35);opacity:0;transform:translateY(26px) scale(.94);transition:opacity .4s .8s,transform .5s .8s cubic-bezier(.2,.9,.3,1.25)}
+#diffbox.on .cashwin{opacity:1;transform:none}
+.cashwin::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg)}
+#diffbox.on .cashwin::after{animation:dfShine 2.6s 1.9s infinite}
+@keyframes dfShine{0%{left:-60%}55%,100%{left:130%}}
+.cw1{font-size:15px;font-weight:700;color:#DCE7FB;letter-spacing:-.3px}
+.cw2{margin-top:6px;font-size:31px;font-weight:900;letter-spacing:-1.2px;line-height:1.25}
+.cw2 .mk{position:relative;display:inline-block;color:var(--b9);padding:0 6px;z-index:0}
+.cw2 .mk::before{content:"";position:absolute;left:0;right:0;top:8%;bottom:4%;background:var(--yel);border-radius:6px;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .45s 1.25s cubic-bezier(.6,0,.2,1)}
+.cw2 .mk{color:#fff;transition:color .2s 1.45s}
+#diffbox.on .cw2 .mk{color:var(--b9);animation:dfPunch .45s 1.7s}
+#diffbox.on .cw2 .mk::before{transform:scaleX(1)}
+@keyframes dfPunch{0%{transform:scale(1)}45%{transform:scale(1.13) rotate(-1.5deg)}100%{transform:scale(1)}}
+.cw3{margin-top:6px;font-size:18px;font-weight:800;letter-spacing:-.5px}
+.cw3 b{color:var(--yel);font-size:22px}
+.coin{position:absolute;bottom:-34px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3A3,var(--yel) 55%,#E0A800);color:#8A5A00;font-weight:900;font-size:14px;line-height:28px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25);opacity:0}
+.cashwin p{position:relative;z-index:1}
+.coin{z-index:0}
+.coin.c1{left:3%}.coin.c2{left:13%;width:22px;height:22px;line-height:22px;font-size:11px}.coin.c3{right:12%}.coin.c4{right:3%;width:22px;height:22px;line-height:22px;font-size:11px}
+#diffbox.on .coin{animation:dfCoin 2.8s infinite ease-out}
+#diffbox.on .coin.c1{animation-delay:1.7s}#diffbox.on .coin.c2{animation-delay:2.3s}#diffbox.on .coin.c3{animation-delay:2s}#diffbox.on .coin.c4{animation-delay:2.7s}
+@keyframes dfCoin{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.95}70%{opacity:.85}100%{transform:translateY(-190px) rotate(300deg);opacity:0}}
+#diffbox:not(.on) *,#diffbox:not(.on) *::before{transition-delay:0s!important;transition-duration:0s!important}
+@media (prefers-reduced-motion:reduce){#diffbox *,#diffbox *::before,#diffbox *::after{animation:none!important;transition:none!important}#diffbox .same .r,#diffbox .darr,#diffbox .cashwin{opacity:1;transform:none}#diffbox .cw2 .mk{color:var(--b9)}#diffbox .cw2 .mk::before{transform:none}}
+</style>
 <style id="마감시계">
 .dl{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:2px 0 10px;padding:9px 10px;border-radius:12px;
  background:linear-gradient(90deg,#fff1f1,#ffe6e6);border:1.5px solid #ffb4b4;color:#d61f1f;font-weight:800;font-size:14.5px;letter-spacing:-.3px;line-height:1.3;text-align:center}
@@ -297,7 +375,54 @@ a{color:inherit;text-decoration:none}
   <p class="note">※ 통신요금 연체·미납 또는 신용불량 시 가입 제한</p>
 </div></div>
 
-<!-- ② 공감 -->
+
+<!-- ② 증거 -->
+<section class="sec">
+  <h3>설치한 날 저녁 6시<br><span class="hl">오늘도 현금이 나갔습니다</span></h3>
+  <div class="paid"><div class="top">사은품 지급 명단 <span id="paidDate"></span></div><div class="vw"><div class="tr" id="paidTrack"></div></div></div>
+  <div class="stats"><div><b>14년</b><span>당일 지급</span></div><div><b>10만+</b><span>누적 가입</span></div><div><b>2만+</b><span>고객 후기</span></div></div>
+</section>
+<!-- ③ 손님 말 -->
+<!-- ⑦ 후기(실제 사진·카톡) -->
+<section class="sec gray">
+  <h3>설치하신 분들이<br><span class="hl">직접 남겨주셨어요</span></h3>
+  <div class="tcar" id="tcar"><div class="trk" id="trk"><div class="tc"><div class="tb">LG U+ 인터넷</div><p class="tx">이사 후 신규 인터넷 설치를 알아보다가 당현함이 사은품을 제일 많이준다고해서 상담해봤는데 진짜 제일 많이 줘서 바로 가입했습니다!<br>기사님도 가장 빠른 날에 와주시고 오후5시 넘어서 설치가 완료됐는데 거의 1시간만에 당일 사은품 지급되었어요 무조건 당현함에서 인터넷 설치하세요!!</p><div class="tm"><span class="st">★★★★★</span><span>ji***님</span></div></div><div class="tc"><div class="tb">SK브로드밴드 인터넷</div><p class="tx">어디서 설치할지 알아보다 당현함을 알게되었어요<br>설치 빠르고 간편하게 했습니다<br>3사 모두 가격비교가 되어 한눈에 파악이 쉽게 되었어요<br>원하는 날짜에 손쉽게 설치했고 기사님도 친절하셨어요<br>상담하시는 분도 물론이구요 무엇보다 가격비교가 한눈에 되어서 좋았습니다<br>설치 현금선물도 당일날 오후에 바로 입금 되었습니다<br>다음번에도 당현함에서 할것 같아요 3년뒤에 또 부탁드릴게요<br>추천합니다~</p><div class="tm"><span class="st">★★★★★</span><span>Fn***님</span></div></div><div class="tc"><div class="tb">KT 인터넷</div><p class="tx">벌써 3번째 당현함 이용중입니다.<br>3년 약정이니 7년째네요 ㅎㅎ<br>인터넷 다른 가입 찾아보셔도 당현함이 최고입니다.<br>아정* 이런곳은 광고만 많이 하지 지원금에서 당현함을 이길수 없습니다.<br>SK 애플티비로 쓰다가 다시 지니 셋탑쓰니 역시 편합니다.<br>새로나온 셋탑박스 유튜브 속도도 아주 빠릅니다.</p><div class="tm"><span class="st">★★★★★</span><span>청포***님</span></div></div><div class="tc"><div class="tb">SK브로드밴드 인터넷</div><p class="tx">현금많이 주는곳 알아보다 당현함을 알게되었습니다 카톡 채널에서 응답도 빠르고 상담도 잘해주더라구요 현금도 당일지급이었어요 다음 렌탈도 여기서 하려구요 당현함 강추입니다</p><div class="tm"><span class="st">★★★★★</span><span>부산***님</span></div></div><div class="tc"><div class="tb">SK브로드밴드 인터넷</div><p class="tx">유튜브에서 검색 후 광고중에<br>제일 인기 창을 열어서 비교 후에<br>가입했습니다.<br>가입 절차도 상당히 친절하게 진행되서<br>7월말 보다 빠르게 설치까지되서<br>8월초 폰 유심도 안전하게 받아서,<br>잘 설치했습니다.~ 😃<br>8월초 휴가전에 다 잘 마무리했습니다.^^<br>또 다른 곳 보다 사은품도 👍 이고,<br>다른 곳 보다 더 친절한 상담도 👍 이였습니다.<br>다른 분들에게 소개할만 한 곳입니다.~ 😃<br>다시 찾아 뵐 께요. 👌</p><div class="tm"><span class="st">★★★★★</span><span>비처***님</span></div></div><div class="tc"><div class="tb">SK브로드밴드 인터넷</div><p class="tx">충전으로 사용할수있어서 너무 좋네요 넷플리스 유투브도 빨리빨리 전환이 잘돼구요 설치기사님도 친절하게 설명잘해주시고 1시간도<br>안걸리게 빠른설치 해주셨어요 최고최고 입니다<br>벌써 3번째 당영함에서 인터넷 티비 바꾸는거지만 확실히 혜택이<br>좋아요 감사합니다 ^^</p><div class="tm"><span class="st">★★★★★</span><span>데빌**님</span></div></div><div class="tc"><div class="tb">KT 인터넷</div><p class="tx">전에 쓰던 인터넷 티비가 3년약정이 끝나 이곳저곳 알아보던중에 많은 업체들이 있었는데<br>여기가 후기도 많고 지원금도 만족할만큼 제일 높아서 선택을 하게되었어요<br>상담할때도 깔끔하게 묻는것만 대답해주시고 다른 일절 불편하게 하는 일 권유 등 그런게 없어서 더 좋았구요<br>꼼꼼한편이라 엑셀로 비교해가면서 알아보고 선택했습니다<br>만족하면서 쓰고있고 약정 지나면 또 올게요!</p><div class="tm"><span class="st">★★★★★</span><span>리루***님</span></div></div><div class="tc"><div class="tb">KT 인터넷</div><p class="tx">벌써 당현함에서 3번째 인터넷+tv 신청을 했네요<br>이번에는 kt로 하였습니다 기가지니 이용하고싶어서요<br>상담도 친절하게 잘해주시고 설치도 원하는날 해주셨어요<br>사은품도 설치당일 연락하니 바로 받았습니다<br>인터넷+tv 변경 사은품 잘받고싶으면 당현함이 최고같아요<br>지인에게도 추천했습니다 가입했다고 연락오면 추천 이벤트참여 할게요<br>3년뒤에 또 신청하러 올게요 감사합니다~</p><div class="tm"><span class="st">★★★★★</span><span>찹쌀**님</span></div></div><div class="tc"><div class="tb">KT 인터넷</div><p class="tx">딸이 당현함에서 정수기를 가입하고 타사보다 훨씬 사은품을 많이받았다는소리를 듣고<br>인터넷티비가 약정 만료가 되어 다른회사와 비교를 해보다가<br>당현함이 제일 조건이 좋아서 여기서 가입하게 되었습니다~<br>총각이 친절하게 안내도 잘하고 설명도 잘 알아듣기 쉽게 해줘서 사은품도 많이받고<br>기분좋게 가입했습니다 ~</p><div class="tm"><span class="st">★★★★★</span><span>ki*님</span></div></div><div class="tc"><div class="tb">KT 인터넷</div><p class="tx">- 벌써 3번째하고 있습니다. 매번 하면서 다른곳과 비교해 보지만 이곳이 최고 입니다.<br>- 그리고 과거에 신청했던 이력을 말씀드리면 추가 사은품도 고려해 주십니다.^^<br>- 특히, 제가 모르고 있던 핸드폰 결합도 함께 안내해 줘서 추가적인 할인도 받을수 있었습니다.<br>- 중간에 상품이 변경되었는데 아무 문제 없이 친절히 안내해 주시고 제신청해 주셔서 문제없이 해결했습니다.</p><div class="tm"><span class="st">★★★★★</span><span>전문***님</span></div></div><div class="tc"><div class="tb">SK브로드밴드 인터넷</div><p class="tx">이곳저곳 유튜브나 웹에서 광고하는 여러곳 보다가 우연히 블로그에 유난히 눈에들어와 뒤도생각하지않고<br>바로 전화상담하였습니다.<br>당일접수하고 이것저것 상세히 설명까지해주셔서 빠르게설치까지 쉽게 하였습니다.<br>설치후 사은품 바로 지급받고 기분 좋은 하루였네요</p><div class="tm"><span class="st">★★★★★</span><span>올바***님</span></div></div><div class="tc"><div class="tb">SK브로드밴드 인터넷</div><p class="tx">벌써 3년이 또 지났고, 당혐함에 연락함.<br>3년 전에 여러군데 검색해서 알아 봤는데, 솔직히 가장 현금 지원이 많았기에<br>LG로 가입 했었음.<br>이번에는 SK로 갈아 탔고 혹시나 하는 마음에 몇군데 알아 봤는데<br>역시나 당현함 이였음.<br>인터넷 선은 거실과 안방으로 잘 연결 했고, 작은 방에서 무선으로 컴퓨터와도 잘 연결 됨.</p><div class="tm"><span class="st">★★★★★</span><span>토리*님</span></div></div></div></div><div class="tdots" id="tdots"></div>
+  <div class="reviews one"><div class="k"><img src="img/paidboard.webp" alt="당현함 카페 사은품 지급 명단·인터넷 설치 후기 게시판" loading="lazy"></div></div>
+</section>
+<!-- ④ 원리 -->
+
+<!-- 원리: 요금·설치는 같고 차이는 사은품 하나 -->
+<section class="sec gray" id="diffbox">
+  <h3>어디서 가입해도 같은 인터넷,<br>다른 건 <span class="hl">사은품 하나</span>입니다</h3>
+  <div class="same">
+    <div class="r"><span class="k">월 요금</span><span class="v">통신사가 정한 값</span><span class="t eq">어디서나 같음</span></div>
+    <div class="r"><span class="k">설치·개통</span><span class="v">통신사 정식 기사님</span><span class="t eq">어디서나 같음</span></div>
+    <div class="r big"><span class="k">사은품</span><span class="v">업체마다 다름</span><span class="t df">여기서 차이</span></div>
+  </div>
+  <div class="darr" aria-hidden="true"><i></i><i></i></div>
+  <div class="cashwin">
+    <span class="coin c1" aria-hidden="true">₩</span><span class="coin c2" aria-hidden="true">₩</span><span class="coin c3" aria-hidden="true">₩</span><span class="coin c4" aria-hidden="true">₩</span>
+    <p class="cw1">그래서 같은 인터넷이라면</p>
+    <p class="cw2"><span class="mk">현금을 더 주는 곳</span></p>
+    <p class="cw3">에서 가입하는 게 <b>이득</b>입니다</p>
+  </div>
+</section>
+
+<!-- 가운데 신청 칸 -->
+<div class="formmid"><div class="formcard" id="form3">
+  <h2>내 최대 지원금은 <span class="q">? 원</span></h2>
+  <form class="apply" novalidate>
+    <div class="row"><input class="nm" name="name" placeholder="이름" autocomplete="name"><input name="phone" inputmode="numeric" placeholder="휴대폰 번호" autocomplete="tel"></div><select class="callsel" aria-label="통화 희망 시간 (선택)"></select>
+    <label class="agree"><input type="checkbox" checked> (필수) 개인정보 수집·이용·제3자 제공 동의 <a href="#" class="pvopen">보기</a></label>
+    <div class="err"></div>
+    <div class="dl dlx"><span class="dlm">🔥 지금 접수 고객 전용 비밀지원금</span><span class="dlt"></span></div>
+    <button class="cta" type="submit">내 최대 지원금 확인하기</button>
+  </form>
+  <div class="mini"><span>상담 무료</span><span>요금 오르면 권하지 않음</span><span>차액 120% 보상</span></div>
+  <p class="note">※ 통신요금 연체·미납 또는 신용불량 시 가입 제한</p>
+</div></div>
+
+<!-- ⑤ 더 따져 보기 -->
 <section class="sec">
   <h3>발품은 저희가 팝니다<br><span class="hl">매일 아침 시장조사</span> 진행</h3>
   <p class="lead">전국 업체들의 그날 혜택을 먼저 확인하고<br>가장 높게 맞춰서 안내해 드려요</p>
@@ -316,8 +441,6 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </section>
-
-<!-- ③ 해결 -->
 <section class="sec gray">
   <h3>상담 신청 시<br><span class="hl">모든 통신사 조건</span>을<br>한 번에 비교해 드립니다</h3>
   <div class="art"><img src="img/agent.webp" alt="전화 상담하는 상담사" loading="lazy"></div>
@@ -327,7 +450,14 @@ a{color:inherit;text-decoration:none}
   </div>
   <div class="honest"><b>지금보다 요금이 오르면</b><br>바꾸지 마시라고 솔직하게 말씀드려요</div>
 </section>
-
+<!-- ⑥ 안심 -->
+<!-- ⑥ 진짜 증거: 실제 지급 명단 -->
+<!-- 다른 곳의 문제 → 바로 아래 지급 명단이 답 -->
+<section class="sec warn">
+  <h3>많이 준다던 사은품<br><span class="hl">정말 들어오나요?</span></h3>
+  <p class="lead">설치 뒤 연락이 끊기거나<br>지급을 미루는 곳도 있습니다</p>
+  <div class="proofimg" style="box-shadow:none;border:1px solid var(--line)"><img src="img/kakao-review.webp" alt="다른 업체에서 연락이 끊긴 카톡 예시" loading="lazy"></div>
+</section>
 <!-- ④ 보상 약속 -->
 <section class="sec blue">
   <h3>다른 곳보다 적게 받았다면<br><span class="hl">차액의 120%</span>를 드립니다</h3>
@@ -335,7 +465,7 @@ a{color:inherit;text-decoration:none}
   <p class="lead">말로만 하지 않습니다. 대표가 서명한 서약서로 약속합니다.</p>
   <div class="proofimg"><img src="img/pledge.webp" alt="인터넷가입 안심보장 서약서" loading="lazy"></div>
 </section>
-
+<!-- ⑧ 절차 -->
 <!-- ⑤ 절차 -->
 <section class="sec gray">
   <h3>신청은 이름과 번호만,<br>나머지는 상담사가<br><span class="hl">개인별 맞춤 상담</span>을 해드립니다</h3>
@@ -349,33 +479,20 @@ a{color:inherit;text-decoration:none}
   </div>
 </section>
 
-<!-- ⑥ 진짜 증거: 실제 지급 명단 -->
-<!-- 다른 곳의 문제 → 바로 아래 지급 명단이 답 -->
-<section class="sec warn">
-  <h3>많이 준다던 사은품<br><span class="hl">정말 들어오나요?</span></h3>
-  <p class="lead">설치 뒤 연락이 끊기거나<br>지급을 미루는 곳도 있습니다</p>
-  <div class="proofimg" style="box-shadow:none;border:1px solid var(--line)"><img src="img/kakao-review.webp" alt="다른 업체에서 연락이 끊긴 카톡 예시" loading="lazy"></div>
-</section>
 
-<section class="sec">
-  <h3>당현함은 설치한 날 저녁<br><span class="hl">오늘도 현금이 나갔습니다</span></h3>
-  <div class="paid"><div class="top">사은품 지급 명단 <span id="paidDate"></span></div><div class="vw"><div class="tr" id="paidTrack"></div></div></div>
-  <div class="stats"><div><b>14년</b><span>당일 지급</span></div><div><b>10만+</b><span>누적 가입</span></div><div><b>2만+</b><span>고객 후기</span></div></div>
-</section>
 
-<!-- ⑦ 후기(실제 사진·카톡) -->
-<section class="sec gray">
-  <h3>설치하신 분들이<br><span class="hl">직접 보내주셨어요</span></h3>
-  <div class="reviews">
-    <button type="button" class="rv" data-k="story-06"><img src="img/install-06.webp" alt="박*선님 KT 인터넷TV 가입 설치 사진" loading="lazy"></button>
-    <button type="button" class="rv" data-k="story-08"><img src="img/install-08.webp" alt="이*준님 SK 인터넷 가입 설치 사진" loading="lazy"></button>
-    <button type="button" class="rv" data-k="story-10"><img src="img/install-10.webp" alt="최*연님 KT 인터넷TV 가입 설치 사진" loading="lazy"></button>
-    <button type="button" class="rv" data-k="story-09"><img src="img/install-09.webp" alt="김*철님 LG 인터넷TV 가입 설치 사진" loading="lazy"></button>
-    <button type="button" class="rv" data-k="story-01"><img src="img/install-01.webp" alt="김*영님 SK매직 정수기 렌탈 설치 사진" loading="lazy"></button>
-    <button type="button" class="rv" data-k="story-03"><img src="img/install-03.webp" alt="박*찬님 LG 정수기 렌탈 설치 사진" loading="lazy"></button>
-    <div class="k"><img src="img/paidboard.webp" alt="당현함 카페 사은품 지급 명단·인터넷 설치 후기 게시판" loading="lazy"></div>
-  </div>
-</section>
+
+
+
+
+
+
+
+
+
+
+
+
 
 <!-- ⑧ 믿을 수 있는 곳 + 자주 묻는 질문 + 마지막 신청 -->
 <section class="sec">
@@ -471,7 +588,7 @@ a{color:inherit;text-decoration:none}
 // 시장조사 막대: 화면에 들어오면 자람
 (function(){var m=document.getElementById('mr');if(!m)return;
   if(!('IntersectionObserver' in window)){m.classList.add('on');return}
-  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){m.classList.add('on');o.disconnect()}})},{threshold:.35}).observe(m);})();
+  var 타=null;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){clearTimeout(타);타=setTimeout(function(){m.classList.add('on')},350)}else if(e.boundingClientRect.top>0||e.intersectionRatio===0){clearTimeout(타);m.classList.remove('on')}})},{threshold:0,rootMargin:'0px 0px -38% 0px'}).observe(m);})();
 // 후기 사진 누르면 홈페이지 후기 내용을 창으로
 (function(){var D={"story-06": {"이름": "박*선", "상품": "KT 인터넷TV 가입", "제목": "화질, 속도, 디자인까지 전부 만족! 다음 가입도 당현함이에요!", "본문": "기존 TV 대비 화질과 속도 모두 완전 만족입니다. 셋탑박스도 작고 디자인 예쁘고, 리모컨 반응속도도 빠르고 편리해요. 설치기사님도 친절하게 설명해주시고 마무리까지 깔끔하게 해주셨습니다. 몇 년 동안 잘 쓸 것 같고, 다음 가입도 당현함으로 할 예정이에요!", "사진": "img/install-06.webp"}, "story-08": {"이름": "이*준", "상품": "SK 인터넷 가입", "제목": "사은품에 친절한 상담까지, 이사 후 인터넷 설치 당현함으로 딱이었어요!", "본문": "이사 후 인터넷 설치 알아보다가 사은품과 친절한 설명에 당현함 선택했어요. 설치 전 상담원이 미리 연락주고 날짜 조율해주셨고, 기사님도 오시기 전에 연락 주시며 친절하게 설치해주셨습니다. 2~3일 내로 깔끔하게 완료됐고 인터넷 속도도 만족스러워요. 사은품도 약속대로 잘 챙겨주셔서 전체적으로 대만족입니다!", "사진": "img/install-08.webp"}, "story-10": {"이름": "최*연", "상품": "KT 인터넷TV 가입", "제목": "한 달 고민 끝에 선택했는데, 모든 게 만족스러워요!", "본문": "믿을 만한 업체 찾는 데만 한 달, 고민 끝에 상담했는데 변경사항·질문 많아도 끝까지 친절하게 응대해주셔서 마음에 드는 상품으로 가입할 수 있었어요. LG 7년 쓰다가 KT로 갈아탔는데 리모컨·디자인 모두 확실히 업그레이드된 느낌이에요. 지니가 OTT도 다 틀어주고 인터넷 속도도 방 구석구석 짱짱해서 전체적으로 대만족입니다!", "사진": "img/install-10.webp"}, "story-09": {"이름": "김*철", "상품": "LG 인터넷TV 가입", "제목": "SK 15년 쓰다가 갈아탔는데, 이동하길 정말 잘했어요!", "본문": "약정 만료로 통신사 이동을 고민했는데 당현함 상담 받고 나서 바로 결정했어요. 15년 넘게 SK만 써서 걱정도 됐지만 큰 사은품에 빠른 상담·설치까지, 이동하길 정말 잘했다는 생각이 들었습니다. 당현함 최고예요!", "사진": "img/install-09.webp"}, "story-01": {"이름": "김*영", "상품": "SK매직 정수기 렌탈", "제목": "상담부터 설치까지 약속한 내용 그대로 진행됐어요!", "본문": "여러 업체를 비교해봤는데 당현함이 조건이 가장 좋아서 선택했어요. 상담부터 설치까지 약속한 내용 그대로 진행되어 믿음이 갔고, 사은품 혜택도 생각보다 훨씬 푸짐해서 만족도가 높았습니다. SK매직 정수기 설치 후에도 불편함 없이 잘 쓰고 있어요. 주변에도 적극 추천 중입니다! 😊", "사진": "img/install-01.webp"}, "story-03": {"이름": "박*찬", "상품": "LG 정수기 렌탈", "제목": "사은품 혜택에 반해서 선택했는데, 설치기사님까지 너무 친절해요!", "본문": "이사 후 정수기 알아보다가 사은품 혜택이 좋아서 당현함 선택했어요. 카톡 상담도 빠르고 친절하게 진행됐고, 설치기사님도 꼼꼼하게 설명해주셔서 만족스러웠습니다. 정수기가 생각보다 더 예쁘고 기능도 좋아서 예쁘게 잘 쓸게요!", "사진": "img/install-03.webp"}},m=document.getElementById('rvm');
   document.querySelectorAll('.reviews .rv').forEach(function(b){b.onclick=function(){var r=D[b.dataset.k];
@@ -537,7 +654,7 @@ document.getElementById('closeDone').onclick=function(){document.getElementById(
       try{ sessionStorage.setItem(열쇠,String(시작)); localStorage.setItem(열쇠,String(시작)); }catch(e){} } }
   function 남은(){ var r=시작+길이-지금(); if(r<=0&&흉내초==null){ 시작=지금(); r=길이; try{ sessionStorage.setItem(열쇠,String(시작)); localStorage.setItem(열쇠,String(시작)); }catch(e){} } return r; } /* 시계고침 12/4: 끝나면 다시 60분 */
   function 두(n){return (n<10?'0':'')+n;}
-  var 칸=[document.getElementById('dlForm'),document.getElementById('dlBar')];
+  var 칸=[document.getElementById('dlForm'),document.getElementById('dlBar')].concat([].slice.call(document.querySelectorAll('.dlx')));
   function 그리기(){
     var r=남은();
     칸.forEach(function(el){ if(!el) return;
@@ -555,5 +672,27 @@ document.getElementById('closeDone').onclick=function(){document.getElementById(
 })();
 </script>
 <script src="../../js/dh-aichat.js?v=13" defer></script>
+<script>/* 원리 칸: 화면 가운데쯤 들어오면 움직임 시작, 밖으로 나가면 처음으로 */
+(function(){var m=document.getElementById('diffbox');if(!m||!window.IntersectionObserver){m&&m.classList.add('on');return}var 타=null;
+new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){clearTimeout(타);타=setTimeout(function(){m.classList.add('on')},100)}else if(e.boundingClientRect.top>0||e.intersectionRatio===0){clearTimeout(타);m.classList.remove('on')}})},{threshold:0,rootMargin:'0px 0px -25% 0px'}).observe(m);})();
+</script>
+<script>/* 후기 글 카드 저절로 넘기기 */
+(function(){var c=document.getElementById('tcar'),t=document.getElementById('trk'),d=document.getElementById('tdots');if(!c)return;
+  /* 12/4 사장님 「맨 앞으로 돌리지 말고 자연스럽게 무한」: 카드 묶음을 앞뒤로 한 벌씩 복사해 두고, 가운데 벌을 벗어나면 같은 모양 자리로 몰래 옮김 */
+  var 원=[].slice.call(t.children),n=원.length,i=n,쉼=0,끝타=null,옮기는중=false;
+  function 복사(x){var a=x.cloneNode(true);a.setAttribute('aria-hidden','true');return a}
+  원.forEach(function(x){t.appendChild(복사(x))});원.slice().reverse().forEach(function(x){t.insertBefore(복사(x),t.firstChild)});
+  var k=[].slice.call(t.children);
+  원.forEach(function(){d.appendChild(document.createElement('i'))});var 점=[].slice.call(d.children);
+  function 칠(){점.forEach(function(x,j){x.classList.toggle('on',j===i%n)})}
+  function 자리(j){var el=k[j];return el.offsetLeft-(c.clientWidth-el.offsetWidth)/2}
+  function 순간(j){옮기는중=true;c.style.scrollSnapType='none';c.scrollLeft=자리(j);c.offsetWidth;c.style.scrollSnapType='';i=j;칠();setTimeout(function(){옮기는중=false},50)}
+  function 가기(j){i=j;c.scrollTo({left:자리(i),behavior:'smooth'});칠()}
+  function 제자리(){if(i<n)순간(i+n);else if(i>=2*n)순간(i-n)}
+  순간(n);addEventListener('resize',function(){순간(i)});
+  c.addEventListener('scroll',function(){if(옮기는중)return;var m=c.scrollLeft+c.clientWidth/2,b=0,bd=1e9;k.forEach(function(el,j){var dd=Math.abs(el.offsetLeft+el.offsetWidth/2-m);if(dd<bd){bd=dd;b=j}});i=b;칠();clearTimeout(끝타);끝타=setTimeout(제자리,180)},{passive:true});
+  ['touchstart','pointerdown','wheel'].forEach(function(e){c.addEventListener(e,function(){쉼=Date.now()},{passive:true})});
+  setInterval(function(){if(Date.now()-쉼<6000)return;var r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;가기(i+1)},3500);})();
+</script>
 </body>
 </html>
