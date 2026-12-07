@@ -62,6 +62,7 @@ window.DH_약관 = {
         <tr><td>Cloudflare, Inc.</td><td>홈페이지 신청 접수 처리, AI 상담 질문·답변 보관(30일)</td></tr>
         <tr><td>(주)다우기술(뿌리오)</td><td>상담 안내 카카오 알림톡·문자 발송</td></tr>
         <tr><td>Anthropic, PBC</td><td>AI 상담 답변 생성</td></tr>
+        <tr><td>Google LLC</td><td>당현함 유튜브 채널 영상 관리(당현함 업로드 도구, YouTube API 서비스)</td></tr>
       </table>
       <p>맡긴 정보는 위 3번의 보유 기간이 끝나거나 위탁 계약이 끝나면 파기합니다.</p>
 
@@ -87,21 +88,31 @@ window.DH_약관 = {
       <p>회사는 방문 통계와 광고 효과 측정을 위해 구글 애널리틱스, 메타 픽셀, 네이버 애널리틱스를 사용하며, 이 과정에서 쿠키가 쓰입니다.<br>
       쿠키 저장을 원하지 않으시면 브라우저 설정에서 쿠키를 차단하실 수 있습니다(예: 크롬 — 설정 › 개인정보 보호 및 보안 › 서드 파티 쿠키). 차단하셔도 상담 신청은 그대로 하실 수 있습니다.</p>
 
-      <h4>10. 이용자의 권리</h4>
+      <h4>10. YouTube API 서비스</h4>
+      <p>회사가 당현함 유튜브 채널을 운영할 때 쓰는 「당현함 업로드 도구」는 <strong>YouTube API 서비스</strong>를 사용합니다. 이 도구를 쓰는 것은 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a>에 동의하는 것이며, 구글이 처리하는 정보에는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>이 적용됩니다.</p>
+      <p>① <strong>쓰는 사람</strong>: 회사 담당자만 씁니다. 손님에게 구글·유튜브 로그인을 요청하지 않으며, 손님의 유튜브 계정 정보를 받지 않습니다.<br>
+      ② <strong>접근하는 정보</strong>: 회사 채널의 기본 정보(채널 이름·핸들), 회사가 올린 영상의 제목·설명·공개 상태, 그 영상의 조회수·좋아요 수 같은 공개 숫자.<br>
+      ③ <strong>하는 일</strong>: 회사가 직접 만든 영상을 회사 채널에 올리기, 올린 영상의 제목·설명 고치기, 회사 채널 성과 숫자 보기.<br>
+      ④ <strong>보관</strong>: 구글이 내준 허락 기록(접근 토큰)은 회사 컴퓨터에만 저장하고 다른 곳에 보내지 않습니다. 성과 숫자는 회사 내부 보고에만 쓰며, 30일이 지나면 새로 받아 오거나 지웁니다.<br>
+      ⑤ <strong>쿠키·기기 정보</strong>: 이 도구는 이용자 기기에 쿠키를 저장하거나 기기 정보를 읽지 않습니다.<br>
+      ⑥ <strong>공유</strong>: YouTube API로 받은 정보는 다른 사람이나 회사에 팔거나 넘기지 않습니다.<br>
+      ⑦ <strong>허락 취소</strong>: 이 도구에 접근을 허락한 사람은 누구든 언제든 <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">구글 계정 보안 설정(타사 앱 접근 권한)</a>에서 접근을 끊을 수 있습니다. 끊으면 저장한 허락 기록과 관련 자료를 7일 안에 지웁니다. 삭제 요청은 1600-4670 또는 danghh.official@gmail.com 으로도 받습니다.</p>
+
+      <h4>11. 이용자의 권리</h4>
       <p>이용자는 언제든지 개인정보 열람, 정정, 삭제, 처리 정지를 요청할 수 있습니다.<br>
       요청은 아래 개인정보 보호책임자에게 연락하시면 지체 없이 처리하겠습니다.</p>
 
-      <h4>11. 개인정보 보호책임자</h4>
+      <h4>12. 개인정보 보호책임자</h4>
       <table>
         <tr><th>항목</th><th>내용</th></tr>
         <tr><td>성명</td><td>조성현</td></tr>
-        <tr><td>연락처</td><td>1600-4670</td></tr>
+        <tr><td>연락처</td><td>1600-4670 · danghh.official@gmail.com</td></tr>
         <tr><td>소속</td><td>유진텔레콤</td></tr>
       </table>
 
-      <h4>12. 개인정보처리방침 변경</h4>
-      <p>이 방침은 2026년 11월 6일부터 시행되며, 내용 변경 시 홈페이지를 통해 공지합니다.<br>
-      (이전 방침: 2026년 11월 3일 시행)</p>`
+      <h4>13. 개인정보처리방침 변경</h4>
+      <p>이 방침은 2026년 12월 7일부터 시행되며, 내용 변경 시 홈페이지를 통해 공지합니다.<br>
+      (이전 방침: 2026년 11월 6일 시행)</p>`
   },
   terms: {
     제목: '서비스이용약관',
@@ -115,7 +126,8 @@ window.DH_약관 = {
       <p>① 인터넷 가입 상담 및 통신사 비교 안내 (KT·SKT·LG U+ 등)<br>
       ② 정수기·가전렌탈 상담 및 업체 비교 안내<br>
       ③ 가입 신청 접수 및 설치 일정 조율 대행<br>
-      ④ 사은품 지급 안내</p>
+      ④ 사은품 지급 안내<br>
+      ⑤ 당현함 유튜브 채널 운영(영상 게시·관리에 YouTube API 서비스 사용)</p>
       <p>본 서비스는 이용자에게 별도의 이용 요금을 부과하지 않습니다. 회사는 통신사·렌탈사로부터 가입 유치 수수료를 받는 구조로 운영됩니다.</p>
 
       <h4>제3조 (서비스 이용 방법)</h4>
@@ -144,7 +156,12 @@ window.DH_약관 = {
       <h4>제8조 (준거법 및 관할)</h4>
       <p>본 약관과 관련한 분쟁은 대한민국 법률을 준거법으로 하며, 분쟁 발생 시 회사 소재지 관할 법원을 제1심 법원으로 합니다.</p>
 
-      <p style="margin-top:20px;color:#9ca3af;font-size:12px;">시행일: 2026년 4월 1일 | 회사명: 유진텔레콤 | 대표: 조성현</p>`
+      <h4>제9조 (YouTube API 서비스)</h4>
+      <p>① 회사는 당현함 유튜브 채널의 영상 게시·관리에 YouTube API 서비스를 사용하는 「당현함 업로드 도구」를 씁니다.<br>
+      ② 이 도구를 사용하는 사람은 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a>을 따르는 데 동의합니다.<br>
+      ③ 이 도구가 다루는 정보에는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>과 회사의 <a href="https://danghh.com/privacy.html">개인정보처리방침</a>(10. YouTube API 서비스)이 적용됩니다.</p>
+
+      <p style="margin-top:20px;color:#9ca3af;font-size:12px;">시행일: 2026년 4월 1일 · 개정 2026년 12월 7일 | 회사명: 유진텔레콤 | 대표: 조성현</p>`
   }
 };
 
