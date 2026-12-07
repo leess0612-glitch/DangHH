@@ -159,7 +159,8 @@ window.DH_약관 = {
       <h4>제9조 (YouTube API 서비스)</h4>
       <p>① 회사는 당현함 유튜브 채널의 영상 게시·관리에 YouTube API 서비스를 사용하는 「당현함 업로드 도구」를 씁니다.<br>
       ② 이 도구를 사용하는 사람은 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube 서비스 약관</a>을 따르는 데 동의합니다.<br>
-      ③ 이 도구가 다루는 정보에는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>과 회사의 <a href="https://danghh.com/privacy.html">개인정보처리방침</a>(10. YouTube API 서비스)이 적용됩니다.</p>
+      ③ 이 도구가 다루는 정보에는 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>과 회사의 <a href="https://danghh.com/privacy.html">개인정보처리방침</a>(10. YouTube API 서비스)이 적용됩니다.<br>
+      ④ 이 도구에 접근을 허락한 사람은 누구든 언제든 <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">구글 계정 보안 설정(타사 앱 접근 권한)</a>에서 접근을 끊을 수 있습니다.</p>
 
       <p style="margin-top:20px;color:#9ca3af;font-size:12px;">시행일: 2026년 4월 1일 · 개정 2026년 12월 7일 | 회사명: 유진텔레콤 | 대표: 조성현</p>`
   }

@@ -28,7 +28,7 @@ var DH_PAGE = 'danghh-rental';</script>
 <script src="js/dh-topnav.js?v=9"></script>
 <script src="js/dh-find.js?v=17"></script>
 <script src="js/dh-footer.js?v=14"></script>
-<script src="js/dh-terms.js?v=66"></script>
+<script src="js/dh-terms.js?v=67"></script>
 <script src="js/dh-callhope.js?v=7" defer></script>
 <script>
 /* 부품 파일을 못 받아 왔더라도 신청 접수는 막히지 않게 한다 (유입 칸만 비게 된다) */
@@ -2555,6 +2555,9 @@ document.addEventListener('keydown', function(e) { if (e.key !== 'Escape') retur
 openPrivacy = function () {
   var e = document.getElementById('privacyOverlay');
   if (!e || e.classList.contains('open')) return;
+  /* 2026-12-07 — 글은 js/dh-terms.js 한 곳의 최신판으로 채운다(아래 박힌 옛 글이 뜨지 않게) */
+  var 몸 = e.querySelector('.privacy-modal-body');
+  if (몸 && window.DH_약관 && window.DH_약관.privacy) 몸.innerHTML = window.DH_약관.privacy.본문;
   e.classList.add('open');
   창열림기록('privacy', closePrivacy);
 };
@@ -2568,6 +2571,9 @@ closePrivacy = function () {
 openTerms = function () {
   var e = document.getElementById('termsOverlay');
   if (!e || e.classList.contains('open')) return;
+  /* 2026-12-07 — 글은 js/dh-terms.js 한 곳의 최신판으로 채운다(아래 박힌 옛 글이 뜨지 않게) */
+  var 몸 = e.querySelector('.privacy-modal-body');
+  if (몸 && window.DH_약관 && window.DH_약관.terms) 몸.innerHTML = window.DH_약관.terms.본문;
   e.classList.add('open');
   창열림기록('terms', closeTerms);
 };
