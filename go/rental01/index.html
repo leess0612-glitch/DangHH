@@ -156,10 +156,7 @@ a{color:inherit;text-decoration:none}
 .mr-steps em{display:grid;place-items:center;width:24px;height:24px;margin:0 auto 5px;border-radius:50%;background:var(--b6);color:#fff;font-style:normal;font-size:12.5px}
 .mr-steps .ar{color:#94A3B8;font-size:20px}
 
-/* 후기 사진 누르면 내용 보기 */
-.reviews .rv{padding:0;border:0;background:none;cursor:pointer;position:relative;display:block}
-.reviews .rv img{aspect-ratio:3/4;object-fit:cover;border-radius:10px;width:100%}
-.reviews .rv::after{content:"★5";position:absolute;left:6px;bottom:6px;background:rgba(17,24,39,.72);color:#FFE14D;font-size:11px;font-weight:900;border-radius:6px;padding:2px 6px}
+/* 작은 창(개인정보 동의) */
 .rvm{position:fixed;inset:0;z-index:120;background:rgba(8,39,89,.66);display:none;align-items:center;justify-content:center;padding:16px}
 .rvm.on{display:flex}
 .rvm .box{background:#fff;border-radius:18px;max-width:400px;width:100%;max-height:88vh;overflow:auto;text-align:left;animation:up .25s ease-out}
@@ -663,10 +660,6 @@ a{color:inherit;text-decoration:none}
   <p class="bd" style="font-size:13px">두 가지 모두 동의를 거부할 수 있으나, 거부 시 상담 신청이 제한됩니다.<br>개인정보 보호책임자: 조성현(유진텔레콤) · <span style="white-space:nowrap">1600-4670</span></p>
   <button type="button" class="x" id="pvClose">닫기</button></div></div></div>
 
-<!-- 후기 내용 보기 -->
-<div class="rvm" id="rvm" role="dialog" aria-modal="true"><div class="box"><img id="rvImg" alt=""><div class="in">
-  <div class="hd2"><b id="rvName"></b><span id="rvProd"></span></div><div class="st">★★★★★</div>
-  <p class="tt2" id="rvTitle"></p><p class="bd" id="rvBody"></p><button type="button" class="x" id="rvClose">닫기</button></div></div></div>
 
 <!-- 신청 완료 -->
 <div class="done" id="done"><div class="sheet">
@@ -707,13 +700,6 @@ a{color:inherit;text-decoration:none}
 (function(){var m=document.getElementById('mr');if(!m)return;
   if(!('IntersectionObserver' in window)){m.classList.add('on');return}
   var 타=null;new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){clearTimeout(타);타=setTimeout(function(){m.classList.add('on')},350)}else if(e.boundingClientRect.top>0||e.intersectionRatio===0){clearTimeout(타);m.classList.remove('on')}})},{threshold:0,rootMargin:'0px 0px -38% 0px'}).observe(m);})();
-// 후기 사진 누르면 홈페이지 후기 내용을 창으로
-(function(){var D={"story-03": {"이름": "박*찬", "상품": "LG 정수기 렌탈", "제목": "사은품 혜택에 반해서 선택했는데, 설치기사님까지 너무 친절해요!", "본문": "이사 후 정수기 알아보다가 사은품 혜택이 좋아서 당현함 선택했어요. 카톡 상담도 빠르고 친절하게 진행됐고, 설치기사님도 꼼꼼하게 설명해주셔서 만족스러웠습니다. 정수기가 생각보다 더 예쁘고 기능도 좋아서 예쁘게 잘 쓸게요!", "사진": "img/rv-03.webp"}, "story-04": {"이름": "최*호", "상품": "쿠쿠 정수기 렌탈", "제목": "투명한 혜택 안내에 당일 지급까지, 믿고 선택할 수 있었어요!", "본문": "여러 비교사이트 살펴봤는데 당현함이 혜택·설치비·사은품 조건을 가장 명확하게 정리해줘서 빠르게 결정할 수 있었어요. 카카오톡으로 간편하게 신청하고 일정 조율 후 깔끔하게 설치 완료. 안내받은 혜택 그대로 지급됐고, 설치 완료 메시지 보내고 당일에 지급돼서 신뢰도가 더 높았습니다. 정수기 렌탈 고민 중이라면 강력 추천해요!", "사진": "img/rv-04.webp"}, "story-01": {"이름": "김*영", "상품": "SK매직 정수기 렌탈", "제목": "상담부터 설치까지 약속한 내용 그대로 진행됐어요!", "본문": "여러 업체를 비교해봤는데 당현함이 조건이 가장 좋아서 선택했어요. 상담부터 설치까지 약속한 내용 그대로 진행되어 믿음이 갔고, 사은품 혜택도 생각보다 훨씬 푸짐해서 만족도가 높았습니다. SK매직 정수기 설치 후에도 불편함 없이 잘 쓰고 있어요. 주변에도 적극 추천 중입니다! 😊", "사진": "img/rv-01.webp"}, "story-12": {"이름": "박*은", "상품": "쿠쿠 비데 렌탈", "제목": "원하는 날짜에 맞춰 늦은 시간에도 설치해주셨어요!", "본문": "회사에서만 비데를 쓰다가 불편하고 찝찝해서 집에서도 사용하려고 렌탈업체를 열심히 찾다가 진행하게 되었어요~ 집에서도 비데를 사용할 수 있어서 너무너무 좋습니다! 설치기사님도 제가 원하는 날짜에 설치해주시려고 늦은 시간에도 불구하고 오셔서 신속하고 친절하게 설치까지 해주시고 설명도 꼼꼼히 다 해주셨네요. 감사합니다!", "사진": "img/rv-12.webp"}, "story-13": {"이름": "이*수", "상품": "LG 공기청정기 렌탈", "제목": "상담원도 기사님도 친절 그 자체, 시간 약속까지 잘 지켜주셨어요!", "본문": "이사하면서 거실에 공기청정기 하나 쓰려고 렌탈 신청했어요. 합리적인 가격인 곳을 찾다가 지인 추천을 받고 바로 진행했습니다. 설치 전날 연락이 왔고 약속 시간을 잘 지켜서 방문해주셨어요. 문 앞에서 제품 개봉하시고 빠르게 설치해주시고 간단한 사용 설명도 해주셨습니다. 상담원분도 설치기사님도 너무 친절하셨고, 사은품도 만족합니다!", "사진": "img/rv-13.webp"}, "story-11": {"이름": "이*진", "상품": "LG 정수기 렌탈", "제목": "디자인부터 기능까지, 선택에 완전 만족해요!", "본문": "제품 먼저 고른 후 혜택 비교하면서 당현함에서 바로 진행했어요. 설치도 빠르게 잘 됐고, 주기적으로 관리도 받을 수 있어 안심이 돼요. 디자인이 깔끔해서 주방이 훨씬 정돈된 느낌이고, 냉수·온수·얼음에 10ml 단위 용량 설정까지 기능적으로도 정말 만족스럽습니다!", "사진": "img/rv-11.webp"}},m=document.getElementById('rvm');
-  document.querySelectorAll('.reviews .rv').forEach(function(b){b.onclick=function(){var r=D[b.dataset.k];
-    document.getElementById('rvImg').src=r['사진'];document.getElementById('rvName').textContent=r['이름'];document.getElementById('rvProd').textContent=r['상품'];
-    document.getElementById('rvTitle').textContent=r['제목'];document.getElementById('rvBody').textContent=r['본문'];m.classList.add('on')}});
-  document.getElementById('rvClose').onclick=function(){m.classList.remove('on')};
-  m.onclick=function(e){if(e.target===m)m.classList.remove('on')};})();
 // 요금 안내 상자: 화면에 들어오면 떠오르며 두 번 맥박
 (function(){var h=document.querySelector('.honest');if(!h)return;
   if(!('IntersectionObserver' in window)){h.classList.add('on');return}
