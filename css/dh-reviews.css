@@ -134,6 +134,8 @@
 .rv-chip{ display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border-radius:999px; border:1px solid var(--border);
   background:#fff; font-size:14px; font-weight:600; color:#0F172A; text-decoration:none; }
 .rv-chip:hover{ border-color:#1257C9; color:#1257C9; }
+.rv-chip.on{ background:#0F172A; border-color:#0F172A; color:#fff; font-weight:700; }
+.rv-chip.on:hover{ color:#fff; }
 .rv-hubs{ margin-top:40px; }
 .rv-hub .rv-head p{ max-width:680px; margin-left:auto; margin-right:auto; }
 .rv-hub .rv-facts{ grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); }
