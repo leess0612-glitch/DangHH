@@ -36,14 +36,6 @@ function dh신청번호() {
 
 async function dhSend(payload, 상태알림) {
   const 보낼것 = Object.assign({}, payload, { req_id: dh신청번호(), req_target: DH_갈래 });
-
-  /* 2026-12-09 사장님 「처음 들어온 곳과 신청한 화면 두 가지만 있으면 돼」 — 처음 들어온 곳은 dh-inflow.js 가 유입 칸에,
-     신청한 화면은 요청사항 맨 끝 한 줄로(시트 칸을 늘리지 않음). 손님 글보다 뒤라 200자에 걸리면 이 줄이 먼저 잘림 */
-  try {
-    var 화면줄 = '[신청 화면] ' + decodeURIComponent(location.pathname || '/');
-    if (String(보낼것.memo || '').indexOf('[신청 화면]') < 0) 보낼것.memo = (보낼것.memo ? 보낼것.memo + '
-' : '') + 화면줄;
-  } catch (e) {}
   for (let 회 = 1; 회 <= 2; 회++) {
     const controller = new AbortController();
     const 시간끝 = setTimeout(() => controller.abort(), 3000);
