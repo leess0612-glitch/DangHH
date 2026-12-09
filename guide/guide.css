@@ -187,3 +187,13 @@
 .gd-pager button:hover { color: var(--c-title); border-color: var(--c-line); }
 .gd-pager button[aria-current] { color: #fff; background: var(--c-strong); font-weight: 700; }
 @media (max-width: 768px) { .gd-related .gd-board em { display: none; } }
+
+/* 12/9 사장님 「참고자료는 함께 읽으면 좋은 글 아래로, 접어놔」 — 글 맨 아래 접힌 상자(내용은 화면 안에 그대로라 검색·AI 인용에는 그대로 읽힘) */
+.gd-refs { margin: 40px 0 0; border-top: 1px solid var(--c-line); }
+.gd-refs summary { cursor: pointer; list-style: none; padding: 14px 4px; font-size: 14px; font-weight: 700; color: var(--c-sub); display: flex; align-items: center; gap: 8px; }
+.gd-refs summary::-webkit-details-marker { display: none; }
+.gd-refs summary span { font-weight: 400; font-size: 13px; }
+.gd-refs summary::after { content: "▼"; margin-left: auto; font-size: 11px; }
+.gd-refs details[open] summary::after { content: "▲"; }
+.gd-refs ul { margin: 0 0 8px; padding: 0 4px 0 20px; font-size: 13px; line-height: 1.7; color: var(--c-sub); }
+.gd-refs li { margin: 0 0 6px; }
