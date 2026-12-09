@@ -476,7 +476,7 @@
   }
   /* 「내게 맞는 인터넷 찾기」 — 그 화면 안에서는 띄우지 않음 */
   var 찾기주소 = 뿌리 + 'internet-find.html';
-  var 찾기있음 = !/\/internet-find(-test)?\.html/.test(location.pathname);
+  var 찾기있음 = !/\/internet-find(-test)?(\.html)?\/?$/.test(location.pathname);
   var 찾기아이콘 = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></i>';
   function 찾기링크(클래스, 글) {
     var a = document.createElement('a');
