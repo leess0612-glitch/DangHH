@@ -136,6 +136,10 @@
 .rv-chip:hover{ border-color:#1257C9; color:#1257C9; }
 .rv-chip.on{ background:#0F172A; border-color:#0F172A; color:#fff; font-weight:700; }
 .rv-chip.on:hover{ color:#fff; }
+/* 모음 화면 「모든 후기 보기」 — 단추 줄(검정 알약)과 헷갈리지 않게 파란 테두리 알약 (12/9) */
+.rv-all{ display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:16px; padding:0 20px; border:2px solid #1257C9;
+  border-radius:999px; background:#fff; color:#1257C9; font-size:15px; font-weight:700; text-decoration:none; }
+.rv-all:hover{ background:#EAF1FC; }
 .rv-hubs{ margin-top:40px; }
 .rv-hub .rv-head p{ max-width:680px; margin-left:auto; margin-right:auto; }
 .rv-hub .rv-facts{ grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); }
