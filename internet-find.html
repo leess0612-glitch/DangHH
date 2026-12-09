@@ -552,7 +552,7 @@ html.fd-loading .dhai-fab{display:none!important}
       return '<li><b>' + 막(제목) + '</b><span>' + 내용.replace(/&(?!nbsp;)/g, '&amp;') + '</span><em>' + 차.join('') + '</em>' +
         (o.종류 === '유심' ? '<small>' + 막(자료[v.c].탭이름) + ' 휴대폰결합 요금 기준이에요. 휴대폰 약정이 남았다면 위약금도 상담 때 함께 확인해 드려요.' + (답.phone === 'etc' ? ' 알뜰폰보다 휴대폰 요금이 오를 수 있어 상담 때 합계로 비교해 드려요.' : '') + '</small>' : '') + '</li>';
     }).join('');
-    return '<div class="fd-more' + (답.pri === 'gift' ? ' on' : '') + '"><h3>사은품을 더 받는 방법</h3><p class="fd-more-sub">▲▼는 위 추천보다 늘거나 줄어드는 금액이에요</p><ul>' + 줄 + '</ul>' +
+    return '<div class="fd-more' + (답.pri === 'gift' ? ' on' : '') + '"><h3>사은품을 더 받는 방법</h3><ul>' + 줄 + '</ul>' +
       '<p>마음에 드는 방법이 있으면 상담 때 말씀해 주세요. 휴대폰결합 요금은 요금제에 따라 달라져 상담에서 확정해 드려요.</p></div>';
   }
 
