@@ -412,6 +412,14 @@ html.fd-loading .dhai-fab{display:none!important}
   var 쪽 = { kt: 'plans-kt.html', sk: 'plans-sk.html', lg: 'plans-lg.html', sky: 'plans-sky.html', hello: 'plans-hello.html' };
 
   var 답 = {}, 지금 = 0, 자료 = null, 자료약속;
+  /* 12/9 — 찾기로 오기 직전 화면(같은 사이트 안에서 넘어왔을 때만). 처음 들어온 곳(광고·검색)은 dh-inflow.js 가 따로 신청서에 싣는다.
+     떠 있는 단추를 누른 화면도 이것으로 남는다(GA 에는 finder_float 이벤트로도 남음) */
+  var 들어온화면 = '';
+  try {
+    var 앞 = document.referrer ? new URL(document.referrer) : null;
+    if (앞 && 앞.host === location.host && !/internet-find/.test(앞.pathname)) { 들어온화면 = decodeURIComponent(앞.pathname); sessionStorage.setItem('dh_find_from', 들어온화면); }
+    else 들어온화면 = sessionStorage.getItem('dh_find_from') || '';
+  } catch (e) {}
   var 묻는칸 = document.getElementById('fdAsk'), 몸 = document.getElementById('fdBody'),
       막대 = document.getElementById('fdBar'), 단계 = document.getElementById('fdStep'),
       뒤로 = document.getElementById('fdBack'), 결과칸 = document.getElementById('fdResult');
@@ -626,7 +634,7 @@ html.fd-loading .dhai-fab{display:none!important}
         window.고른제품담기([v ? {
           브랜드: 자료[v.c].탭이름,
           이름: 상품이름(v, 자료).replace(자료[v.c].탭이름 + ' ', ''),
-          조건: (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원+비밀지원금 · 찾기: ' + 답요약(),
+          조건: (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원+비밀지원금 · 찾기: ' + 답요약() + (들어온화면 ? ' · 오기 전: ' + 들어온화면 : ''),
           값: { 프모: v.월 }
         } : { 브랜드: '인터넷 찾기', 이름: '요금 못 불러옴', 조건: 답요약() }]);
       }
