@@ -158,6 +158,18 @@
     '.dhai-plus{position:relative;width:58px;height:58px;border:0;border-radius:50%;padding:0;background:#152F52;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 20px rgba(20,45,80,.3);-webkit-tap-highlight-color:transparent}',
     '.dhai-plus svg{width:26px;height:26px;transition:transform .2s}',
     '.dhai-stack.open .dhai-plus svg{transform:rotate(45deg)}',
+    /* 2026-12-09 사장님 — 「내게 맞는 인터넷 찾기」를 오른쪽 떠 있는 메뉴 AI 상담 바로 위에(자리마다 같은 순서) */
+    '.dhai-findfab{display:none;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(86px + var(--dhai-bar,0px) + env(safe-area-inset-bottom,0px));z-index:960;align-items:center;gap:8px;height:48px;padding:0 16px 0 8px;border-radius:14px;background:#fff;color:#152F52;border:1px solid #D5DEEA;font-family:inherit;font-size:15px;font-weight:750;letter-spacing:-.02em;line-height:1;text-decoration:none;box-shadow:0 6px 18px rgba(20,45,80,.18);-webkit-tap-highlight-color:transparent}',
+    'html[data-dhai-mode=fab] .dhai-findfab{display:flex}html.dhai-open .dhai-findfab,html.fd-loading .dhai-findfab{display:none!important}',
+    '.dhai-findfab i,.dhai-mi-find i,.dhai-findbox i,.dhai-findbar i{width:32px;height:32px;flex:none;border-radius:50%;background:#EAF1FB;color:#1257C9;display:grid;place-items:center}',
+    '.dhai-findfab svg,.dhai-mi-find svg,.dhai-findbox svg,.dhai-findbar svg{width:18px;height:18px}',
+    '@media (max-width:640px){.dhai-findfab{right:max(10px,env(safe-area-inset-right,0px));bottom:calc(68px + var(--dhai-bar,0px) + env(safe-area-inset-bottom,0px));height:44px;font-size:14px;padding:0 13px 0 6px}}',
+    '.dhai-mi-find{background:#fff;color:#152F52;border:1px solid #D5DEEA}',
+    '.dhai-findbox{display:flex!important;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;margin:0 0 8px;padding:0 10px;border:1px solid #D5DEEA!important;border-radius:8px;background:#fff!important;color:#152F52!important;font-family:inherit;font-size:15px;font-weight:750;letter-spacing:-.02em;line-height:1;text-decoration:none!important}',
+    '.dhai-findbox i{width:26px;height:26px}',
+    '.dhf-fab .dhai-findbox{width:auto;margin:0;padding:0 16px 0 6px;border-radius:22px;box-shadow:0 4px 12px rgba(0,0,0,.10)}',
+    '.bar-acts .dhai-findbar{flex:none;display:inline-flex;align-items:center;gap:8px;height:var(--h-control,48px);margin:0;padding:0 16px 0 6px;border:1px solid #D5DEEA;border-radius:var(--r-control,10px);background:#fff;color:#152F52;font-family:inherit;font-size:16px;font-weight:750;text-decoration:none}',
+    'html:not([data-dhai-mode=bar]) .dhai-findbar{display:none!important}',
     '.dhai-plus b{position:absolute;top:-6px;right:-6px;min-width:26px;height:20px;padding:0 6px;border-radius:10px;background:#22C55E;color:#fff;font-size:11px;font-weight:800;line-height:20px;letter-spacing:0;border:2px solid #fff}',
     '.dhai-stack.open .dhai-plus b{display:none}',
     '@media (max-width:640px){.dhai-stack{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + var(--dhai-bar,0px) + env(safe-area-inset-bottom,0px))}.dhai-plus{width:54px;height:54px}.dhai-mi{height:46px;font-size:14px}}',
@@ -407,6 +419,7 @@
       '<div class="dhai-foot"><div class="dhai-form"><textarea rows="1" maxlength="500" placeholder="궁금한 점을 물어보세요" aria-label="질문"></textarea>' +
       '<button type="button" class="dhai-send" aria-label="질문 보내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>' +
       '<div class="dhai-sub"><span>이름·연락처는 적지 말아 주세요.</span><button type="button" class="dhai-agent" data-dhai-apply="AI 상담 창에서 상담원 연결 요청">상담원 연결</button></div></div>';
+    if (찾기있음) document.body.appendChild(찾기링크('dhai-findfab', '인터넷 요금 찾기'));
     document.body.appendChild(단추); document.body.appendChild(가림); document.body.appendChild(판);
     가림.addEventListener('click', 닫기);
     /* 글이 길어지면 입력칸을 몇 줄까지 늘립니다 */
@@ -461,6 +474,16 @@
     var r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
   }
+  /* 「내게 맞는 인터넷 찾기」 — 그 화면 안에서는 띄우지 않음 */
+  var 찾기주소 = 뿌리 + 'internet-find.html';
+  var 찾기있음 = !/\/internet-find(-test)?\.html/.test(location.pathname);
+  var 찾기아이콘 = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></i>';
+  function 찾기링크(클래스, 글) {
+    var a = document.createElement('a');
+    a.className = 클래스; a.href = 찾기주소; a.innerHTML = 찾기아이콘 + 글;
+    a.addEventListener('click', function () { 통계('finder_float', { at: 클래스 }); });
+    return a;
+  }
   function 상자단추(자리, 클래스) {
     if (자리.querySelector('.dhai-inbox')) return;
     var b = document.createElement('button');
@@ -468,6 +491,7 @@
     b.innerHTML = '<span class="dhai-face" aria-hidden="true"></span>AI 상담';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 열기(); });
     자리.insertBefore(b, 자리.firstChild);
+    if (찾기있음 && !자리.querySelector('.dhai-findbox')) 자리.insertBefore(찾기링크((클래스 ? 클래스 + ' ' : '') + 'dhai-findbox', '내게 맞는 인터넷 찾기'), b);
   }
   /* 아래 띠 단추 줄: 맨 끝(파란 신청 단추 오른쪽)에 넣음 */
   function 띠단추(칸) {
@@ -476,6 +500,7 @@
     b.type = 'button'; b.className = 'dhai-inbar'; b.setAttribute('aria-label', 'AI 상담 열기');
     b.innerHTML = '<span class="dhai-face" aria-hidden="true"></span>AI 상담';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 열기(); });
+    if (찾기있음 && !칸.querySelector('.dhai-findbar')) 칸.appendChild(찾기링크('dhai-findbar', '인터넷 요금 찾기'));
     칸.appendChild(b);
   }
   function 뭉치만들기(원) {
@@ -484,6 +509,7 @@
     var 전화아이콘 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>';
     var 카톡아이콘 = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.667 1.556 5.011 3.9 6.4L5 21l4.1-2.7c.94.2 1.91.3 2.9.3 5.523 0 10-3.477 10-7.5S17.523 3 12 3z"/></svg>';
     뭉치.innerHTML = '<div class="dhai-menu" id="dhai-menu">' +
+      (찾기있음 ? '<a class="dhai-mi dhai-mi-find" href="' + 찾기주소 + '" data-dhai-find>' + 찾기아이콘 + '내게 맞는 인터넷 찾기</a>' : '') +
       '<button type="button" class="dhai-mi dhai-mi-ai" data-k="ai"><span class="dhai-face" aria-hidden="true"></span>AI 상담</button>' +
       (전화원 ? '<button type="button" class="dhai-mi dhai-mi-tel" data-k="tel"><i>' + 전화아이콘 + '</i>전화 상담</button>' : '') +
       (카톡원 ? '<button type="button" class="dhai-mi dhai-mi-kk" data-k="kk"><i>' + 카톡아이콘 + '</i>카톡 상담</button>' : '') +
@@ -498,6 +524,7 @@
       if (열림) 통계('ai_stack_open');
     });
     뭉치.querySelector('.dhai-menu').addEventListener('click', function (e) {
+      if (e.target.closest('[data-dhai-find]')) { 통계('finder_float', { at: 'stack' }); return; }
       var t = e.target.closest('[data-k]'); if (!t) return;
       var k = t.getAttribute('data-k'); 접기();
       if (k === 'ai') return 열기();
