@@ -800,7 +800,6 @@ document.getElementById('closeDone').onclick=function(){document.getElementById(
   그리기(); 띠자리(); setInterval(그리기,1000); addEventListener('resize',띠자리);
 })();
 </script>
-<script src="../../js/dh-aichat.js?v=14" defer></script>
 <script>/* 원리 칸: 화면 가운데쯤 들어오면 움직임 시작, 밖으로 나가면 처음으로 */
 (function(){var m=document.getElementById('diffbox');if(!m||!window.IntersectionObserver){m&&m.classList.add('on');return}var 타=null;
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){clearTimeout(타);타=setTimeout(function(){m.classList.add('on')},100)}else if(e.boundingClientRect.top>0||e.intersectionRatio===0){clearTimeout(타);m.classList.remove('on')}})},{threshold:0,rootMargin:'0px 0px -25% 0px'}).observe(m);})();
