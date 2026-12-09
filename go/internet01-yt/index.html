@@ -610,7 +610,7 @@ document.querySelectorAll('form.apply').forEach(function(f){
     if(!시험&&typeof dhTrack==='function') dhTrack('lead_submit',{once:false});
     var 통화줄=(cs&&window.dh통화고른줄)?dh통화고른줄(cs):'',통화안내=(cs&&window.dh통화고른안내)?dh통화고른안내(cs,'<strong>1600-4670</strong>'):'';  /* [통화] 줄은 맨 위(알림톡이 읽음) */
     var 전화=d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);
-    dhSend(Object.assign({name:n,phone:전화,usim:'N',service:'인터넷',memo:(통화줄?통화줄+'\n':'')+'[인스타 랜딩 인터넷01]'},dhInflow()),function(문구){btn.textContent=문구})
+    dhSend(Object.assign({name:n,phone:전화,usim:'N',service:'인터넷',memo:(통화줄?통화줄+'\n':'')+'[유튜브 랜딩 인터넷01-yt]'},dhInflow()),function(문구){btn.textContent=문구})
       .then(function(){btn.disabled=false;btn.textContent=글;f.reset();if(cs&&window.dh통화고르기)dh통화고르기(cs);f.querySelectorAll('.agree input').forEach(function(x){x.checked=true});
         document.getElementById('doneName').textContent=n+'님, ';var dm=document.getElementById('doneMsg');if(dm){if(!dm.__원래)dm.__원래=dm.innerHTML;dm.innerHTML=통화안내||dm.__원래;}document.getElementById('done').classList.add('on');
         if(!시험&&typeof dhNaver==='function') dhNaver('lead');})
