@@ -175,3 +175,15 @@
 
 /* 12/9 사장님 「해결해」 — 컴퓨터 화면 한 줄을 혜담 블로그처럼 짧게(760px→600px, 약 44자→33자). 휴대폰은 그대로 */
 @media (min-width: 769px) { .gd-wrap:has(.gd-v2) { max-width: 600px; } }
+
+/* 12/9 사장님 「함께 읽으면 좋은 글은 블로그처럼 게시판형으로, 아래 숫자를 눌러 넘어가게」 — 줄 모양은 .gd-board 그대로 */
+.gd-related .gd-board { border-top: 2px solid var(--c-title); }
+.gd-related .gd-board a { display: flex; padding: 13px 4px; font-weight: 400; color: var(--c-body); }
+.gd-related .gd-board a:hover { color: var(--c-body); }
+.gd-related .gd-board em { min-width: 72px; }
+.gd-related .gd-board strong { font-size: 15px; }
+.gd-pager { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 18px 0 0; }
+.gd-pager button { min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; background: none; font: inherit; font-size: 15px; color: var(--c-sub); cursor: pointer; font-variant-numeric: tabular-nums; }
+.gd-pager button:hover { color: var(--c-title); border-color: var(--c-line); }
+.gd-pager button[aria-current] { color: #fff; background: var(--c-strong); font-weight: 700; }
+@media (max-width: 768px) { .gd-related .gd-board em { display: none; } }
