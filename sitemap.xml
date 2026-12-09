@@ -27,6 +27,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <!-- 내게 맞는 인터넷 찾기 (2026-12-09) — 질문 5개로 요금제·사은품 추천 -->
+  <url>
+    <loc>https://danghh.com/internet-find.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <!-- 통신사별 요금표 다섯 장 (2026-09-04)
        'kt 인터넷 요금' 같은 검색을 각각 맡는 페이지들이다.
        모아보기(plans.html)와 역할이 갈리므로 우선순위를 같은 0.8 로 둔다. -->
