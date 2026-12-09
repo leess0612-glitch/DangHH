@@ -431,7 +431,7 @@ html.fd-loading .dhai-fab{display:none!important}
       뒤로 = document.getElementById('fdBack'), 결과칸 = document.getElementById('fdResult');
 
   /* 위에 고정된 머리띠(로고·메뉴) 높이만큼 내려 멈춥니다 */
-  function 머리높이() { var h = 0; [].forEach.call(document.querySelectorAll('header, .topnav, [class*="topnav"]'), function (el) { var r = el.getBoundingClientRect(); if (getComputedStyle(el).position.match(/fixed|sticky/) && r.bottom > h) h = r.bottom; }); return (h || 64) + 12; }
+  function 머리높이() { var h = 0; [].forEach.call(document.querySelectorAll('header'), function (el) { var r = el.getBoundingClientRect(); if (getComputedStyle(el).position.match(/fixed|sticky/) && r.bottom > h) h = r.bottom; }); return (h || 64) + 12; }
   function 막(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function 돈(n) { return Number(n).toLocaleString('ko-KR'); }
   function 통계(이름, 덧) { try { if (window.gtag) window.gtag('event', 이름, 덧 || {}); } catch (e) {} }
