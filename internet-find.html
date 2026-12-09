@@ -146,7 +146,9 @@ if (typeof dhInflow !== 'function') { window.dhInflow = function () { return {};
 .fd-num b{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--c-title,#0F172A);font-variant-numeric:tabular-nums;line-height:1.2}
 .fd-num b small{font-size:15px;font-weight:700;margin-left:1px}
 .fd-num.gift b{color:var(--c-highlight,#F26100)}
-.fd-num .fd-plus{font-style:normal;font-size:13px;font-weight:700;color:var(--c-highlight,#F26100)}
+.fd-num .fd-plus{font-style:normal;font-size:15px;font-weight:800;letter-spacing:-.2px;color:var(--c-highlight,#F26100)}
+/* 12/9 사장님 「모바일 이 화면에서 AI 상담 단추 없애」 */
+@media (max-width:640px){.dhai-fab,.dhai-stack{display:none!important}}
 .fd-foot{font-size:13px;line-height:1.6;color:var(--c-sub,#465368);margin:-12px 0 0;word-break:keep-all}
 .fd-note{background:var(--c-highlight-bg,#FFF3EB);border-radius:8px;padding:12px 14px;font-size:14px;line-height:1.6;color:var(--c-highlight-text,#B84900);word-break:keep-all}
 .fd-note a{color:inherit;font-weight:700}
