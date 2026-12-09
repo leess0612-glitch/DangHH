@@ -400,7 +400,10 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
   }
 
   function dhSend(payload, 상태알림) {
-    var 보낼것 = Object.assign({}, payload, { req_id: dh신청번호(), req_target: DH_갈래 });
+    /* apply_page — 손님이 신청을 누른 화면(2026-12-09, 시트 「신청화면」 칸). 처음 들어온 곳은 in_page(도착페이지) */
+    var 신청화면 = '';
+    try { 신청화면 = decodeURIComponent(location.pathname || '/'); } catch (e) { 신청화면 = location.pathname || '/'; }
+    var 보낼것 = Object.assign({ apply_page: 신청화면 }, payload, { req_id: dh신청번호(), req_target: DH_갈래 });
     function 한번(회) {
       if (회 > 2) {
         if (typeof 상태알림 === 'function') { try { 상태알림('연결이 느려요. 다시 시도 중...'); } catch (e) {} }
