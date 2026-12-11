@@ -600,7 +600,6 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
     }
 
     if (window.dh통화붙이기) 보낼값.memo = window.dh통화붙이기(보낼값.memo);   /* 통화 희망 시간 줄 */
-    보낼값.memo = (보낼값.memo ? 보낼값.memo + '\n' : '') + '[광고측정동의]';   /* 12/11 광고 성과 측정 동의가 필수 한 줄에 합쳐짐 → 모든 신청에 붙임(랜딩·본사이트와 같은 표시) */
     dhSend(보낼값, function (문구) { btn.textContent = 문구; }).then(function () {
       document.getElementById('formContent').style.display = 'none';
       document.getElementById('formSuccess').style.display = 'block';
