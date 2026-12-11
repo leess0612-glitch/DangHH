@@ -299,7 +299,7 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
               '</div>' +
               '<div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:18px;">' +
                 '<input type="checkbox" id="c1" checked style="width:12px;height:12px;accent-color:#9ca3af;flex-shrink:0;margin-top:3px;cursor:pointer;opacity:0.7;">' +
-                '<label for="c1" style="font-size:13px;color:var(--gray,#64748b);cursor:pointer;line-height:1.5;">(필수) 개인정보 수집·이용·제3자 제공 동의 (유진텔레콤·당현함) <a href="javascript:void(0)" onclick="openPrivacy()" aria-label="개인정보 내용 보기" style="color:var(--gray,#64748b);font-weight:600;font-size:12px;text-decoration:none;display:inline-block;padding:6px 10px;margin:-6px -6px;">›</a></label>' +
+                '<label for="c1" style="font-size:13px;color:var(--gray,#64748b);cursor:pointer;line-height:1.5;">(필수) 개인정보 수집·이용·제3자 제공·광고 성과 측정 동의 (유진텔레콤·당현함) <a href="javascript:void(0)" onclick="openPrivacy()" aria-label="개인정보 내용 보기" style="color:var(--gray,#64748b);font-weight:600;font-size:12px;text-decoration:none;display:inline-block;padding:6px 10px;margin:-6px -6px;">›</a></label>' +
               '</div>' +
               '<p class="form-urgency">⏰ 오후 5:30 이전 설치 시 당일 현금 입금</p>' +
               '<button type="button" class="form-submit" id="submitBtn">놓친 지원금 무료 확인</button>' +
@@ -578,7 +578,7 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
     if (!phone || phone.replace(/\D/g, '').length !== 11) {
       alert('휴대폰 번호 11자리를 정확히 입력해주세요.\n(예: 010-1234-5678)'); return;
     }
-    if (!document.getElementById('c1').checked || (document.getElementById('c2') && !document.getElementById('c2').checked)) { alert('개인정보 수집·이용 및 제3자 제공에 동의해주세요.'); return; }
+    if (!document.getElementById('c1').checked || (document.getElementById('c2') && !document.getElementById('c2').checked)) { alert('개인정보 수집·이용·제3자 제공·광고 성과 측정에 동의해주세요.'); return; }
 
     var btn = document.getElementById('submitBtn');
     btn.disabled = true; btn.textContent = '신청 중...';
@@ -600,6 +600,7 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
     }
 
     if (window.dh통화붙이기) 보낼값.memo = window.dh통화붙이기(보낼값.memo);   /* 통화 희망 시간 줄 */
+    보낼값.memo = (보낼값.memo ? 보낼값.memo + '\n' : '') + '[광고측정동의]';   /* 12/11 광고 성과 측정 동의가 필수 한 줄에 합쳐짐 → 모든 신청에 붙임(랜딩·본사이트와 같은 표시) */
     dhSend(보낼값, function (문구) { btn.textContent = 문구; }).then(function () {
       document.getElementById('formContent').style.display = 'none';
       document.getElementById('formSuccess').style.display = 'block';

@@ -147,7 +147,7 @@ async function submitForm() {
   if (!phone || phone.replace(/\D/g,'').length !== 11) { alert('휴대폰 번호 11자리를 정확히 입력해주세요.\n(예: 010-1234-5678)'); return; }
   var 동의2 = document.getElementById('c2');   /* 제3자 제공 동의 칸 (2026-10-30) — 없는 화면은 건너뜀 */
   if (!document.getElementById('c1').checked || (동의2 && !동의2.checked)) {
-    alert('개인정보 수집·이용 및 제3자 제공에 동의해주세요.'); return;
+    alert('개인정보 수집·이용·제3자 제공·광고 성과 측정에 동의해주세요.'); return;
   }
   const btn = document.getElementById('submitBtn');
   const 본래글자 = btn.textContent;                 /* 화면마다 다른 글자를 그대로 되돌리려고 기억 */
@@ -184,7 +184,7 @@ async function submitDeskForm() {
   if (!phone || phone.replace(/\D/g,'').length !== 11) { alert('휴대폰 번호 11자리를 정확히 입력해주세요.\n(예: 010-1234-5678)'); return; }
   /* 아래 띠 동의 칸 2개 (2026-10-30) — 칸이 없는 옛 화면은 건너뜀 */
   const 띠동의 = ['dc1','dc2'].map(i => document.getElementById(i)).filter(Boolean);
-  if (띠동의.some(x => !x.checked)) { alert('개인정보 수집·이용 및 제3자 제공에 동의해주세요.'); return; }
+  if (띠동의.some(x => !x.checked)) { alert('개인정보 수집·이용·제3자 제공·광고 성과 측정에 동의해주세요.'); return; }
   const 시험 = window.dh시험신청(name);         /* 시험 신청은 광고 통계에 안 센다 (2026-11-05) */
   if (!시험) dhTrack('lead_submit', { once: false });   /* 입력 검사 통과 시점에 전환 집계 */
   /* 보내는 동안 버튼을 잠근다. 안 잠그면 느릴 때(최대 27초) 손님이 여러 번 누른다 */
