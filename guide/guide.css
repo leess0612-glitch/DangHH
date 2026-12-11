@@ -171,7 +171,7 @@
 
 /* 11/23 재검수: 첫 칸 낱말이 한 글자씩 쪼개지지 않게 */
 .gd-v2 .gd-table td:first-child, .gd-v2 .gd-table th:first-child { word-break: keep-all; min-width: 5.5em; }
-.gd-v2 .gd-table td:not(:first-child) { overflow-wrap: anywhere; }   /* 11/23 3차 검수: 띄어쓰기 없는 긴 토막이 칸을 밀어내지 않게 */
+.gd-v2 .gd-table td:not(:first-child) { overflow-wrap: break-word; word-break: keep-all; }   /* 12/11 휴대폰에서 「36,00 / 0원」처럼 숫자가 쪼개지던 것 고침(anywhere → break-word, 넘치면 표가 옆으로 밀림) */   /* 11/23 3차 검수: 띄어쓰기 없는 긴 토막이 칸을 밀어내지 않게 */
 
 /* 12/9 사장님 「해결해」 — 컴퓨터 화면 한 줄을 혜담 블로그처럼 짧게(760px→600px, 약 44자→33자). 휴대폰은 그대로 */
 @media (min-width: 769px) { .gd-wrap:has(.gd-v2) { max-width: 600px; } }
