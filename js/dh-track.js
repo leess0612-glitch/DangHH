@@ -11,6 +11,28 @@
    홈페이지 소스에 그대로 드러나는 공개값이라 가려 둘 필요가 없다(구글 측정번호와 같은 성격) */
 var DH_NAVER_ID = window.DH_BOT ? '' : 's_2e8bfd0103db';
 
+/* 구글 애즈 전환(2026-12-11 이성수 사장님 「신청·카톡·전화 필요한 모든 곳에 설치해」)
+   AW-18623969359 — 신청서 제출·카톡 누름·전화 누름을 구글 애즈 전환으로도 알린다. 화면마다 따로 넣지 않고 여기 한 곳.
+   · 화면에 구글 애즈 설정(config) 줄이 없으면 여기서 붙인다(이미 있으면 두 번 붙이지 않음).
+   · 화면에 예전부터 있던 「구글 애즈 전환(유튜브 광고)」 조각(dhTrack.__aw)이 있으면 그 조각이 보내므로 여기선 안 보낸다(두 번 세기 막음).
+   · 로봇(DH_BOT)은 보내지 않는다. 실패해도 신청·이동은 막지 않는다. */
+var DH_AW_ID = 'AW-18623969359';
+var DH_AW = { lead_submit: DH_AW_ID + '/a-EuCK6kwMgdEM_wzLBF', kakao_click: DH_AW_ID + '/VlNBCKmlwMgdEM_wzLBF', phone_click: DH_AW_ID + '/mjqvCKylwMgdEM_wzLBF' };
+(function(){
+  try{
+    if(window.DH_BOT || typeof gtag !== 'function') return;
+    var 있음 = [].some.call(window.dataLayer || [], function(d){ return d && d[0] === 'config' && d[1] === DH_AW_ID; });
+    if(!있음) gtag('config', DH_AW_ID);
+  }catch(e){}
+})();
+function dhAds(action){
+  try{
+    if(window.DH_BOT || !DH_AW[action] || typeof gtag !== 'function') return;
+    if(window.dhTrack && window.dhTrack.__aw) return;
+    gtag('event', 'conversion', { send_to: DH_AW[action] });
+  }catch(e){}
+}
+
 /* 같은 방문에서 한 번만 세도록 막는 장치 */
 function dhOnce(key){
   try{
@@ -97,6 +119,8 @@ function dhTrack(action, opts){
        신청(Lead) 신호는 위에서 그대로 따로 나간다(잠재 고객 숫자는 바뀌지 않음). */
     if(action === 'lead_submit') fbq('track', 'Contact', { content_name: DH_PAGE + '/lead_submit' });
   }
+  /* 4) 구글 애즈 전환 (2026-12-11) */
+  dhAds(action);
   /* 3) 네이버 (ID를 채운 경우에만)
      2026-08-28 : 옛 방식 wcs.cnv 는 전환을 번호로만 구분해 신청·카톡·전화가 한 덩어리로 뭉쳤다.
      가이드가 시키는 wcs.trans 로 바꿔 종류를 나눈다.

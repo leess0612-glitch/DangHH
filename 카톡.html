@@ -37,13 +37,14 @@
 -->
 
 <script>/* 2026-09-22 — 프로그램이 자동으로 조종하는 브라우저(사이트 확인용)의 방문·신청은 구글·메타·네이버 통계에 넣지 않습니다. 손님 브라우저는 그대로 셉니다. */
-if(navigator.webdriver===true){window.DH_BOT=true;window['ga-disable-G-NBGKQ2Y301']=true;window.fbq=window._fbq=function(){};}</script>
+if(navigator.webdriver===true){window.DH_BOT=true;window['ga-disable-G-NBGKQ2Y301']=true;window['ga-disable-AW-18623969359']=true;window.fbq=window._fbq=function(){};}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NBGKQ2Y301"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-NBGKQ2Y301', { send_page_view: false });
+  gtag('config', 'AW-18623969359');   /* 구글 애즈 전환(2026-12-11) */
 </script>
 
 <style>
@@ -172,6 +173,7 @@ if(navigator.webdriver===true){window.DH_BOT=true;window['ga-disable-G-NBGKQ2Y30
   }
 
   try{
+    try{ gtag('event', 'conversion', { send_to: 'AW-18623969359/VlNBCKmlwMgdEM_wzLBF' }); }catch(e){}   /* 구글 애즈 전환(2026-12-11) */
     gtag('event', 'cafe_kakao_click', {
       dh_from: 꼬리표,
       event_callback: 가기,
