@@ -658,7 +658,7 @@ a{color:inherit;text-decoration:none}
     <tr><th>보유 기간</th><td>상담 목적 달성 후 1년간 보유 후 파기 (관계 법령에 따라 보존이 필요한 경우 해당 기간 보관)</td></tr>
     <tr><th>제3자 제공</th><td>받는 곳: 통신사(KT·SKT·LG U+), 정수기·가전 렌탈사<br>목적: 인터넷·TV·렌탈 가입 처리<br>항목: 이름, 휴대폰 번호, 주소, 생년월일(주소·생년월일은 가입을 진행하실 때만 받음)<br>보유: 가입부터 해지까지</td></tr>
   <tr><th>(선택) 광고 성과 측정</th><td>동의하신 분만 해당합니다. 동의하지 않아도 상담·가입에 아무 영향이 없습니다.<br>받는 곳: Google LLC, Meta Platforms, Inc.(미국)<br>목적: 광고를 보고 상담·가입하신 수를 측정해 광고를 개선<br>항목: 휴대폰 번호를 되돌릴 수 없게 바꾼 값(해시), 상담·가입 여부와 날짜<br>보유: 각 회사가 대조를 마치면 지움(최대 6개월)</td></tr></table>
-  <p class="bd" style="font-size:13px">두 가지 모두 동의를 거부할 수 있으나, 거부 시 상담 신청이 제한됩니다.<br>개인정보 보호책임자: 조성현(유진텔레콤) · <span style="white-space:nowrap">1600-4670</span></p>
+  <p class="bd" style="font-size:13px">필수 항목은 동의를 거부할 수 있으나, 거부 시 상담 신청이 제한됩니다. (선택) 광고 성과 측정은 거부해도 상담·가입에 아무 영향이 없습니다.<br>개인정보 보호책임자: 조성현(유진텔레콤) · <span style="white-space:nowrap">1600-4670</span></p>
   <button type="button" class="x" id="pvClose">닫기</button></div></div></div>
 
 
@@ -722,7 +722,7 @@ document.querySelectorAll('form.apply').forEach(function(f){
   var p=f.querySelector('[name=phone]');
   var cs=f.querySelector('.callsel'); if(cs&&window.dh통화고르기) dh통화고르기(cs);  /* 2026-11-06 통화 희망 시간(고르지 않아도 신청됨) — js/dh-callhope.js */
   p.addEventListener('input',function(){var d=p.value.replace(/\D/g,'').slice(0,11);p.value=d.length>7?d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7):d.length>3?d.slice(0,3)+'-'+d.slice(3):d;});
-  f.addEventListener('submit',function(e){e.preventDefault();var n=f.querySelector('[name=name]').value.trim(),d=p.value.replace(/\D/g,''),er=f.querySelector('.err'),ag=Array.prototype.every.call(f.querySelectorAll('.agree input'),function(x){return x.checked});
+  f.addEventListener('submit',function(e){e.preventDefault();var n=f.querySelector('[name=name]').value.trim(),d=p.value.replace(/\D/g,''),er=f.querySelector('.err'),ag=Array.prototype.every.call(f.querySelectorAll('.agree input:not(.adagree)'),function(x){return x.checked});
     er.style.display='block';
     if(!n){er.textContent='이름을 적어 주세요.';return}
     if(!/^01[016789]\d{7,8}$/.test(d)){er.textContent='휴대폰 번호를 정확히 적어 주세요.';return}
@@ -735,7 +735,7 @@ document.querySelectorAll('form.apply').forEach(function(f){
     var 전화=d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);
     /* 2026-10-27 사장님: 제품 목록은 예시라 넘기지 않음 · 서비스 칸(인터넷/가전렌탈 구분 자리)으로 어느 랜딩인지 알림 */
     dhSend(Object.assign({name:(window.dh이름거르기?window.dh이름거르기(n):n),phone:전화,usim:'N',service:'가전렌탈',memo:(통화줄?통화줄+'\n':'')+'[인스타 랜딩 렌탈01]'},dhInflow()),function(문구){btn.textContent=문구})
-      .then(function(){btn.disabled=false;btn.textContent=글;f.reset();if(cs&&window.dh통화고르기)dh통화고르기(cs);f.querySelectorAll('.agree input').forEach(function(x){x.checked=true});
+      .then(function(){btn.disabled=false;btn.textContent=글;f.reset();if(cs&&window.dh통화고르기)dh통화고르기(cs);f.querySelectorAll('.agree input:not(.adagree)').forEach(function(x){x.checked=true});
         document.getElementById('doneName').textContent=n+'님, ';var dm=document.getElementById('doneMsg');if(dm){if(!dm.__원래)dm.__원래=dm.innerHTML;dm.innerHTML=통화안내||dm.__원래;}document.getElementById('done').classList.add('on');
         if(!시험&&typeof dhNaver==='function') dhNaver('lead');})
       .catch(function(){btn.disabled=false;btn.textContent=글;er.style.display='block';er.textContent='접수가 잠시 안 됩니다. 1600-4670으로 전화 주시거나 카톡으로 남겨 주세요.';});
