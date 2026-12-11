@@ -578,7 +578,7 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
     if (!phone || phone.replace(/\D/g, '').length !== 11) {
       alert('휴대폰 번호 11자리를 정확히 입력해주세요.\n(예: 010-1234-5678)'); return;
     }
-    if (!document.getElementById('c1').checked || (document.getElementById('c2') && !document.getElementById('c2').checked)) { alert('개인정보 수집·이용·제3자 제공·광고 성과 측정에 동의해주세요.'); return; }
+    if (!document.getElementById('c1').checked || (document.getElementById('c2') && !document.getElementById('c2').checked)) { alert('필수동의를 체크해야 상담신청이 가능합니다.'); return; }
 
     var btn = document.getElementById('submitBtn');
     btn.disabled = true; btn.textContent = '신청 중...';

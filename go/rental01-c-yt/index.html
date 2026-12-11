@@ -742,7 +742,7 @@ document.querySelectorAll('form.apply').forEach(function(f){
     er.style.display='block';
     if(!n){er.textContent='이름을 적어 주세요.';return}
     if(!/^01[016789]\d{7,8}$/.test(d)){er.textContent='휴대폰 번호를 정확히 적어 주세요.';return}
-    if(!ag){er.textContent='개인정보 수집·이용·제3자 제공·광고 성과 측정에 동의해 주세요.';return}
+    if(!ag){er.textContent='필수동의를 체크해야 상담신청이 가능합니다.';return}
     er.style.display='none';
     var btn=f.querySelector('.cta'),글=btn.textContent; btn.disabled=true; btn.textContent='신청 중...';
     var 시험=/테스트|시험|test/i.test(n);   // 이름에 테스트·시험이 있으면 광고 통계에 안 셈(접수는 그대로, 2026-11-05)
