@@ -734,7 +734,7 @@ document.querySelectorAll('form.apply').forEach(function(f){
     var 전화=d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);
     /* 2026-10-27 사장님: 제품 목록은 예시라 넘기지 않음 · 서비스 칸(인터넷/가전렌탈 구분 자리)으로 어느 랜딩인지 알림 */
     dhSend(Object.assign({name:(window.dh이름거르기?window.dh이름거르기(n):n),phone:전화,usim:'N',service:'가전렌탈',memo:(통화줄?통화줄+'\n':'')+'[유튜브 랜딩 렌탈01-yt]'},dhInflow()),function(문구){btn.textContent=문구})
-      .then(function(){btn.disabled=false;btn.textContent=글;f.reset();if(cs&&window.dh통화고르기)dh통화고르기(cs);f.querySelectorAll('.agree input:not(.adagree)').forEach(function(x){x.checked=true});
+      .then(function(){btn.disabled=false;btn.textContent=글;f.reset();if(cs&&window.dh통화고르기)dh통화고르기(cs);f.querySelectorAll('.agree input:not(.adagree)').forEach(function(x){x.checked=true});document.querySelectorAll('input.adagree').forEach(function(x){x.checked=false});
         document.getElementById('doneName').textContent=n+'님, ';var dm=document.getElementById('doneMsg');if(dm){if(!dm.__원래)dm.__원래=dm.innerHTML;dm.innerHTML=통화안내||dm.__원래;}document.getElementById('done').classList.add('on');
         if(!시험&&typeof dhNaver==='function') dhNaver('lead');})
       .catch(function(){btn.disabled=false;btn.textContent=글;er.style.display='block';er.textContent='접수가 잠시 안 됩니다. 1600-4796으로 전화 주시거나 카톡으로 남겨 주세요.';});
