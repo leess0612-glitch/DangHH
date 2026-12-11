@@ -133,6 +133,17 @@
     /* 2026-11-30 2차(사장님) — ① 오른쪽 연락 상자가 있으면 그 안에 「AI 상담」 단추를 넣고 따로 뜨는 단추는 숨김
        ② 동그란 전화·카톡 단추가 있는 화면은 「+」 하나로 뭉치고 누르면 AI 상담·전화·카톡이 펼쳐짐 */
     'html[data-dhai-mode=box] .dhai-fab,html[data-dhai-mode=menu] .dhai-fab,html[data-dhai-mode=stack] .dhai-fab,html[data-dhai-mode=bar] .dhai-fab{display:none!important}',
+    /* 2026-12-11 사장님 「떠 있는 단추는 파란 CTA 버튼 오른쪽에 넣자. 공용 부품이니 다른 화면에도」 —
+       폰(720 미만)에서 아래 띠(.mobile-cta-bar · 정수기 .bar3)가 보이면 「인터넷 요금 찾기」·「AI 상담」을 띠 맨 오른쪽 작은 칸으로 넣고 떠 있는 단추는 숨김 */
+    'html[data-dhai-mode=mbar] .dhai-fab,html[data-dhai-mode=mbar] .dhai-findfab{display:none!important}',
+    'html:not([data-dhai-mode=mbar]) .dhai-mb{display:none!important}',
+    '.dhai-mb{flex:none;width:50px;height:48px;margin:0;padding:3px 0 0;border:0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;font-size:10.5px;font-weight:750;letter-spacing:-.04em;line-height:1;text-decoration:none;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}',
+    '.dhai-mb:active{transform:translateY(1px) scale(.97)}',
+    '.dhai-mb-ai{background:#152F52;color:#fff}.dhai-mb-ai .dhai-face{width:26px;height:26px}.dhai-mb-ai .dhai-face::after{width:7px;height:7px;border-width:1.5px}',
+    '.dhai-mb-find{background:#F26100!important;color:#fff!important}.dhai-mb-find i{width:24px;height:24px;flex:none;display:grid;place-items:center}.dhai-mb-find svg{width:19px;height:19px}',
+    'html[data-dhai-mode=mbar] .mobile-cta-bar{gap:6px;padding-left:12px;padding-right:12px}',
+    'html[data-dhai-mode=mbar] .mobile-cta-bar .mobile-cta-btn,html[data-dhai-mode=mbar] .bar3 .bar-cta{font-size:15px;line-height:1.25;white-space:normal;word-break:keep-all;text-wrap:balance;text-align:center;padding:0 6px}',
+    'html[data-dhai-mode=mbar] .bar3 .bar-acts{gap:6px}',
     /* 2026-12-04 사장님 — 컴퓨터 화면에서 아래 띠(.bar3) 오른쪽에 「AI 상담」이 혼자 떠 있어서 띠 안(카톡 옆)으로 넣음. 폰은 띠가 좁아 그대로 */
     '.bar-acts .dhai-inbar{flex:none;display:inline-flex;align-items:center;gap:8px;height:var(--h-control,48px);margin:0;padding:0 18px 0 6px;border:0;border-radius:var(--r-control,10px);background:#152F52;color:#fff;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1;cursor:pointer;white-space:nowrap}',
     '.bar-acts .dhai-inbar:hover{background:#20436E}.bar-acts .dhai-inbar:active{transform:translateY(1px)}',
@@ -493,6 +504,17 @@
     자리.insertBefore(b, 자리.firstChild);
     if (찾기있음 && !자리.querySelector('.dhai-findbox')) 자리.insertBefore(찾기링크((클래스 ? 클래스 + ' ' : '') + 'dhai-findbox', '내게 맞는 인터넷 찾기'), b);
   }
+  /* 2026-12-11 폰 아래 띠 맨 오른쪽 작은 칸(찾기 → AI 상담 순) */
+  function 폰띠단추(칸) {
+    if (칸.querySelector('.dhai-mb-ai')) return;
+    if (찾기있음) { var a = 찾기링크('dhai-mb dhai-mb-find', '요금 찾기'); a.setAttribute('aria-label', '내게 맞는 인터넷 요금 찾기'); 칸.appendChild(a); }
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'dhai-mb dhai-mb-ai'; b.setAttribute('aria-label', 'AI 상담 열기');
+    b.innerHTML = '<span class="dhai-face" aria-hidden="true"></span>AI 상담';
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 열기(); });
+    칸.appendChild(b);
+  }
+  function 화면안(el) { var r = el.getBoundingClientRect(); return r.height > 0 && r.top < window.innerHeight - 8; }
   /* 아래 띠 단추 줄: 맨 끝(파란 신청 단추 오른쪽)에 넣음 */
   function 띠단추(칸) {
     if (칸.querySelector('.dhai-inbar')) return;
@@ -541,7 +563,10 @@
     var 뿌리칸 = document.documentElement, 자리 = 'fab';
     var 상자 = document.querySelector('.consult-panel'), 글상자 = document.querySelector('.dhf-box'), 글더하기 = document.querySelector('.dhf-fab'), 동그라미 = document.querySelector('.floating-btns');
     var 띠칸 = document.querySelector('.bar3 .bar-acts');
+    var 폰띠 = document.querySelector('.mobile-cta-bar');
     if (띠칸 && window.innerWidth >= 720 && 보임(띠칸)) { 띠단추(띠칸); 자리 = 'bar'; }
+    /* 정수기 띠는 720 미만(그 위는 위 'bar'), 인터넷 쪽 파란 띠는 띠가 보이는 768 이하까지 */
+    else if ((window.innerWidth < 720 && 띠칸 && 보임(띠칸) && 화면안(띠칸)) || (window.innerWidth <= 768 && 폰띠 && 보임(폰띠) && 화면안(폰띠))) { 폰띠단추(띠칸 && 보임(띠칸) && 화면안(띠칸) ? 띠칸 : 폰띠); 자리 = 'mbar'; }
     else if (상자 && 보임(상자)) { 상자단추(상자); 자리 = 'box'; }
     else if (글상자 && 보임(글상자)) { 상자단추(글상자, 'dhf-b'); 자리 = 'box'; }
     else if (글더하기 && 보임(글더하기)) { var 목록 = 글더하기.querySelector('.dhf-menu'); if (목록) { 상자단추(목록, 'dhf-b'); 자리 = 'menu'; } }
