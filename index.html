@@ -2490,9 +2490,8 @@ function promiseZoom(src){ document.getElementById('promiseViewerImg').src=src; 
           </div>
           <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:18px;">
             <input type="checkbox" id="c1" checked style="width:12px;height:12px;accent-color:#9ca3af;flex-shrink:0;margin-top:3px;cursor:pointer;opacity:0.7;">
-            <label for="c1" style="font-size:13px;color:var(--gray);cursor:pointer;line-height:1.5;">(필수) 개인정보 수집·이용·제3자 제공 동의 (유진텔레콤·당현함) <a href="javascript:void(0)" onclick="openPrivacy()" aria-label="개인정보처리방침 보기" title="개인정보처리방침 보기" style="color:var(--gray);font-weight:600;font-size:12px;text-decoration:none;display:inline-block;padding:6px 10px;margin:-6px -6px;">›</a></label>
+            <label for="c1" style="font-size:13px;color:var(--gray);cursor:pointer;line-height:1.5;">(필수) 개인정보 수집·이용·제3자 제공·광고 성과 측정 동의 (유진텔레콤·당현함) <a href="javascript:void(0)" onclick="openPrivacy()" aria-label="개인정보처리방침 보기" title="개인정보처리방침 보기" style="color:var(--gray);font-weight:600;font-size:12px;text-decoration:none;display:inline-block;padding:6px 10px;margin:-6px -6px;">›</a></label>
           </div>
-<div style="display:flex;align-items:flex-start;gap:8px;margin:-10px 0 18px;"><input type="checkbox" id="c3" class="adagree" style="width:12px;height:12px;accent-color:#9ca3af;flex-shrink:0;margin-top:3px;cursor:pointer;opacity:0.7;"><label for="c3" style="font-size:13px;color:var(--gray);cursor:pointer;line-height:1.5;">(선택) 광고 성과 측정용 정보 제공 동의 <a href="javascript:void(0)" onclick="openPrivacy()" aria-label="개인정보처리방침 4-1 보기" style="color:var(--gray);font-weight:600;font-size:12px;text-decoration:none;display:inline-block;padding:6px 10px;margin:-6px -6px;">›</a></label></div>
           <p class="form-urgency">⏰ 오후 5:30 이전 설치 시 당일 현금 입금</p>
           <button class="form-submit" id="submitBtn" onclick="submitForm()">놓친 지원금 무료 확인</button>
           <p style="margin-top:10px;font-size:13px;color:var(--gray);text-align:center;">타업체가 더 준다면? <strong style="color:var(--primary);">차액 120% 보상</strong></p>
@@ -3456,5 +3455,5 @@ body, p, li, dd, dt, h1, h2, h3, h4, span, strong, em, b, a, div, label, button,
 /* 가로도 좁은 것은 44로 넓힌다 */
 </style>
 <script src='js/dh-aichat.js?v=17' defer></script>
-<script>/* (선택) 광고 성과 측정 동의 — 체크하면 신청 메모 끝에 [광고측정동의] (2026-12-11) */(function(){var o=window.dhSend;if(typeof o!=='function'||o.__ad)return;window.dhSend=function(p){try{var on=[].some.call(document.querySelectorAll('input.adagree'),function(c){return c.checked});if(on&&p&&typeof p==='object'){p=Object.assign({},p);p.memo=(p.memo?p.memo+'\n':'')+'[광고측정동의]';}}catch(e){}return o.apply(this,[p].concat([].slice.call(arguments,1)));};window.dhSend.__ad=1;document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('adagree')){[].forEach.call(document.querySelectorAll('input.adagree'),function(c){c.checked=t.checked;});}});})();</script></body>
+<script>/* 광고 성과 측정 동의(필수 한 줄에 포함, 12/11) — 모든 신청 메모 끝에 [광고측정동의] */(function(){var o=window.dhSend;if(typeof o!=='function'||o.__ad)return;window.dhSend=function(p){try{var on=true;if(on&&p&&typeof p==='object'){p=Object.assign({},p);p.memo=(p.memo?p.memo+'\n':'')+'[광고측정동의]';}}catch(e){}return o.apply(this,[p].concat([].slice.call(arguments,1)));};window.dhSend.__ad=1;document.addEventListener('change',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('adagree')){[].forEach.call(document.querySelectorAll('input.adagree'),function(c){c.checked=t.checked;});}});})();</script></body>
 </html>
