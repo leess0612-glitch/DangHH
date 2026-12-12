@@ -6,7 +6,15 @@
 <atom:link href="https://danghh.com/guide/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 <language>ko</language>
-<lastBuildDate>Fri, 11 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>무타공 정수기, 싱크대 정수기 설치 전 자리와 크기</title>
+<link>https://danghh.com/guide/water-install-space/</link>
+<guid isPermaLink="true">https://danghh.com/guide/water-install-space/</guid>
+<category>정수기·렌탈</category>
+<pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+<description>무타공 정수기 설치 여부는 정수기 종류와 집 환경으로 갈리고, 기사 설치 렌탈이면 설치 기사가 현장에서 확인한 뒤 기본 설치를 해 줍니다. 2026년 12월 기준 공식 안내로 빌트인·언더싱크는 상판 구멍이 필요하고, LG전자 기준으로는 얼음 정수기와 조리대 위 데스크형도 싱크대 타공을 안내합니다. 당현함에서 정수기를 렌탈하면 사은품 혜택을 최대 50만 원까지 받을 수 있습니다.</description>
+</item>
 <item>
 <title>BTV 채널 183개냐 234개냐, 요금제 고르는 기준</title>
 <link>https://danghh.com/guide/sk-tv-plans-channels/</link>
@@ -398,14 +406,6 @@
 <category>인터넷 가입</category>
 <pubDate>Sat, 14 Nov 2026 09:00:00 +0900</pubDate>
 <description>LG 인터넷 요금제는 2026년 11월 기준 LG U+ 공식 홈페이지의 와이파이기본 요금제 3년 약정 월 요금(부가세 포함)이 100M 22,000원, 200M 25,300원, 500M 33,000원, 1G 38,500원입니다. 와이파이기본 요금제는 공유기가 기본으로 들어 있고, 동시에 쓰는 영상·화상회의의 권장 속도 합계가 50Mbps 이하면 100M, 100Mbps 이하면 200M, 250Mbps 이하면 500M, 500Mbps 이하면 1G가 맞습니다. LG U+ TV 서비스인 U+tv를 함께 가입하면 인터넷 요금이 500M 27,500원, 1G 33,000원으로 내려갑니다.</description>
-</item>
-<item>
-<title>정수기 브랜드, 정수기 비교는 무엇부터 보면 될까요?</title>
-<link>https://danghh.com/guide/water-brand-features/</link>
-<guid isPermaLink="true">https://danghh.com/guide/water-brand-features/</guid>
-<category>정수기·렌탈</category>
-<pubDate>Fri, 13 Nov 2026 09:00:00 +0900</pubDate>
-<description>정수기 브랜드는 관리 방식과 약정(의무 사용 기간)으로 고르면 되고, 렌탈로 받으면 목돈 없이 시작하면서 방문관리로 필터 교체까지 계약에 넣을 수 있습니다. 2026년 11월 기준 당현함 정수기 요금표에서 코웨이는 2·4·6개월 방문과 방문 없는 자가관리, LG전자는 6개월 방문과 4~6년 약정(3년 없음)이 중심이고, SK매직·쿠쿠는 4개월 방문이나 필터 택배에 정기 방문을 더한 셀프가 많으며, 청호나이스는 4개월·2개월 방문이 많습니다. 당현함에서 정수기 렌탈을 신청하면 사은품 혜택을 최대 50만 원까지 받을 수 있습니다.</description>
 </item>
 </channel>
 </rss>
