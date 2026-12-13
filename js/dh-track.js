@@ -153,7 +153,7 @@ document.addEventListener('click', function(e){
   if(!a) return;
   var href = a.getAttribute('href') || '';
   if(href.indexOf('tel:') === 0) dhTrack('phone_click');
-  else if(href.indexOf('pf.kakao.com') > -1) dhTrack('kakao_click');
+  else if(href.indexOf('pf.kakao.com') > -1){ dhTrack('kakao_click'); dhKakao(); }
 }, true);
 
 /* 페이지를 절반 이상 읽었는지 */
@@ -161,3 +161,104 @@ window.addEventListener('scroll', function(){
   var h = document.documentElement.scrollHeight - window.innerHeight;
   if(h > 0 && (window.scrollY / h) >= 0.5) dhTrack('scroll_50');
 }, { passive: true });
+
+/* ══ 카톡 상담번호 (2026-12-13 이성수 사장님 「카톡 버튼에 표시 붙여서 정확도 개선 진행」) ══
+   카톡으로 온 손님은 어느 광고를 보고 왔는지 알 길이 없었다(신청서는 유입 칸이 있지만 카톡 대화에는 없음).
+   카톡 링크를 누르면
+     ① 이 창(탭)의 상담번호 4자리를 정한다(헷갈리는 0·1·I·O 뺌. 같은 창에서 여러 번 눌러도 같은 번호)
+     ② 「상담번호 ABCD 로 문의드려요」를 복사해 두고 화면 아래에 8초 동안 안내를 띄운다(누르면 닫힘)
+     ③ 번호와 유입(신청서 유입 칸과 같은 dhInflow)을 창고(danghh-sns-stats /k, 표 kk)에 남긴다
+   상담원은 카톡에 붙은 번호를 「카톡 상담번호 찾기」 화면(당현함광고통계 워커, 금고 DH_KK_PATH)에 넣어 출처를 본다.
+   · 링크 이동은 막지도 늦추지도 않는다. 복사가 안 되는 브라우저에서도 안내는 뜬다(번호를 말로 알려 주면 됨).
+   · 로봇(DH_BOT)·?test 방문·danghh.com 이 아닌 곳은 창고에 안 보낸다. 개인정보(이름·번호)는 보내지 않는다. */
+var DH_KK_URL = 'https://danghh-sns-stats.danghh.workers.dev/k';
+function dhKakaoNo(){
+  try{ var 있던 = sessionStorage.getItem('dh_kk'); if(/^[2-9A-HJ-NP-Z]{4}$/.test(있던 || '')) return 있던; }catch(e){}
+  var 글자 = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', 번호 = '', r = [];
+  try{ r = crypto.getRandomValues(new Uint8Array(4)); }catch(e){ for(var i = 0; i < 4; i++) r.push(Math.floor(Math.random() * 256)); }
+  for(var j = 0; j < 4; j++) 번호 += 글자.charAt(r[j] % 글자.length);
+  try{ sessionStorage.setItem('dh_kk', 번호); }catch(e){}
+  return 번호;
+}
+function dhKakaoCopy(글){
+  /* 누른 순간(손님 동작 안)에 바로 복사해야 휴대폰에서도 된다 — 옛 방식(execCommand)을 먼저, 안 되면 새 방식(clipboard) */
+  var 됨 = false;
+  try{
+    var t = document.createElement('textarea');
+    t.value = 글; t.setAttribute('readonly', ''); t.setAttribute('aria-hidden', 'true');
+    t.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;font-size:16px';
+    document.body.appendChild(t);
+    /* select() 는 아이폰에서 화면을 맨 위로 튀게 할 수 있어 스크롤 없이 초점만 주고 범위를 잡는다(12/13 검수) */
+    try{ t.focus({ preventScroll: true }); }catch(e){}
+    try{ t.setSelectionRange(0, 글.length); }catch(e){ t.select(); }
+    됨 = document.execCommand('copy'); t.blur(); document.body.removeChild(t);
+  }catch(e){}
+  if(!됨){ try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(글).catch(function(){}); }catch(e){} }
+}
+function dhKakaoToast(번호){
+  try{
+    var 옛 = document.getElementById('dh-kk-toast');
+    if(옛 && 옛.parentNode) 옛.parentNode.removeChild(옛);
+    var d = document.createElement('div');
+    d.id = 'dh-kk-toast'; d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;left:50%;bottom:calc(116px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483647;'
+      + 'box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);background:#191F28;color:#fff;padding:12px 16px;border-radius:12px;'
+      + 'box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;cursor:pointer;font:600 15px/1.45 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all';
+    d.innerHTML = '상담번호 <b style="color:#FEE500;letter-spacing:1px">' + 번호 + '</b> · 복사해 두었어요'
+      + '<br><span style="font-weight:500;font-size:13px;color:#D1D6DB">카톡 창에 붙여넣기만 하시면 보시던 조건 그대로 안내해 드려요</span>';
+    d.onclick = function(){ if(d.parentNode) d.parentNode.removeChild(d); };
+    document.body.appendChild(d);
+    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 8000);
+  }catch(e){}
+}
+function dhKakaoSend(번호){
+  try{
+    if(window.DH_BOT || !/(^|\.)danghh\.com$/.test(location.hostname)) return;
+    try{
+      if(new URLSearchParams(location.search).has('test') || sessionStorage.getItem('dh_sns_test') || sessionStorage.getItem('jdh_test') === '1') return;
+    }catch(e){}
+    var 유입 = (typeof dhInflow === 'function') ? (dhInflow() || {}) : {};
+    var 사람 = ''; try{ 사람 = localStorage.getItem('dh_uid') || ''; }catch(e){}
+    var 몸 = JSON.stringify({ c: 번호, p: window.DH_PAGE || '', h: location.hostname, pa: location.pathname,
+      su: 유입.in_summary || '', so: 유입.in_source || '', ca: 유입.in_campaign || '', de: 유입.in_detail || '', ip: 유입.in_page || '', u: 사람 });
+    if(navigator.sendBeacon && navigator.sendBeacon(DH_KK_URL, 몸)) return;
+    fetch(DH_KK_URL, { method: 'POST', body: 몸, keepalive: true, mode: 'no-cors' });
+  }catch(e){}
+}
+function dhKakao(){
+  try{
+    var 번호 = dhKakaoNo();
+    dhKakaoCopy('상담번호 ' + 번호 + ' 로 문의드려요');
+    dhKakaoToast(번호);
+    dhKakaoSend(번호);
+  }catch(e){}
+}
+
+/* ══ 마이크로소프트 클래리티 — 모든 화면 (2026-12-13 사장님 「필요하면 사이트들에도 클래리티 붙여」) ══
+   화면을 어디까지 보고 어디를 눌렀는지(녹화·히트맵). 처리방침 4-1 에 이미 적혀 있다.
+   · 랜딩 7장은 화면 안에 직접 넣어 두었다 → 화면을 다 읽은 뒤 window.clarity 가 없을 때만 붙인다(두 번 안 붙음).
+   · 당현함(danghh.com) = 프로젝트 「당현함 랜딩」 zr57xmh30s, 정당함(jdh.danghh.com) = 프로젝트 「정당함 사이트」 zsaf8abbap.
+   · 로봇(DH_BOT)·?test 방문(그 창)·그 밖의 주소(내 컴퓨터 시험본 등)에는 붙이지 않는다.
+   · AI 상담 채팅 창은 녹화에서 통째로 가린다(손님이 쓴 말에 이름·번호가 섞일 수 있음). */
+(function(){
+  function 붙이기(){
+    try{
+      if(window.DH_BOT || window.clarity) return;
+      try{ if(/[?&]test(=|&|$)/.test(location.search) || sessionStorage.getItem('dh_sns_test') || sessionStorage.getItem('jdh_test') === '1') return; }catch(e){}
+      var h = location.hostname;
+      var id = h === 'jdh.danghh.com' ? 'zsaf8abbap' : (/(^|\.)danghh\.com$/.test(h) ? 'zr57xmh30s' : '');
+      if(!id) return;
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);
+      clarity('set', 'dh_page', window.DH_PAGE || location.pathname);
+      /* AI 상담 채팅 창(dh-aichat.js 의 .dhai-panel, body 바로 아래에 붙음)은 손님이 쓴 말이 화면 글로 다시 그려지므로
+         통째로 녹화에서 가린다(입력칸만 가리는 기본 설정으로는 못 막음 — 12/13 검수) */
+      var 가림 = function(n){ if(n && n.nodeType === 1 && n.classList && n.classList.contains('dhai-panel')) n.setAttribute('data-clarity-mask', 'true'); };
+      [].forEach.call(document.querySelectorAll('.dhai-panel'), 가림);
+      if(window.MutationObserver && document.body) new MutationObserver(function(바뀜){
+        for(var i = 0; i < 바뀜.length; i++) for(var j = 0; j < 바뀜[i].addedNodes.length; j++) 가림(바뀜[i].addedNodes[j]);
+      }).observe(document.body, { childList: true });
+    }catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', 붙이기);
+  else 붙이기();
+})();
