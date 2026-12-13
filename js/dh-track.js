@@ -182,7 +182,7 @@ function dhKakaoNo(){
 }
 function dhKakaoCopy(글){
   /* 누른 순간(손님 동작 안)에 바로 복사해야 휴대폰에서도 된다 — 옛 방식(execCommand)을 먼저, 안 되면 새 방식(clipboard) */
-  var 됨 = false;
+  var 됨 = false, 전 = document.activeElement;
   try{
     var t = document.createElement('textarea');
     t.value = 글; t.setAttribute('readonly', ''); t.setAttribute('aria-hidden', 'true');
@@ -193,6 +193,8 @@ function dhKakaoCopy(글){
     try{ t.setSelectionRange(0, 글.length); }catch(e){ t.select(); }
     됨 = document.execCommand('copy'); t.blur(); document.body.removeChild(t);
   }catch(e){}
+  /* 키보드로 누른 손님이 돌아왔을 때 자리를 잃지 않게 원래 초점으로 되돌린다(12/13 재검수) */
+  try{ if(전 && 전 !== document.body && 전.focus) 전.focus({ preventScroll: true }); }catch(e){}
   if(!됨){ try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(글).catch(function(){}); }catch(e){} }
 }
 function dhKakaoToast(번호){
@@ -241,7 +243,19 @@ function dhKakao(){
    · 로봇(DH_BOT)·?test 방문(그 창)·그 밖의 주소(내 컴퓨터 시험본 등)에는 붙이지 않는다.
    · AI 상담 채팅 창은 녹화에서 통째로 가린다(손님이 쓴 말에 이름·번호가 섞일 수 있음). */
 (function(){
+  /* AI 상담 채팅 창(dh-aichat.js 의 .dhai-panel, body 바로 아래에 붙음)은 손님이 쓴 말이 화면 글로 다시 그려지므로
+     통째로 녹화에서 가린다(입력칸만 가리는 기본 설정으로는 못 막음). 클래리티를 화면 안에 직접 넣은 랜딩에도 걸리게 따로 둔다(12/13 재검수) */
+  function 채팅가림(){
+    try{
+    var 가림 = function(n){ if(n && n.nodeType === 1 && n.classList && n.classList.contains('dhai-panel')) n.setAttribute('data-clarity-mask', 'true'); };
+    [].forEach.call(document.querySelectorAll('.dhai-panel'), 가림);
+    if(window.MutationObserver && document.body) new MutationObserver(function(바뀜){
+      for(var i = 0; i < 바뀜.length; i++) for(var j = 0; j < 바뀜[i].addedNodes.length; j++) 가림(바뀜[i].addedNodes[j]);
+    }).observe(document.body, { childList: true });
+    }catch(e){}
+  }
   function 붙이기(){
+    채팅가림();
     try{
       if(window.DH_BOT || window.clarity) return;
       try{ if(/[?&]test(=|&|$)/.test(location.search) || sessionStorage.getItem('dh_sns_test') || sessionStorage.getItem('jdh_test') === '1') return; }catch(e){}
@@ -250,13 +264,6 @@ function dhKakao(){
       if(!id) return;
       (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",id);
       clarity('set', 'dh_page', window.DH_PAGE || location.pathname);
-      /* AI 상담 채팅 창(dh-aichat.js 의 .dhai-panel, body 바로 아래에 붙음)은 손님이 쓴 말이 화면 글로 다시 그려지므로
-         통째로 녹화에서 가린다(입력칸만 가리는 기본 설정으로는 못 막음 — 12/13 검수) */
-      var 가림 = function(n){ if(n && n.nodeType === 1 && n.classList && n.classList.contains('dhai-panel')) n.setAttribute('data-clarity-mask', 'true'); };
-      [].forEach.call(document.querySelectorAll('.dhai-panel'), 가림);
-      if(window.MutationObserver && document.body) new MutationObserver(function(바뀜){
-        for(var i = 0; i < 바뀜.length; i++) for(var j = 0; j < 바뀜[i].addedNodes.length; j++) 가림(바뀜[i].addedNodes[j]);
-      }).observe(document.body, { childList: true });
     }catch(e){}
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', 붙이기);
