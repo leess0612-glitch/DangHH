@@ -739,8 +739,7 @@ a{color:inherit;text-decoration:none}
 function dh랜딩꼬리표(이름,본래){var 기본='['+본래+' 랜딩 '+이름+']';try{var v=(typeof dhInflow==='function')?dhInflow():{},s=String(v.in_source||'').toLowerCase(),요=String(v.in_summary||'직접방문');
   if(본래==='인스타'&&(/instagram|facebook|^ig$|^fb$|^meta/.test(s)||/인스타/.test(요)))return 기본;
   if(본래==='유튜브'&&(/youtube|^yt$/.test(s)||/유튜브/.test(요)))return 기본;
-  var 곳=요.split(' (')[0].split(' / ')[0].replace(/[
-\[\]]/g,' ').replace(/\s+/g,' ').trim().slice(0,30);
+  var 곳=요.split(' (')[0].split(' / ')[0].replace(/\s+/g,' ').replace(/[\[\]]/g,' ').replace(/\s+/g,' ').trim().slice(0,30);
   if(!곳||곳==='직접방문'||곳==='광고')return 기본;   /* 들어온 곳을 모르면(인스타 앱이 기록을 안 넘기는 경우 등) 옛 글자 그대로 */
   return '[전용랜딩 '+이름+' · '+곳+']';}catch(e){return 기본;}}
 document.querySelectorAll('form.apply').forEach(function(f){
