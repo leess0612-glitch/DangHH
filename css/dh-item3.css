@@ -132,8 +132,7 @@
   border-bottom:1px solid var(--c-line);word-break:keep-all}
 .it-spec th[scope="row"]{width:34%;color:var(--c-sub);font-weight:600}
 .it-spec td{color:var(--c-body);text-wrap:pretty}   /* 끝 낱말 혼자 떨어짐 방지 (2026-09-21) */
-.it-spec-note{margin:12px 0 0;font-size:var(--t-min);font-weight:var(--w-min);
-  line-height:var(--lh-min);color:var(--c-sub)}
+/* .it-spec-note(「제조사가 밝힌 값…」 안내 줄) — 2026-12-14 사장님 지시로 문장을 빼며 규칙도 지움 */
 
 @media(max-width:480px){
   .it-photo img{max-height:260px}
