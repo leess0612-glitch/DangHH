@@ -84,6 +84,8 @@
     '.dhai-cmp-h{font-size:15px;font-weight:750;line-height:1.4;color:#14294A;padding:12px 14px 0}',
     '.dhai-cmp dl{display:grid;grid-template-columns:88px 1fr;gap:8px 12px;margin:0;padding:10px 14px 14px}',
     '.dhai-cmp dt{color:#53647A;font-size:14px;line-height:1.5}',
+    /* 12/11 사장님 「사양 표도 제품카드처럼 옆으로 넘기도록」 */
+    '.dhai-bub .dhai-cmprow{margin:8px 0 12px;padding:0 0 4px;flex-direction:row}.dhai-cmprow .dhai-cmp{flex:none;width:252px;scroll-snap-align:start}.dhai-bub .dhai-cwrap .dhai-arr{top:40%}',
     '.dhai-cmp dd{margin:0;font-size:14px;line-height:1.5;font-weight:650;color:#223652}',
     '.dhai-wait{align-self:flex-start;display:flex;align-items:center;gap:10px;font-size:14px;color:#53647A;background:#fff;border:1px solid #DCE4EE;border-radius:4px 17px 17px 17px;padding:11px 16px}',
     '.dhai-dots{display:inline-flex;gap:4px;color:#1954AB}.dhai-dots i{width:6px;height:6px;border-radius:50%;background:currentColor;animation:dhai-b 1.2s infinite ease-in-out}',
@@ -94,6 +96,13 @@
     '.dhai-cards{display:flex;gap:10px;overflow-x:auto;margin:12px -20px 0;padding:0 20px 4px;scroll-padding:0 20px;scrollbar-width:none;scroll-snap-type:x mandatory}',
     '@media (max-width:640px){.dhai-cards{margin:12px -14px 0;padding:0 14px 4px;scroll-padding:0 14px}}',
     '.dhai-cards::-webkit-scrollbar{display:none}',
+    /* 12/11 사장님 「제품 카드가 양옆에 더 있는데 가려져서 몰랐어」 — 반투명 화살표 + 「1 / 5」 */
+    '.dhai-cwrap{position:relative}',
+    '.dhai-arr{position:absolute;top:96px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(21,51,88,.62);color:#fff;font-size:22px;line-height:36px;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}',
+    '.dhai-arr:hover{background:rgba(21,51,88,.85)}',
+    '.dhai-arr.l{left:-10px}.dhai-arr.r{right:-10px}.dhai-arr[hidden]{display:none}',
+    '.dhai-cnt{text-align:center;font-size:12.5px;color:#4A5B70;margin-top:8px;font-weight:600}',
+    '.dhai-cnt i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#C9D3E0;margin:0 3px;vertical-align:middle}.dhai-cnt i.on{background:#1F4E8C}',
     '.dhai-card{flex:none;width:208px;scroll-snap-align:start;background:#fff;border:1px solid #DCE4EE;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 8px rgba(21,51,88,.05)}',
     '.dhai-card>a{display:block;color:inherit;text-decoration:none}',
     '.dhai-cb a{color:inherit;text-decoration:none}',
@@ -110,11 +119,39 @@
     '.dhai-rounds div{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:28px}',
     '.dhai-rounds span{color:#53647A;white-space:nowrap}.dhai-rounds b{white-space:nowrap;font-weight:750;color:#223652}',
     '.dhai-note{display:block;color:#53647A;font-size:12px;line-height:1.5}',
-    '.dhai-cbtn{padding:0 14px 14px}',
+    '.dhai-cbtn{padding:0 14px 14px;display:grid;grid-template-columns:1fr 1fr;gap:6px}',
+    '.dhai-cbtn a{height:40px;display:flex;align-items:center;justify-content:center;border:1px solid #CFDAE8;background:#fff;color:#223652;border-radius:9px;font-size:14px;font-weight:750;text-decoration:none}.dhai-cbtn a:hover{background:#F5F8FC}',
     '.dhai-cbtn button{width:100%;height:40px;border:0;background:#EDF3FD;color:#184B94;border-radius:9px;font-family:inherit;font-size:14px;font-weight:750;cursor:pointer}',
     '.dhai-cbtn button:hover{background:#E2EDFD}',
+    /* 12/11 인터넷 카드 — 정수기 카드와 같은 틀에 통신사 색 띠·큰 요금·속도 단추 */
+    '.dhai-ic{flex:none;width:248px;scroll-snap-align:start;background:#fff;border:1px solid #DCE4EE;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px rgba(21,51,88,.08)}',
+    '.dhai-ich{padding:14px 16px 12px;color:#fff;background:var(--tc,#1954AB)}',
+    '.dhai-ich .t{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;letter-spacing:.2px}',
+    '.dhai-ich .t i{font-style:normal;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.22);border-radius:999px;padding:3px 9px;white-space:nowrap}',
+    '.dhai-ich .n{font-size:17px;font-weight:800;line-height:1.35;margin-top:6px;word-break:keep-all}',
+    '.dhai-ich .k{font-size:12.5px;opacity:.9;margin-top:2px}',
+    '.dhai-icb{padding:14px 16px 6px;display:flex;flex-direction:column;flex:1}',
+    '.dhai-icp{font-size:24px;font-weight:850;color:#14294A;line-height:1.2}.dhai-icp small{font-size:13px;font-weight:700;color:#53647A;margin-right:4px}',
+    '.dhai-icc{font-size:12.5px;color:#6B7A8C;margin-top:3px}',
+    '.dhai-ics{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}',
+    '.dhai-ics button{border:1px solid #DCE4EE;background:#fff;color:#53647A;border-radius:8px;padding:6px 9px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}',
+    '.dhai-ics button.on{border-color:var(--tc,#1954AB);color:var(--tc,#1954AB);background:#F7F9FC;box-shadow:inset 0 0 0 1px var(--tc,#1954AB)}',
+    '.dhai-icx{margin-top:12px;border-top:1px dashed #DCE4EE;padding-top:10px;display:flex;flex-direction:column;gap:8px}',
+    '.dhai-icx div{display:flex;justify-content:space-between;gap:10px;font-size:13px;line-height:1.45}.dhai-icx span{color:#53647A;white-space:nowrap}.dhai-icx b{text-align:right;color:#223652;font-weight:750;word-break:keep-all}',
+    '.dhai-icx em{display:block;font-style:normal;color:#0F8A5F;font-size:12px;font-weight:750}',
+    '.dhai-icf{padding:10px 16px 16px}.dhai-icf button{width:100%;height:42px;border:0;border-radius:10px;background:var(--tc,#1954AB);color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer}',
+    '.dhai-cbtn .dhai-cardbtn{background:#fff;border:1px solid #CFDAE8;color:#223652}.dhai-cbtn .dhai-cardbtn:hover{background:#F5F8FC}.dhai-cbtn .wide{grid-column:1/-1}',
+    /* 12/11 제품 카드 「제휴카드」 창 — 상세페이지 제휴카드 창과 같은 모양(카드 이름 → 전월 실적별 월 할인) */
+    '.dhai-pop{position:absolute;inset:0;z-index:5;background:rgba(15,30,50,.45);display:flex;align-items:flex-end;justify-content:center}',
+    '.dhai-popbox{background:#fff;width:100%;max-height:82%;border-radius:18px 18px 0 0;display:flex;flex-direction:column;box-shadow:0 -6px 24px rgba(0,0,0,.18)}',
+    '.dhai-pophead{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px;border-bottom:1px solid #E6ECF3}.dhai-pophead b{font-size:17px;color:#14233A}',
+    '.dhai-pophead button{border:0;background:none;font-size:20px;color:#5B6B80;cursor:pointer;padding:4px 6px}',
+    '.dhai-popbody{overflow-y:auto;padding:12px 18px 6px}.dhai-popwhen{font-size:12.5px;color:#6B7A8C;margin:0 0 10px}',
+    '.dhai-pc{border:1px solid #E1E8F0;border-radius:12px;padding:10px 12px;margin-bottom:10px}.dhai-pc p{margin:0 0 6px;font-weight:800;font-size:14.5px;color:#14233A}',
+    '.dhai-pc table{width:100%;border-collapse:collapse;font-size:14px}.dhai-pc th{text-align:left;font-weight:500;color:#4A5B70;padding:4px 0}.dhai-pc td{text-align:right;font-weight:800;color:#14233A;padding:4px 0}',
+    '.dhai-popnote{font-size:12px;color:#6B7A8C;padding:8px 18px 16px;margin:0;border-top:1px solid #EEF2F6}',
     /* 상담 단추 3칸 */
-    '.dhai-act{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}',
+    '.dhai-act{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}.dhai-act.two{grid-template-columns:1fr 1fr}',
     '.dhai-act button,.dhai-act a{height:44px;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:14px;font-weight:750;border-radius:10px;text-decoration:none;cursor:pointer;border:0;padding:0 6px;white-space:nowrap}',
     '.dhai-act .ap{background:#1954AB;color:#fff}.dhai-act .ap:hover{background:#0F4594}.dhai-act .kk{background:#FEE500;color:rgba(0,0,0,.85)}.dhai-act .tel{background:#fff;color:#223652;border:1px solid #DCE4EE}',
     '.dhai-warn{margin-top:10px;font-size:12px;line-height:1.6;color:#7A8899}',
@@ -128,6 +165,7 @@
     '.dhai-send:hover{background:#0F4594}.dhai-send svg{width:21px;height:21px}',
     '.dhai-send:disabled{background:#AEB9C8;cursor:default}',
     '.dhai-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 6px 0;font-size:12px;color:#7A8899}',
+    '.dhai-subr{display:flex;align-items:center;gap:12px}.dhai-reset{color:#6B7A8C!important}',
     '.dhai-agent{border:0;background:none;padding:6px 0 6px 4px;color:#1954AB;font-family:inherit;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}',
     '@media (max-width:640px){.dhai-foot{padding:10px 12px calc(6px + env(safe-area-inset-bottom,0px))}}',
     /* 2026-11-30 2차(사장님) — ① 오른쪽 연락 상자가 있으면 그 안에 「AI 상담」 단추를 넣고 따로 뜨는 단추는 숨김
@@ -196,6 +234,12 @@
     s = s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
     return s;
   }
+  function 넘김상자(밖) {
+    var 수 = (밖.match(/class="dhai-cmp"/g) || []).length;
+    if (수 < 2) return '<div class="dhai-cmps">' + 밖 + '</div>';
+    return '<div class="dhai-cwrap"><button type="button" class="dhai-arr l" data-dhai-arr="-1" aria-label="이전" hidden>‹</button><button type="button" class="dhai-arr r" data-dhai-arr="1" aria-label="다음">›</button>' +
+      '<div class="dhai-cards dhai-cmps dhai-cmprow">' + 밖 + '</div><div class="dhai-cnt"><span>1 / ' + 수 + '</span> ' + new Array(수 + 1).join('<i></i>').replace('<i>', '<i class="on">') + ' <span>옆으로 넘겨 보세요</span></div></div>';
+  }
   function 표카드(행) {
     if (!행.length) return '';
     var 머리줄 = 행[0], 몸줄 = 행.slice(1), 칸수 = 머리줄.length, 밖 = '';
@@ -214,17 +258,19 @@
         var 목1 = 목록(머리줄.slice(1).map(function (h, i) { return [h || '', r[i + 1] || '']; }));
         if (목1) 밖 += '<div class="dhai-cmp"><div class="dhai-cmp-h">' + (r[0] || '') + '</div>' + 목1 + '</div>';
       });
-      return 밖 ? '<div class="dhai-cmps">' + 밖 + '</div>' : '';
+      return 밖 ? 넘김상자(밖) : '';
     }
     if (칸수 >= 3 && 몸줄.length) {
       for (var k = 1; k < 칸수; k++) {
         var 목2 = 목록(몸줄.map(function (r) { return [r[0] || '', r[k] || '']; }));
         if (목2) 밖 += '<div class="dhai-cmp"><div class="dhai-cmp-h">' + (머리줄[k] || '') + '</div>' + 목2 + '</div>';
       }
-      return 밖 ? '<div class="dhai-cmps">' + 밖 + '</div>' : '';
+      return 밖 ? 넘김상자(밖) : '';
     }
     var 남은 = 목록(((칸수 === 2 && 몸줄.length) ? 몸줄 : 행).map(function (r) { return [r[0] || '', r.slice(1).join(' · ')]; }));
-    return 남은 ? '<div class="dhai-cmps"><div class="dhai-cmp">' + 남은 + '</div></div>' : '';
+    /* 12/11 인터넷 상품 하나짜리 표(「속도 | SK B tv 스탠다드」)는 상자 위에 상품 이름 */
+    var 이름칸 = 칸수 === 2 && 몸줄.length && /^속도/.test(String(머리줄[0]).replace(/<[^>]+>/g, '')) ? '<div class="dhai-cmp-h">' + (머리줄[1] || '') + '</div>' : '';
+    return 남은 ? '<div class="dhai-cmps"><div class="dhai-cmp">' + 이름칸 + 남은 + '</div></div>' : '';
   }
   /* AI 답(마크다운 일부: 표·목록·굵게·제목)을 화면 글로 */  function 꾸미기(글) {
     var 줄들 = String(글 || '').split('\n'), 밖 = [], i, 표, 목, 행;
@@ -302,12 +348,15 @@
     관리: { 물음: '필터 관리는 어떻게 할까요?', 풀이: '방문 관리는 기사님이 주기마다 와서 갈아 드리고, 셀프 관리는 필터를 택배로 받아 직접 갈아요.', 고름: ['방문 관리', '셀프 관리', '상관없어요'] },
     타사: { 물음: '지금 다른 회사 정수기를 렌탈로 쓰고 계세요?', 풀이: '쓰고 계시면 타사보상 요금과도 비교해 드려요.', 고름: ['네, 쓰고 있어요', '아니요'] },
     통신사: { 물음: '휴대폰은 어느 통신사 쓰세요?', 풀이: '휴대폰과 같은 통신사로 묶으면 결합 할인이 붙을 수 있어요.', 고름: ['KT', 'SK', 'LG U+', '알뜰폰·기타'] },
-    구성: { 물음: '무엇이 필요하세요?', 고름: ['인터넷만', '인터넷+TV'] }
+    구성: { 물음: '무엇이 필요하세요?', 고름: ['인터넷만', '인터넷+TV'] },
+    /* 12/14 사장님 「공유기·TV 대수 둘 다」 묻기 */
+    TV대수: { 물음: 'TV는 몇 대 보세요?', 풀이: '두 번째 TV부터는 셋톱 임대료와 설치비가 조금 더 붙어요.', 고름: ['1대', '2대', '3대 이상'] },
+    공유기: { 물음: '와이파이 공유기가 필요하세요?', 풀이: '쓰시던 공유기가 집에 있으면 임대료 없이 그대로 쓸 수 있어요.', 고름: ['필요해요', '집에 있어요'] }
   };
   function 순서(답) {
     var 순 = ['품목'];
     if (답.품목 && 답.품목 !== '인터넷·TV') 순.push('기능', '관리', '타사');
-    if (답.품목 && 답.품목 !== '정수기') 순.push('통신사', '구성');
+    if (답.품목 && 답.품목 !== '정수기') { 순.push('통신사', '구성'); if (답.구성 === '인터넷+TV') 순.push('TV대수'); if (답.구성) 순.push('공유기'); }
     return 순;
   }
   function 묶은글(답) {
@@ -320,7 +369,8 @@
     }
     if (답.품목 !== '정수기') {
       var 폰 = 답.통신사 === '알뜰폰·기타' ? '휴대폰은 알뜰폰(또는 기타 통신사)이고' : 답.통신사 + ' 휴대폰 쓰는데';
-      글.push(폰 + ' ' + (답.구성 === '인터넷+TV' ? '인터넷이랑 TV 같이' : '인터넷만') + ' 알아보고 싶어요.');
+      글.push(폰 + ' ' + (답.구성 === '인터넷+TV' ? '인터넷이랑 TV 같이' : '인터넷만') + ' 알아보고 싶어요.' +
+        (답.구성 === '인터넷+TV' && 답.TV대수 ? ' TV는 ' + 답.TV대수 + (/이상$/.test(답.TV대수) ? '이에요.' : '예요.') : '') + (답.공유기 ? ' 공유기는 ' + 답.공유기 + '.' : ''));
     }
     글.push('맞는 걸로 추천해 주세요.');
     return 글.join(' ');
@@ -355,7 +405,7 @@
     var 조 = c.조합 || {}, 원약정 = 답의약정(답).filter(function (약) { return 조[약]; })[0];
     var 약정들 = 원약정 ? [원약정] : Object.keys(조);
     var 원관리 = 관리무시 ? null : { '방문 관리': /^방문/, '셀프 관리': /^셀프/ }[상태.도우미.답.관리];
-    var 타사원함 = 상태.도우미.답.타사 === '네, 쓰고 있어요';
+    var 타사원함 = typeof c.타사보상 === 'boolean' ? c.타사보상 : 상태.도우미.답.타사 === '네, 쓰고 있어요';   /* 12/11 프로그램이 카드마다 정해 보냄 */
     var 고른 = null;
     약정들.forEach(function (약) {
       Object.keys(조[약]).forEach(function (관) {
@@ -387,27 +437,92 @@
     var 목록 = 항목.카드;
     if (!목록 || !목록.length) return '';
     항목.고름 = 항목.고름 || [];
-    return '<div class="dhai-cards">' + 목록.map(function (c, i) {
+    var 여럿 = 목록.length > 1;
+    return '<div class="dhai-cwrap">' + (여럿 ? '<button type="button" class="dhai-arr l" data-dhai-arr="-1" aria-label="이전 제품" hidden>‹</button><button type="button" class="dhai-arr r" data-dhai-arr="1" aria-label="다음 제품">›</button>' : '') +
+      '<div class="dhai-cards">' + 목록.map(function (c, i) {
       var id = 'dhai-c' + k + '-' + i;
+      /* 12/11 상세보기로 넘어가도 AI 상담 내역이 남게 — 같은 사이트 주소로(대화는 같은 사이트 탭 안에서만 기억) */
+      if (c.화면) c = Object.assign({}, c, { 화면: String(c.화면).replace(/^https?:\/\/(?:www\.)?danghh\.com(?=\/)/, '') });
       카드보관[id] = { c: c, 항목: 항목, 번: i };
       if (항목.고름[i] === undefined) 항목.고름[i] = 첫조합(c, 항목.답);
       var 품목 = c.브랜드 + ' ' + c.이름 + ' (' + c.모델 + ')';
-      return '<div class="dhai-card"><a href="' + 이스케이프(c.화면) + '"><img src="' + 이스케이프(c.사진) + '" alt="' + 이스케이프(c.이름) + '" loading="lazy" onerror="this.style.visibility=\'hidden\'"></a>' +
-        '<div class="dhai-cb"><a href="' + 이스케이프(c.화면) + '"><span class="dhai-brand">' + 이스케이프(c.브랜드) + '</span><br><span class="dhai-name">' + 이스케이프(c.이름) + '</span></a>' +
+      /* 12/11 사장님 「제품 눌렀을 때 넘어가도록 하지 말고 상세보기 버튼으로만」 */
+      return '<div class="dhai-card"><div><img src="' + 이스케이프(c.사진) + '" alt="' + 이스케이프(c.이름) + '" loading="lazy" onerror="this.style.visibility=\'hidden\'"></div>' +
+        '<div class="dhai-cb"><div><span class="dhai-brand">' + 이스케이프(c.브랜드) + '</span><br><span class="dhai-name">' + 이스케이프(c.이름) + '</span></div>' +
         '<span class="dhai-model">' + 이스케이프(c.모델) + (c.크기mm ? ' · ' + 이스케이프(c.크기mm) + 'mm' : '') + '</span>' +
         '<div id="' + id + '">' + 카드요금(id) + '</div></div>' +
-        '<div class="dhai-cbtn"><button type="button" data-dhai-apply="' + 이스케이프(품목) + '" data-dhai-cardref="' + id + '">상담 신청</button></div></div>';
-    }).join('') + '</div>';
+        '<div class="dhai-cbtn"><a href="' + 이스케이프(c.화면) + '" data-dhai-ev="detail">상세보기</a>' +
+          (c.제휴카드 ? '<button type="button" class="dhai-cardbtn" data-dhai-cardpop="' + id + '">제휴카드</button>' : '') +
+          '<button type="button"' + (c.제휴카드 ? ' class="wide"' : '') + ' data-dhai-apply="' + 이스케이프(품목) + '" data-dhai-cardref="' + id + '">상담 신청</button></div></div>';
+    }).join('') + '</div>' +
+      (여럿 ? '<div class="dhai-cnt"><span>1 / ' + 목록.length + '</span> ' + 목록.map(function (c, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + ' <span>옆으로 넘겨 보세요</span></div>' : '') + '</div>';
   }
-  function 연결단추(질문) {
-    return '<div class="dhai-act"><button type="button" class="ap" data-dhai-apply="' + 이스케이프(String(질문 || '').slice(0, 80)) + '">상담 신청</button>' +
+  /* 카드 줄을 넘길 때 화살표·「n / 5」를 맞춥니다 */
+  function 카드창닫기() { var 창 = 판.querySelector('.dhai-pop'); if (창) 창.parentNode.removeChild(창); }
+  function 카드창(자) {
+    카드창닫기();
+    var 창 = document.createElement('div'); 창.className = 'dhai-pop';
+    창.innerHTML = '<div class="dhai-popbox" role="dialog" aria-label="' + 이스케이프(자.브랜드) + ' 제휴카드"><div class="dhai-pophead"><b>' + 이스케이프(자.브랜드) + ' 제휴카드</b><button type="button" data-dhai-popclose aria-label="닫기">✕</button></div>' +
+      '<div class="dhai-popbody"><p class="dhai-popwhen">' + 이스케이프(자.기준달) + ' 기준</p>' +
+      자.카드들.map(function (k) { return '<div class="dhai-pc"><p>' + 이스케이프(k.이름) + '</p><table>' + k.구간.map(function (g) { return '<tr><th>전월 ' + g[0] + '만원 이상</th><td>월 ' + 돈(g[1]) + '원</td></tr>'; }).join('') + '</table></div>'; }).join('') +
+      '</div><p class="dhai-popnote">전월 카드 사용 실적에 따라 할인이 달라져요. 발급과 등록은 상담에서 도와드려요.</p></div>';
+    창.addEventListener('click', function (e) { if (e.target === 창) 카드창닫기(); });
+    판.appendChild(창);
+  }
+  function 넘김맞추기(줄) {
+    var 감싸 = 줄.parentNode, 카드 = 줄.children; if (카드.length < 2) return;
+    var 폭 = 카드[0].offsetWidth + 10, 번 = Math.min(카드.length - 1, Math.round(줄.scrollLeft / 폭));
+    var 끝 = 줄.scrollLeft + 줄.clientWidth >= 줄.scrollWidth - 4;
+    if (끝) 번 = 카드.length - 1;
+    var l = 감싸.querySelector('.dhai-arr.l'), r = 감싸.querySelector('.dhai-arr.r'), 셈 = 감싸.querySelector('.dhai-cnt');
+    if (l) l.hidden = 줄.scrollLeft < 4; if (r) r.hidden = 끝;
+    if (셈) { 셈.firstChild.textContent = (번 + 1) + ' / ' + 카드.length; [].forEach.call(셈.querySelectorAll('i'), function (x, i) { x.className = i === 번 ? 'on' : ''; }); }
+  }
+  function 넘김달기() {
+    [].forEach.call(몸.querySelectorAll('.dhai-cards'), function (줄) {
+      줄.addEventListener('scroll', function () { 넘김맞추기(줄); }, { passive: true });
+      넘김맞추기(줄);
+    });
+  }
+  /* 12/11 사장님 「상담신청 버튼도 두번 나오네」 — 카드마다 「상담 신청」이 있으면 아래 줄에서는 빼고 카톡·전화만 */
+  var 통신사색 = { 'KT': '#E4002B', 'SK': '#EA5A00', 'LG U+': '#D1007E', '스카이라이프': '#0067B3', '헬로비전': '#7A3FC4' };
+  function 인터넷카드요금(id) {
+    var 보 = 카드보관[id], c = 보.c, 고 = 보.항목.인고름[보.번] || 0, r = c.요금[고] || c.요금[0];
+    return '<div class="dhai-icp"><small>월</small>' + 이스케이프(r[2]) + '</div><div class="dhai-icc">' + 이스케이프(r[0]) + ' · 3년 약정 · 부가세 포함</div>';
+  }
+  function 인터넷카드들(항목, k) {
+    var 목록 = 항목.인터넷카드; if (!목록 || !목록.length) return '';
+    항목.인고름 = 항목.인고름 || [];
+    var 여럿 = 목록.length > 1;
+    return '<div class="dhai-cwrap">' + (여럿 ? '<button type="button" class="dhai-arr l" data-dhai-arr="-1" aria-label="이전" hidden>‹</button><button type="button" class="dhai-arr r" data-dhai-arr="1" aria-label="다음">›</button>' : '') +
+      '<div class="dhai-cards">' + 목록.map(function (c, i) {
+        var id = 'dhai-i' + k + '-' + i;
+        카드보관[id] = { c: c, 항목: 항목, 번: i, 인터넷: true };
+        if (항목.인고름[i] === undefined) { var 오 = -1; c.요금.forEach(function (r, j) { if (오 < 0 && r[0] === '500메가') 오 = j; }); 항목.인고름[i] = 오 < 0 ? 0 : 오; }
+        var 결합말 = c.결합 && c.결합 !== '미결합' ? c.결합 : '결합 없음';
+        var 품목 = c.통신사 + ' ' + c.상품;
+        return '<div class="dhai-ic" style="--tc:' + (통신사색[c.통신사] || '#1954AB') + '">' +
+          '<div class="dhai-ich"><div class="t">' + 이스케이프(c.통신사) + '<i>' + 이스케이프(결합말) + '</i></div><div class="n">' + 이스케이프(c.상품) + '</div><div class="k">' + (/단독/.test(c.상품) ? '인터넷만' : '인터넷 + TV') + '</div></div>' +
+          '<div class="dhai-icb"><div id="' + id + '">' + 인터넷카드요금(id) + '</div>' +
+          (c.요금.length > 1 ? '<div class="dhai-ics">' + c.요금.map(function (r, j) { return '<button type="button" data-dhai-icard="' + id + '" data-dhai-ispd="' + j + '"' + (j === 항목.인고름[i] ? ' class="on"' : '') + '>' + 이스케이프(r[0]) + (r[1] && r[1] !== c.결합 ? ' ' + 이스케이프(r[1]) : '') + '</button>'; }).join('') + '</div>' : '') +
+          '<div class="dhai-icx">' +
+            (c.설치비 ? '<div><span>설치비</span><b>' + 이스케이프(c.설치비.split(' · ')[0]) + (/혜택/.test(c.설치비) ? '<em>가입 혜택에서 챙겨 드려요</em>' : '') + '</b></div>' : '') +
+            (c.더 || []).map(function (x) { return '<div><span>' + 이스케이프(x[0]) + '</span><b>' + 이스케이프(x[1]) + '</b></div>'; }).join('') +
+            (c.공유기 ? '<div><span>와이파이 공유기</span><b>' + 이스케이프(c.공유기) + '</b></div>' : '') +
+          '</div></div>' +
+          '<div class="dhai-icf"><button type="button" data-dhai-apply="' + 이스케이프(품목) + '">상담 신청</button></div></div>';
+      }).join('') + '</div>' +
+      (여럿 ? '<div class="dhai-cnt"><span>1 / ' + 목록.length + '</span> ' + 목록.map(function (c, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + ' <span>옆으로 넘겨 보세요</span></div>' : '') + '</div>';
+  }
+  function 연결단추(질문, 카드있음) {
+    return '<div class="dhai-act' + (카드있음 ? ' two' : '') + '">' + (카드있음 ? '' : '<button type="button" class="ap" data-dhai-apply="' + 이스케이프(String(질문 || '').slice(0, 80)) + '">상담 신청</button>') +
       '<a class="kk" href="' + 카톡 + '" target="_blank" rel="noopener" data-dhai-ev="kakao">카톡 상담</a>' +
       '<a class="tel" href="tel:' + 전화 + '" data-dhai-ev="tel">전화 상담</a></div>';
   }
   function 항목글(항목, k) {
     if (항목.종류 === 'me') return '<div class="dhai-me">' + 이스케이프(항목.글) + '</div>';
     if (항목.종류 === '쉼') return '<div class="dhai-ai">' + 누구 + '<div class="dhai-bub"><p>' + 이스케이프(항목.말) + '</p></div>' + 연결단추(항목.질문) + '</div>';
-    return '<div class="dhai-ai">' + 누구 + '<div class="dhai-bub">' + 꾸미기(항목.답) + '</div>' + 카드들(항목, k) + 연결단추(항목.질문) +
+    return '<div class="dhai-ai">' + 누구 + '<div class="dhai-bub">' + 꾸미기(항목.답) + '</div>' + 카드들(항목, k) + 인터넷카드들(항목, k) + 연결단추(항목.질문, !!((항목.카드 && 항목.카드.length) || (항목.인터넷카드 && 항목.인터넷카드.length))) +
       '<div class="dhai-warn">AI 답변은 정확하지 않을 수 있어요. 실제 조건은 상담에서 확인해 주세요.</div></div>';
   }
 
@@ -429,7 +544,7 @@
       '<div class="dhai-body" aria-live="polite"></div>' +
       '<div class="dhai-foot"><div class="dhai-form"><textarea rows="1" maxlength="500" placeholder="궁금한 점을 물어보세요" aria-label="질문"></textarea>' +
       '<button type="button" class="dhai-send" aria-label="질문 보내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>' +
-      '<div class="dhai-sub"><span>이름·연락처는 적지 말아 주세요.</span><button type="button" class="dhai-agent" data-dhai-apply="AI 상담 창에서 상담원 연결 요청">상담원 연결</button></div></div>';
+      '<div class="dhai-sub"><span>이름·연락처는 적지 말아 주세요.</span><span class="dhai-subr"><button type="button" class="dhai-agent dhai-reset" data-dhai-new>초기화</button><button type="button" class="dhai-agent" data-dhai-apply="AI 상담 창에서 상담원 연결 요청">상담원 연결</button></span></div></div>';
     if (찾기있음) document.body.appendChild(찾기링크('dhai-findfab', '인터넷 요금 찾기'));
     document.body.appendChild(단추); document.body.appendChild(가림); document.body.appendChild(판);
     가림.addEventListener('click', 닫기);
@@ -610,6 +725,7 @@
   function 띠살피기() { if (띠예약) return; 띠예약 = true; setTimeout(function () { 띠예약 = false; 아래띠맞추기(); }, 60); }  function 그리기(답부터) {
     카드보관 = {};
     몸.innerHTML = 상태.기록.map(항목글).join('') + 도우미글();
+    넘김달기();
     var 내말 = 답부터 ? 몸.querySelectorAll('.dhai-me') : null;
     if (내말 && 내말.length) 몸.scrollTop = Math.max(0, 내말[내말.length - 1].offsetTop - 몸.offsetTop - 8);
     else 몸.scrollTop = 몸.scrollHeight;
@@ -774,7 +890,7 @@
     표받기().catch(function (e) { return '없음:' + String((e && e.코드) || (e && e.message) || 'x').slice(0, 40); }).then(function (표) {
       시계 = setTimeout(function () { if (멈춤) 멈춤.abort(); }, 60000);
       return fetch(다리, { method: 'POST', headers: 머리, signal: 멈춤 ? 멈춤.signal : undefined,
-        body: JSON.stringify({ 대화: 상태.대화, 대화번호: 상태.번호, 표: 표 }) });
+        body: JSON.stringify({ 대화: 상태.대화, 대화번호: 상태.번호, 표: 표, 카드판: 2 }) });
     })
       .then(function (r) { return r.json(); })
       .then(function (j) {
@@ -782,7 +898,7 @@
         /* 다리 쪽 서명값이 바뀌어 지난 답이 안 맞으면(드묾) 대화 기억을 비우고 다시 묻게 합니다 */
         if (j && j.오류 === '서명') { 상태.대화 = []; return 쉼('대화가 오래되어 새로 시작했어요. 질문을 한 번만 다시 보내 주세요.'); }
         if (!j || j.쉼 || !j.답 || !j.서명) return 쉼(j && j.말);
-        끝({ 종류: 'ai', 답: j.답, 카드: j.카드 || [], 질문: 글 }, j.서명);
+        끝({ 종류: 'ai', 답: j.답, 카드: j.카드 || [], 인터넷카드: j.인터넷카드 || [], 질문: 글 }, j.서명);
       })
       .catch(function () { clearTimeout(시계); 쉼(); });
   }
@@ -792,6 +908,20 @@
     var t = e.target.closest ? e.target.closest('button, a') : null;
     if (!t || !판.contains(t)) return;
     if (t.hasAttribute('data-dhai-close')) return 닫기();
+    if (t.hasAttribute('data-dhai-icard')) {
+      var iid = t.getAttribute('data-dhai-icard'), 보i = 카드보관[iid]; if (!보i) return;
+      보i.항목.인고름[보i.번] = +t.getAttribute('data-dhai-ispd'); 기억();
+      var 칸i = document.getElementById(iid); if (칸i) 칸i.innerHTML = 인터넷카드요금(iid);
+      [].forEach.call(t.parentNode.children, function (b) { b.className = b === t ? 'on' : ''; });
+      return;
+    }
+    if (t.hasAttribute('data-dhai-cardpop')) { var 보2 = 카드보관[t.getAttribute('data-dhai-cardpop')]; if (보2 && 보2.c.제휴카드) 카드창(보2.c.제휴카드); return; }
+    if (t.hasAttribute('data-dhai-popclose')) { 카드창닫기(); return; }
+    if (t.hasAttribute('data-dhai-arr')) {
+      var 줄 = t.parentNode.querySelector('.dhai-cards'), 한칸 = 줄.firstElementChild;
+      줄.scrollBy({ left: (+t.getAttribute('data-dhai-arr')) * ((한칸 ? 한칸.offsetWidth : 208) + 10), behavior: 'smooth' });
+      return;
+    }
     if (t.hasAttribute('data-dhai-new')) {
       if (바쁨) return;
       상태 = 새상태(); 기억(); return 그리기();
