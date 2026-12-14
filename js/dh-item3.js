@@ -99,7 +99,7 @@
 
       '<div class="it-head">' +
         '<p class="it-brand">' + 막(p.브랜드) + ' <span>│ ' + 막(p.모델) + '</span></p>' +
-        (window.비교함 ? window.비교함.단추(p) : '') +
+        (window.비교함 ? window.비교함.단추(p, true) : '') +
       '</div>' +
       '<h1 class="it-name">' + 막(p.이름) + '</h1>' +
 
@@ -128,6 +128,18 @@
       '</div>' +
       '<div class="it-after" id="설명"></div>' +
 
+      /* 제품 규격 — 2026-12-14 사장님 「타사이트들처럼 상세이미지보다 위로」 → 상세 그림 앞에 둡니다
+         (전엔 공홈처럼 상세 다음). 「제조사가 밝힌 값…」 안내 줄은 같은 날 사장님 지시로 뺌.
+         그림이 아니라 글자로 넣었습니다. 폰에서 읽기 쉽고 검색에도 잡힙니다. */
+      ((p.제원 && p.제원.length)
+        ? '<div class="it-spec"><h2>제품 규격</h2><table><tbody>' +
+          p.제원.map(function (r) {
+            return '<tr><th scope="row">' + 막(r[0]) + '</th><td>' +
+                   막(r[1]).replace(/ \/ /g, '<br>') + '</td></tr>';
+          }).join('') +
+          '</tbody></table></div>'
+        : '') +
+
       ((p.상세 && p.상세.length)
         ? '<div class="it-detail"><h2>제품 상세</h2>' +
           p.상세.map(function (c, i) {
@@ -137,19 +149,6 @@
                    ' loading="' + (i < 1 ? 'eager' : 'lazy') + '"' +
                    ' alt="' + 막(p.이름 + ' 상세 안내 ' + (i + 1)) + '">';
           }).join('') + '</div>'
-        : '') +
-
-      /* 제품 규격 — 공홈과 같은 자리(상세 그림 다음)에 둡니다.
-         그림이 아니라 글자로 넣었습니다. 폰에서 읽기 쉽고 검색에도 잡힙니다. */
-      ((p.제원 && p.제원.length)
-        ? '<div class="it-spec"><h2>제품 규격</h2><table><tbody>' +
-          p.제원.map(function (r) {
-            return '<tr><th scope="row">' + 막(r[0]) + '</th><td>' +
-                   막(r[1]).replace(/ \/ /g, '<br>') + '</td></tr>';
-          }).join('') +
-          '</tbody></table>' +
-          '<p class="it-spec-note">제조사가 밝힌 값입니다. ' +
-          '제품이 나아지면서 겉모양과 규격은 바뀔 수 있습니다.</p></div>'
         : '');
 
     var 이름칸 = 몸.querySelector('.it-color-name');

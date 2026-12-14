@@ -15,6 +15,12 @@
 .cmp3-btn[aria-pressed="true"]{border:1.5px solid var(--c-strong);
   background:var(--c-strong);color:#fff}
 .cmp3-btn[aria-pressed="true"] svg{opacity:1}
+/* 제품 상세 화면의 큰 단추(2026-12-14) — 브랜드 줄 오른쪽, 파랑 테두리로 눈에 띄게 */
+.cmp3-btn.cmp3-btn-lg{min-height:40px;padding:0 16px;gap:6px;font-size:15px;
+  border:1.5px solid var(--c-strong);color:var(--c-strong);background:var(--c-card)}
+.cmp3-btn.cmp3-btn-lg svg{opacity:1;width:17px;height:17px}
+.cmp3-btn.cmp3-btn-lg:hover{background:var(--c-strong-bg,#eef3fc)}
+.cmp3-btn.cmp3-btn-lg[aria-pressed="true"]{background:var(--c-strong);color:#fff}
 
 /* ── 아래 띠 위의 얇은 줄 ──────────────────────────── */
 /* 2026-09-22 — 발바닥이 보이면 아래 띠가 그만큼 올라갑니다(js/dh-footer.js 가 --dh-lift 로 알려 줌). 비교함 줄도 같이 올라가 띠에 붙어 있게 합니다 */

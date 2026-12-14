@@ -195,13 +195,14 @@
   }
 
   /* ── 카드·상세에 넣을 단추 ─────────────────────────── */
-  function 단추(p) {
-    return '<button type="button" class="cmp3-btn" data-비교="' + 막(p.사진) + '"' +
+  /* 큰 = 제품 상세 화면용(2026-12-14 사장님 「비교 단추가 잘 안 보여, 키워」) — 글자 「비교하기」·파랑 테두리 */
+  function 단추(p, 큰) {
+    return '<button type="button" class="cmp3-btn' + (큰 ? ' cmp3-btn-lg' : '') + '" data-비교="' + 막(p.사진) + '"' +
            ' aria-pressed="' + 담겼나(p.사진) + '">' +
            '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
            'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
            '<path d="M20 6L9 17l-5-5"/></svg>' +
-           '<span>비교</span></button>';
+           '<span>' + (큰 ? '비교하기' : '비교') + '</span></button>';
   }
   function 맞추기() {
     [].forEach.call(document.querySelectorAll('[data-비교]'), function (b) {
