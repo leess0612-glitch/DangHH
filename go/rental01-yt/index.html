@@ -716,12 +716,6 @@ a{color:inherit;text-decoration:none}
     o.hidden=있음; document.getElementById('poName').textContent=이름[c];}});
   s.querySelectorAll('.pc,.pbtn,.pmore').forEach(function(b){b.onclick=function(){document.getElementById('goForm').click()}});})();
 // 신청 — 입력 검사 → 전환 집계 → 렌탈 화면과 같은 dhSend(중간 접수처 → 시트)
-/* 2026-12-14 사장님: 대행사 글·당근 등 다른 곳에서 이 랜딩으로 온 손님도 요청사항에 「인스타 랜딩」으로 적혀 헷갈림
-   → 페이지 본래 매체(인스타·유튜브)에서 온 손님만 옛 꼬리표, 나머지는 [전용랜딩 이름 · 실제 들어온 곳] (유입요약에서 앞부분만) */
-function dh랜딩꼬리표(이름,본래){var 기본='['+본래+' 랜딩 '+이름+']';try{var v=(typeof dhInflow==='function')?dhInflow():{},s=String(v.in_source||'').toLowerCase(),요=String(v.in_summary||'직접방문');
-  if(본래==='인스타'&&(/instagram|facebook|^ig$|^fb$|^meta/.test(s)||/인스타/.test(요)))return 기본;
-  if(본래==='유튜브'&&(/youtube|^yt$/.test(s)||/유튜브/.test(요)))return 기본;
-  return '[전용랜딩 '+이름+' · '+(요.split(' (')[0].split(' / ')[0].trim()||'직접방문')+']';}catch(e){return 기본;}}
 document.querySelectorAll('form.apply').forEach(function(f){
   var p=f.querySelector('[name=phone]');
   var cs=f.querySelector('.callsel'); if(cs&&window.dh통화고르기) dh통화고르기(cs);  /* 2026-11-06 통화 희망 시간(고르지 않아도 신청됨) — js/dh-callhope.js */
@@ -738,7 +732,7 @@ document.querySelectorAll('form.apply').forEach(function(f){
     var 통화줄=(cs&&window.dh통화고른줄)?dh통화고른줄(cs):'',통화안내=(cs&&window.dh통화고른안내)?dh통화고른안내(cs,'<strong>1600-4796</strong>'):'';  /* [통화] 줄은 맨 위(알림톡이 읽음) */
     var 전화=d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);
     /* 2026-10-27 사장님: 제품 목록은 예시라 넘기지 않음 · 서비스 칸(인터넷/가전렌탈 구분 자리)으로 어느 랜딩인지 알림 */
-    dhSend(Object.assign({name:(window.dh이름거르기?window.dh이름거르기(n):n),phone:전화,usim:'N',service:'가전렌탈',memo:(통화줄?통화줄+'\n':'')+dh랜딩꼬리표('렌탈01-yt','유튜브')},dhInflow()),function(문구){btn.textContent=문구})
+    dhSend(Object.assign({name:(window.dh이름거르기?window.dh이름거르기(n):n),phone:전화,usim:'N',service:'가전렌탈',memo:(통화줄?통화줄+'\n':'')+'[유튜브 랜딩 렌탈01-yt]'},dhInflow()),function(문구){btn.textContent=문구})
       .then(function(){btn.disabled=false;btn.textContent=글;f.reset();if(cs&&window.dh통화고르기)dh통화고르기(cs);f.querySelectorAll('.agree input').forEach(function(x){x.checked=true});
         document.getElementById('doneName').textContent=n+'님, ';var dm=document.getElementById('doneMsg');if(dm){if(!dm.__원래)dm.__원래=dm.innerHTML;dm.innerHTML=통화안내||dm.__원래;}document.getElementById('done').classList.add('on');
         if(!시험&&typeof dhNaver==='function') dhNaver('lead');})
