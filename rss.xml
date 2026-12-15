@@ -6,7 +6,21 @@
 <atom:link href="https://danghh.com/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷·TV 가입 현금 사은품과 정수기·가전 렌탈 요금 비교, 당현함</description>
 <language>ko</language>
-<lastBuildDate>Mon, 14 Dec 2026 00:00:00 +0900</lastBuildDate>
+<lastBuildDate>Tue, 15 Dec 2026 00:00:00 +0900</lastBuildDate>
+<item>
+<title>인터넷 가입·정수기·가전렌탈 가이드 | 당현함</title>
+<link>https://danghh.com/guide/</link>
+<guid isPermaLink="true">https://danghh.com/guide/</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+<description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
+</item>
+<item>
+<title>SKT 인터넷, SK브로드밴드 인터넷과 같을까요? | 당현함</title>
+<link>https://danghh.com/guide/skb-vs-skt/</link>
+<guid isPermaLink="true">https://danghh.com/guide/skb-vs-skt/</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0900</pubDate>
+<description>SKT 인터넷과 SK브로드밴드 인터넷이 같은 상품인지 공식 안내로 견줬어요. SKT 인터넷 요금제 정가, SK브로드밴드 결합할인(요즘가족결합) 3년 계산과 요금 문의처까지 담았어요.</description>
+</item>
 <item>
 <title>당현함 | 인터넷 가입 사은품 많이 주는 곳 비교사이트, 현금지원금 당일입금 | 인터넷·티비 설치 신청 변경 SKT SK KT LG U플러스 | 정수기렌탈</title>
 <link>https://danghh.com/</link>
@@ -251,13 +265,6 @@
 <guid isPermaLink="true">https://danghh.com/wifi/hello-wifi/</guid>
 <pubDate>Mon, 14 Dec 2026 00:00:00 +0900</pubDate>
 <description>LG헬로비전 프리미엄 기가 와이파이의 특징과 월 임대료, 제품 상세 사양을 한자리에서 확인하세요. 가입·요금 상담은 당현함에서 안내드립니다.</description>
-</item>
-<item>
-<title>인터넷 가입·정수기·가전렌탈 가이드 | 당현함</title>
-<link>https://danghh.com/guide/</link>
-<guid isPermaLink="true">https://danghh.com/guide/</guid>
-<pubDate>Mon, 14 Dec 2026 00:00:00 +0900</pubDate>
-<description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 </item>
 <item>
 <title>셋톱박스 고르는 법, 무선부터 TV 두 대까지 | 당현함</title>
