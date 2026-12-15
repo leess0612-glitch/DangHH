@@ -263,6 +263,12 @@ a{color:inherit;text-decoration:none}
 .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .sheet .two a{height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
 .sheet .close{margin-top:10px;font-size:13px;color:#9CA3AF;background:none;border:0;font-family:inherit;cursor:pointer}
+/* 인터넷도 상담 체크칸 (2026-12-15) */
+.net-check{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin:0 0 14px;border:1.5px solid #BFDBFE;background:#EFF6FF;border-radius:12px;cursor:pointer;text-align:left}
+.net-check input{width:20px;height:20px;accent-color:#1257C9;flex-shrink:0;margin-top:1px;cursor:pointer}
+.net-check .t{font-size:15px;font-weight:700;color:#1E293B;line-height:1.4;letter-spacing:-.3px}
+.net-check .s{display:block;font-size:12.5px;font-weight:500;color:#64748B;margin-top:2px}
+.net-check{margin:10px 0 0}
 </style>
 <style>
 .same{max-width:400px;margin:20px auto 0;display:grid;gap:8px}
@@ -405,6 +411,7 @@ html.dh-noclock .dl,html.dh-noclock .dlbar{display:none!important}
   <h2>내 최대 혜택은 <span class="q">? 원</span></h2>
   <form class="apply" novalidate>
     <div class="row"><input class="nm" name="name" placeholder="이름" autocomplete="name"><input name="phone" inputmode="numeric" placeholder="휴대폰 번호" autocomplete="tel"></div><select class="callsel" aria-label="통화 희망 시간 (선택)"></select>
+    <label class="net-check netchk"><input type="checkbox"><span class="t">📶 인터넷 바꾸는 혜택도 상담받고 싶어요<span class="s">인터넷을 바꾸면 받는 혜택도 같이 알려드려요 (선택)</span></span></label>
     <label class="agree"><input type="checkbox" checked> (필수) 개인정보 수집·이용·제3자 제공 동의 <a href="#" class="pvopen">보기</a></label>
     <div class="err"></div>
     <div class="dl" id="dlForm"><span class="dlm">🔥 지금 접수 고객 전용 추가 혜택</span><span class="dlt"></span></div>
@@ -451,6 +458,7 @@ html.dh-noclock .dl,html.dh-noclock .dlbar{display:none!important}
   <h2>내 최대 혜택은 <span class="q">? 원</span></h2>
   <form class="apply" novalidate>
     <div class="row"><input class="nm" name="name" placeholder="이름" autocomplete="name"><input name="phone" inputmode="numeric" placeholder="휴대폰 번호" autocomplete="tel"></div><select class="callsel" aria-label="통화 희망 시간 (선택)"></select>
+    <label class="net-check netchk"><input type="checkbox"><span class="t">📶 인터넷 바꾸는 혜택도 상담받고 싶어요<span class="s">인터넷을 바꾸면 받는 혜택도 같이 알려드려요 (선택)</span></span></label>
     <label class="agree"><input type="checkbox" checked> (필수) 개인정보 수집·이용·제3자 제공 동의 <a href="#" class="pvopen">보기</a></label>
     <div class="err"></div>
     <div class="dl dlx"><span class="dlm">🔥 지금 접수 고객 전용 추가 혜택</span><span class="dlt"></span></div>
@@ -647,6 +655,7 @@ html.dh-noclock .dl,html.dh-noclock .dlbar{display:none!important}
     <h2>내 최대 혜택은 <span class="q">? 원</span></h2>
     <form class="apply" novalidate>
       <div class="row"><input class="nm" name="name" placeholder="이름" autocomplete="name"><input name="phone" inputmode="numeric" placeholder="휴대폰 번호" autocomplete="tel"></div><select class="callsel" aria-label="통화 희망 시간 (선택)"></select>
+      <label class="net-check netchk"><input type="checkbox"><span class="t">📶 인터넷 바꾸는 혜택도 상담받고 싶어요<span class="s">인터넷을 바꾸면 받는 혜택도 같이 알려드려요 (선택)</span></span></label>
       <label class="agree"><input type="checkbox" checked> (필수) 개인정보 수집·이용·제3자 제공 동의 <a href="#" class="pvopen">보기</a></label>
       <div class="err"></div>
       <button class="cta" type="submit">내 최대 혜택 확인하기</button>
@@ -760,7 +769,7 @@ document.querySelectorAll('form.apply').forEach(function(f){
     var 통화줄=(cs&&window.dh통화고른줄)?dh통화고른줄(cs):'',통화안내=(cs&&window.dh통화고른안내)?dh통화고른안내(cs,'<strong>1600-4670</strong>'):'';  /* [통화] 줄은 맨 위(알림톡이 읽음) */
     var 전화=d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);
     /* 2026-10-27 사장님: 제품 목록은 예시라 넘기지 않음 · 서비스 칸(인터넷/가전렌탈 구분 자리)으로 어느 랜딩인지 알림 */
-    dhSend(Object.assign({name:(window.dh이름거르기?window.dh이름거르기(n):n),phone:전화,usim:'N',service:'가전렌탈',memo:(통화줄?통화줄+'\n':'')+dh랜딩꼬리표('렌탈01-C','인스타')},dhInflow()),function(문구){btn.textContent=문구})
+    dhSend(Object.assign({name:(window.dh이름거르기?window.dh이름거르기(n):n),phone:전화,usim:'N',service:((f.querySelector('.netchk input')||{}).checked?'인터넷+가전렌탈':'가전렌탈'),memo:(통화줄?통화줄+'\n':'')+dh랜딩꼬리표('렌탈01-C','인스타')},dhInflow()),function(문구){btn.textContent=문구})
       .then(function(){btn.disabled=false;btn.textContent=글;f.reset();if(cs&&window.dh통화고르기)dh통화고르기(cs);f.querySelectorAll('.agree input').forEach(function(x){x.checked=true});
         document.getElementById('doneName').textContent=n+'님, ';var dm=document.getElementById('doneMsg');if(dm){if(!dm.__원래)dm.__원래=dm.innerHTML;dm.innerHTML=통화안내||dm.__원래;}document.getElementById('done').classList.add('on');
         if(!시험&&typeof dhNaver==='function') dhNaver('lead');})

@@ -155,7 +155,10 @@ async function submitForm() {
   if (!시험) dhTrack('lead_submit', { once: false });   /* 입력 검사 통과 시점에 전환 집계 */
 
   const serviceMap = (typeof DH_서비스이름 !== 'undefined') ? DH_서비스이름 : {};
-  const serviceText = [...selectedServices].map(s => serviceMap[s]).join('+');
+  let serviceText = [...selectedServices].map(s => serviceMap[s]).join('+');
+  /* 「인터넷 현금지원도 상담받고 싶어요」 체크칸(렌탈 화면, 2026-12-15) — 칸이 있는 화면에서 체크했을 때만 앞에 「인터넷+」 */
+  const netEl = document.getElementById('netCheck');
+  if (netEl && netEl.checked && !/인터넷/.test(serviceText)) serviceText = '인터넷+' + serviceText;
   const usimEl = document.getElementById('usimCheck');
   const usim = usimEl ? (usimEl.checked ? 'Y' : 'N') : 'N';   /* 칸이 없는 화면(렌탈 2장)은 'N' */
 

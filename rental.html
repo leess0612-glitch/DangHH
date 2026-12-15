@@ -24,7 +24,7 @@ if(navigator.webdriver===true){window.DH_BOT=true;window['ga-disable-G-NBGKQ2Y30
 var DH_PAGE = 'danghh-rental';</script>
 <script src="js/dh-track.js?v=5"></script>
 <script src="js/dh-inflow.js?v=73"></script>
-<script src="js/dh-send.js?v=8"></script>
+<script src="js/dh-send.js?v=9"></script>
 <script src="js/dh-topnav.js?v=9"></script>
 <script src="js/dh-find.js?v=17"></script>
 <script src="js/dh-footer.js?v=16"></script>
@@ -87,6 +87,11 @@ if (typeof dhInflow !== 'function') { window.dhInflow = function () { return {};
    Variable 판이라 400~900 굵기가 한 가족 안에 다 들어 있다.
    갈아탄 까닭: SUIT 는 숫자 폭 고정이 제대로 안 들어 계산기 금액이 바뀔 때
    옆 글자가 몇 px 씩 밀렸다. Pretendard 는 어긋남이 0 이다. */
+/* 인터넷도 상담 체크칸 (2026-12-15) */
+.net-check{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;margin:0 0 14px;border:1.5px solid #BFDBFE;background:#EFF6FF;border-radius:12px;cursor:pointer;text-align:left}
+.net-check input{width:20px;height:20px;accent-color:#1257C9;flex-shrink:0;margin-top:1px;cursor:pointer}
+.net-check .t{font-size:15px;font-weight:700;color:#1E293B;line-height:1.4;letter-spacing:-.3px}
+.net-check .s{display:block;font-size:12.5px;font-weight:500;color:#64748B;margin-top:2px}
 </style>
 <style>
 
@@ -1958,6 +1963,8 @@ function promiseZoom(src){ document.getElementById('promiseViewerImg').src=src; 
           <input type="tel" id="inputPhone" placeholder="휴대폰번호를 입력해주세요" maxlength="13">
         </div>
         <!-- 요청사항 메모칸 — 평소엔 접혀 있다 (2026-08-21) -->
+        <!-- 인터넷도 상담 체크칸 (2026-12-15) — 체크하면 서비스가 「인터넷+정수기」처럼 감(js/dh-send.js) -->
+        <label class="net-check"><input type="checkbox" id="netCheck"><span class="t">📶 인터넷 현금지원도 상담받고 싶어요<span class="s">인터넷을 바꾸면 받는 현금도 같이 알려드려요 (선택)</span></span></label>
         <button type="button" class="memo-toggle" id="memoToggle" onclick="요청사항펴기()">
           <span class="plus">+</span> 요청사항 남기기
         </button>
