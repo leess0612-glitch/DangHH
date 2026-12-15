@@ -346,7 +346,11 @@ a{color:inherit;text-decoration:none}
 #diffbox:not(.on) *,#diffbox:not(.on) *::before{transition-delay:0s!important;transition-duration:0s!important}
 @media (prefers-reduced-motion:reduce){#diffbox *,#diffbox *::before,#diffbox *::after{animation:none!important;transition:none!important}#diffbox .same .r,#diffbox .darr,#diffbox .winbox{opacity:1;transform:none}#diffbox .cw2 .mk{color:var(--b9)}#diffbox .cw2 .mk::before{transform:none}}
 </style>
+<script>/* 2026-12-15 시계 반반 시험: 손님마다 O(시계 보임)·X(시계 숨김)를 한 번 정해 이 브라우저에 기억. 신청서 요청사항 꼬리표에 「시계O/시계X」가 붙어 접수율을 판별로 셈. 유튜브판(-yt·-ytd)은 시험 밖(늘 O) */
+(function(){var v='O';try{if(!/-yt/.test(location.pathname)){v=localStorage.getItem('dh_ab_clock');if(v!=='O'&&v!=='X'){v=Math.random()<0.5?'O':'X';localStorage.setItem('dh_ab_clock',v)}}}catch(e){v=(v==='X')?'X':'O'}window.dh시계판=v;if(v==='X')document.documentElement.classList.add('dh-noclock');})();</script>
 <style id="마감시계">
+html.dh-noclock .dl,html.dh-noclock .dlbar{display:none!important}
+
 .dl{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:2px 0 10px;padding:9px 10px;border-radius:12px;
  background:linear-gradient(90deg,#fff1f1,#ffe6e6);border:1.5px solid #ffb4b4;color:#d61f1f;font-weight:800;font-size:14.5px;letter-spacing:-.3px;line-height:1.3;text-align:center}
 .dl .dlt{display:inline-flex;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
@@ -739,7 +743,7 @@ a{color:inherit;text-decoration:none}
    ※ 유튜브판 생성 프로그램이 dh랜딩꼬리표('이름','인스타') 호출 모양을 찾아 바꾸므로 인자 모양은 그대로 둔다 */
 function dh랜딩꼬리표(이름,본래){var 곳='';try{var v=(typeof dhInflow==='function')?dhInflow():{};
   곳=String(v.in_summary||'').split(' (')[0].split(' / ')[0].replace(/[\[\]]/g,' ').replace(/\s+/g,' ').trim().slice(0,30);}catch(e){}
-  return '[인스타용랜딩 '+이름+' · '+(곳||'직접방문')+']';}
+  return '[인스타용랜딩 '+이름+' · '+(곳||'직접방문')+' · 시계'+(window.dh시계판==='X'?'X':'O')+']';}
 document.querySelectorAll('form.apply').forEach(function(f){
   var p=f.querySelector('[name=phone]');
   var cs=f.querySelector('.callsel'); if(cs&&window.dh통화고르기) dh통화고르기(cs);  /* 2026-11-06 통화 희망 시간(고르지 않아도 신청됨) — js/dh-callhope.js */
