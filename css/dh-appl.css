@@ -1,5 +1,5 @@
 /* 가전렌탈 목록·상세 꾸밈 · dh-appl.css (2026-12-02, 목록 12-04 다시 짬) — 색·글자 값은 dh-frame.css 의 이름표만 씀
-   목록: 아정당·상부점·렌탈앤캐시처럼 컴퓨터는 왼쪽 거르개 + 오른쪽 결과, 폰은 아래에서 올라오는 거르개 창 */
+   목록: 컴퓨터는 왼쪽 거르개 + 오른쪽 결과, 폰은 아래에서 올라오는 거르개 창 */
 .ap-wrap{max-width:1080px;min-width:0;overflow-x:clip;margin:0 auto;padding:24px 16px calc(var(--bar-h,120px) + 24px)}
 .ap-wrap.ap-wide{max-width:1240px;overflow-x:visible}
 .ap-title{font-size:var(--t-h1);line-height:var(--lh-h1);font-weight:var(--w-h1);color:var(--c-title);margin:4px 0 6px;letter-spacing:-.02em}

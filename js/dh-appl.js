@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   가전렌탈 목록·상세 · dh-appl.js  (2026-12-02 새로 만듦 — 상부점 렌탈아지트 화면 이식)
+   가전렌탈 목록·상세 · dh-appl.js  (2026-12-02 새로 만듦)
 
    ★ 핵심: 같은 제품을 여러 렌탈사가 팔면 렌탈사별 요금·제휴카드를 나란히 보여 줍니다.
    ★ 자료: js/appl/<품목>.js (당현함가전\프로그램\사이트자료.py 가 수수료 엑셀로 만듦 — 손으로 고치지 않음)
@@ -57,10 +57,10 @@
   }
 
   /* ══════════════ 목록 ══════════════
-     2026-12-04 다시 짬(사장님 「컴퓨터에선 왼쪽에 필터창」) — 아정당·상부점·렌탈앤캐시 셋 다 왼쪽 거르개 + 오른쪽 결과.
+     2026-12-04 다시 짬(사장님 「컴퓨터에선 왼쪽에 필터창」) — 왼쪽 거르개 + 오른쪽 결과.
      컴퓨터: 왼쪽 거르개 칸(따라 내려옴) · 폰: 「필터」 단추 → 아래에서 올라오는 거르개 창.
      한 묶음 안은 「또는」, 묶음끼리는 「그리고」. 칸 옆 숫자는 다른 묶음 조건을 넣은 뒤 남는 수. */
-  var 가격구간 = [['~2', '2만원 이하', 0, 20000], ['2~3', '2만~3만원', 20001, 30000], ['3~5', '3만~5만원', 30001, 50000], ['5~', '5만원 넘게', 50001, 1e9]];
+  var 가격구간 = [['~2', '2만원 이하', 0, 20000], ['2~3', '2만~3만원', 20001, 30000], ['3~5', '3만~5만원', 30001, 50000], ['5~7', '5만~7만원', 50001, 70000], ['7~10', '7만~10만원', 70001, 100000], ['10~', '10만원 넘게', 100001, 1e9]];
   function 목록() {
     var 틀 = document.getElementById('가전목록');
     if (!틀) return;
@@ -68,9 +68,19 @@
     var 자료 = (window.가전자료 || {})[품];
     if (!자료) { 틀.innerHTML = '<p class="ap-empty">자료를 불러오지 못했습니다.</p>'; return; }
     var 상품 = 자료.상품;
-    var 묶음들 = ['렌탈사', '브랜드', '약정', '가격'];
+    /* 12/9 품목별 사양 필터(냉장고 용량·도어·기능 등): 자료.규칙 = [[키, 이름, [값 순서]]], 상품.규 = {키: [값]} */
+    var 규칙 = 자료.규칙 || [], 규키 = 규칙.map(function (r) { return r[0]; });
+    var 묶음들 = ['렌탈사', '브랜드'].concat(규키, ['약정', '가격']);
     var 상태 = { 렌탈사: [], 브랜드: [], 약정: [], 가격: [], 여럿: false, 검색: '', 정렬: '추천', 보일수: 24 };
     var 펼침 = { 렌탈사: true, 브랜드: true, 약정: true, 가격: true };
+    /* 12/17 사장님 — 추천순 맨 앞 브랜드. 코웨이 화면(rental-c·water-c)으로 들어온 손님(dh_door=coway)은 모든 품목 코웨이 먼저
+       (공기청정기는 그다음 LG), 일반 손님은 공기청정기 LG → 코웨이, 매트리스 쿠쿠 먼저. 나머지는 원래 추천순(렌탈사 많은 순·싼 순). */
+    var 문 = '';
+    try { 문 = sessionStorage.getItem('dh_door') || (sessionStorage.getItem('dh_coway_door') === '1' ? 'coway' : ''); } catch (e) {}
+    var 앞순서 = 문 === 'coway' ? (품 === 'air' ? ['코웨이', 'LG'] : ['코웨이']) : ({ air: ['LG', '코웨이'], mattress: ['쿠쿠'] }[품] || []);
+    function 앞(s) { var i = 앞순서.indexOf(s.브); return i < 0 ? 앞순서.length : i; }
+    규키.forEach(function (k) { 상태[k] = []; 펼침[k] = true; });
+    function 규값(s, k) { return (s.규 && s.규[k]) || []; }
     var 더보기 = { 렌탈사: false, 브랜드: false };
 
     function 최저(s) { return 최저셈(s, { 렌탈사들: 상태.렌탈사, 약정들: 상태.약정 }); }
@@ -78,6 +88,10 @@
       if (뺄 !== '렌탈사' && 상태.렌탈사.length && !s.사.some(function (x) { return 상태.렌탈사.indexOf(x) >= 0; })) return false;
       if (뺄 !== '브랜드' && 상태.브랜드.length && 상태.브랜드.indexOf(s.브 || '기타') < 0) return false;
       if (뺄 !== '약정' && 상태.약정.length && !s.요.some(function (o) { return 상태.약정.indexOf(String(o[1])) >= 0; })) return false;
+      for (var i = 0; i < 규키.length; i++) {
+        var gk = 규키[i];
+        if (뺄 !== gk && 상태[gk].length && !규값(s, gk).some(function (v) { return 상태[gk].indexOf(v) >= 0; })) return false;
+      }
       if (상태.여럿 && s.사.length < 2) return false;
       if (상태.검색) {
         var 낱말 = 상태.검색.toLowerCase().replace(/\s+/g, '');
@@ -97,6 +111,7 @@
         if (키 === '렌탈사') s.사.forEach(function (x) { c[x] = (c[x] || 0) + 1; });
         else if (키 === '브랜드') c[s.브 || '기타'] = (c[s.브 || '기타'] || 0) + 1;
         else if (키 === '약정') { var 본 = {}; s.요.forEach(function (o) { if (!본[o[1]]) { 본[o[1]] = 1; c[o[1]] = (c[o[1]] || 0) + 1; } }); }
+        else if (규키.indexOf(키) >= 0) 규값(s, 키).forEach(function (x) { c[x] = (c[x] || 0) + 1; });
         else if (키 === '가격') { var v = 최저(s).값; 가격구간.forEach(function (g) { if (v != null && v >= g[2] && v <= g[3]) c[g[0]] = (c[g[0]] || 0) + 1; }); }
       });
       return c;
@@ -105,6 +120,7 @@
       var c = 세기(키, 상품), 열 = Object.keys(c);
       if (키 === '약정') 열.sort(function (a, b) { return a - b; });
       else if (키 === '가격') 열 = 가격구간.map(function (g) { return g[0]; }).filter(function (k) { return c[k]; });
+      else if (규키.indexOf(키) >= 0) 열 = 규칙[규키.indexOf(키)][2].filter(function (k) { return c[k]; });
       else 열.sort(function (a, b) { return c[b] - c[a] || a.localeCompare(b, 'ko'); });
       전체수[키] = 열;
     });
@@ -114,6 +130,7 @@
       return k;
     }
     var 묶음이름 = { 렌탈사: '렌탈사', 브랜드: '브랜드', 약정: '약정 기간', 가격: '월 렌탈료' };
+    규칙.forEach(function (r) { 묶음이름[r[0]] = r[1]; });
     var 화살 = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
     틀.innerHTML =
@@ -240,7 +257,7 @@
         .filter(function (x) { return x.최.값 != null; });
       if (상태.정렬 === '낮은') 남.sort(function (a, b) { return a.최.값 - b.최.값; });
       else if (상태.정렬 === '높은') 남.sort(function (a, b) { return b.최.값 - a.최.값; });
-      else 남.sort(function (a, b) { return (b.s.사.length - a.s.사.length) || (a.최.값 - b.최.값); });
+      else 남.sort(function (a, b) { return (앞(a.s) - 앞(b.s)) || (b.s.사.length - a.s.사.length) || (a.최.값 - b.최.값); });
       document.getElementById('가전수').innerHTML = '총 <b>' + 돈(남.length) + '</b>개';
       document.getElementById('가전보기단추').textContent = '상품 ' + 돈(남.length) + '개 보기';
       document.getElementById('가전칸').innerHTML = 남.slice(0, 상태.보일수).map(function (x) {
