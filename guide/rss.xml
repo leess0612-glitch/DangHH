@@ -6,7 +6,15 @@
 <atom:link href="https://danghh.com/guide/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 <language>ko</language>
-<lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>지하수정수기 렌탈, 지하수 되는 모델 6개 비교</title>
+<link>https://danghh.com/guide/groundwater-purifier/</link>
+<guid isPermaLink="true">https://danghh.com/guide/groundwater-purifier/</guid>
+<category>정수기·렌탈</category>
+<pubDate>Thu, 17 Dec 2026 09:00:00 +0900</pubDate>
+<description>지하수정수기는 브랜드가 지하수 사용을 공식으로 밝힌 RO 필터 모델 중에서 골라요. 2026년 12월 기준 코웨이 세 모델과 SK매직 세 모델이 공식 사양이나 상품 이름에 지하수를 적었어요. 렌탈이면 목돈 없이 시작하고, 3년 약정 방문관리 월 렌탈료는 31,900~55,900원이에요.</description>
+</item>
 <item>
 <title>삼성 구독, 삼성 AI 구독 끝나면 내 것이 될까요?</title>
 <link>https://danghh.com/guide/samsung-appliance-subscription/</link>
@@ -398,14 +406,6 @@
 <category>가전렌탈</category>
 <pubDate>Sat, 28 Nov 2026 09:00:00 +0900</pubDate>
 <description>가전구독은 제품을 사지 않고 매달 요금을 내며 빌려 쓰는 계약으로, 계약 중 소유권은 회사에 있습니다. 2026년 11월 기준 LG전자는 「가전 구독」, 삼성전자는 「삼성 AI 구독」이라 부르고, SK매직은 공식 계약서 이름을 「구독(임대차) 계약」으로 쓰고 계약 중 제품은 회사 소유로 둡니다. 견줄 것은 이름이 아니라 위약금 계산 기준, 관리 방식, 계약 기간, 계약이 끝난 뒤 처리입니다.</description>
-</item>
-<item>
-<title>냉장고 렌탈, 구독과 구매 중 뭐가 나을까요?</title>
-<link>https://danghh.com/guide/refrigerator-rental-choice/</link>
-<guid isPermaLink="true">https://danghh.com/guide/refrigerator-rental-choice/</guid>
-<category>가전렌탈</category>
-<pubDate>Fri, 27 Nov 2026 09:00:00 +0900</pubDate>
-<description>냉장고 렌탈(구독)은 목돈 없이 들이고 계약 기간 동안 무상 A/S(고객 과실 등 제외)를 받는 방식입니다. 2026년 11월 기준 LG전자는 3~6년, 삼성전자는 2~6년 계약에 요금제별 방문 케어를 넣습니다. LG전자는 총 계약 기간이 끝나고 미납이 없으면, 삼성전자는 계약 기간이 끝나면 소유권이 고객에게 넘어갑니다(LG 3년 약정은 조건이 따로 있습니다). 의무 사용 기간 안에 해지하면 남은 요금의 일정 비율 위약금과 회수비가 붙으니 약정 기간과 이사 계획을 먼저 정합니다.</description>
 </item>
 </channel>
 </rss>
