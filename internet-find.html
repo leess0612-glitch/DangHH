@@ -653,8 +653,16 @@ html.fd-loading .dhai-fab{display:none!important}
     var 톡 = document.getElementById('fdKakao'), 콜 = document.getElementById('fdTel');
     if (톡) 톡.addEventListener('click', function () { 통계('finder_kakao'); });
     /* 12/18 카톡 상담번호에 「찾기 결과」를 실음(js/dh-track.js dhKakaoPick). 결과가 나온 뒤에만 — 질문 중에 누르면 번호 없음 */
+    /* 12/18 검수 — 가족이 보낸 결과 주소(#r=)로 바로 열린 사람은 직접 고른 게 아니므로 걸지 않음.
+       이 탭에서 손님이 직접 끝낸 결과(새로 고침 포함)는 탭 기억(dh_fd_mine)으로 알아봄 */
+    var 내결과 = false;
+    try {
+      if (!열림) sessionStorage.setItem('dh_fd_mine', location.hash);
+      내결과 = !열림 || sessionStorage.getItem('dh_fd_mine') === location.hash;
+    } catch (e) { 내결과 = !열림; }
     window.DH_KK_PICKS = window.DH_KK_PICKS || {};
-    window.DH_KK_PICKS.finder = function () {
+    if (!내결과) delete window.DH_KK_PICKS.finder;
+    else window.DH_KK_PICKS.finder = function () {
       return '[인터넷 찾기] ' + 답요약() + (v ? ' / 추천: ' + 상품이름(v, 자료) + ' 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' : '');
     };
     if (콜) 콜.addEventListener('click', function () { 통계('finder_tel'); });
@@ -669,6 +677,7 @@ html.fd-loading .dhai-fab{display:none!important}
     document.getElementById('fdAgain').addEventListener('click', function () {
       답 = {};
       try { delete window.DH_KK_PICKS.finder; } catch (e) {}
+      열림 = false;   /* 다시 고르면 이제 손님이 직접 고른 결과 */
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       결과칸.hidden = true; 묻는칸.hidden = false;
       묻기(0);

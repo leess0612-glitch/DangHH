@@ -337,7 +337,8 @@
         });
         if (제품.length + 인터넷.length) 조각.push('보여 준 상품: ' + 제품.concat(인터넷).join(', '));
       }
-      if (마지막질문) 조각.push('마지막 질문: 「' + String(마지막질문).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '(이메일)').replace(/\d[\d\s-]{6,}\d/g, '(번호)').slice(0, 80) + '」');
+      /* 12/18 검수 — 손님이 직접 쓴 질문은 싣지 않음(이름·전화·주소가 섞일 수 있고, 창고 kk 는 30일 지우기 밖). 질문이 있었다는 것만 */
+      if (마지막질문) 조각.push('직접 질문함(내용은 카톡에서 확인)');
       return 조각.length ? '[AI 상담] ' + 조각.join(' / ') : '';
     } catch (e) { return ''; }
   }
@@ -963,17 +964,18 @@
       if (바쁨) return;
       상태 = 새상태(); 기억(); return 그리기();
     }
-    if (t.hasAttribute('data-dhai-reset')) { 상태.도우미.답 = {}; return 그리기(); }
+    if (t.hasAttribute('data-dhai-reset')) { 상태.도우미.답 = {}; 기억(); return 그리기(); }
     /* 한 단계 앞 물음으로 — 마지막에 고른 답 하나만 지웁니다(11/6 사장님) */
     if (t.hasAttribute('data-dhai-back')) {
       var 고른것 = 순서(상태.도우미.답).filter(function (k) { return k in 상태.도우미.답; });
       if (고른것.length) delete 상태.도우미.답[고른것[고른것.length - 1]];
-      return 그리기();
+      기억(); return 그리기();
     }
     if (t.hasAttribute('data-dhai-skip')) { 상태.도우미.끝 = true; 기억(); 그리기(); return 입력.focus(); }
     if (t.hasAttribute('data-dhai-key')) {
       if (바쁨) return;
       상태.도우미.답[t.getAttribute('data-dhai-key')] = t.getAttribute('data-dhai-val');
+      기억();   /* 12/18 — 고르다 말고 다른 화면에서 카톡을 눌러도 고른 것이 실리게 */
       if (순서(상태.도우미.답).every(function (k) { return k in 상태.도우미.답; })) return 묻기(묶은글(상태.도우미.답));
       return 그리기();
     }

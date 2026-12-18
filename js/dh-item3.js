@@ -376,10 +376,16 @@
 
   /* ★ 2026-12-18 카톡 상담번호에 실을 「정수기 상세에서 고른 내용」(js/dh-track.js dhKakaoPick 이 카톡 누를 때 부름) —
      지금 화면의 제품과 고른 약정·관리·색·타사보상, 그 조합의 월 요금. 견적받기()와 같은 셈 */
+  /* 12/18 검수 — 화면은 처음부터 약정·관리·색이 하나씩 눌린 채 열리므로, 손님이 직접 단추를 누른 뒤에만 「고른 것」으로 봄
+     (구경만 하다 카톡을 누르면 번호 없음 — 사장님 원칙) */
+  var 직접고름 = false;
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-고르개] button, .it-opt, .it-color')) 직접고름 = true;
+  }, true);
   window.DH_KK_PICKS = window.DH_KK_PICKS || {};
   window.DH_KK_PICKS.detail = function () {
     try {
-      if (!p) return '';
+      if (!p || !직접고름) return '';
       var 약 = 고름('약정'), 관 = 고름('관리 방식'), 타 = 고름('지금 쓰는 정수기') === '있어요', 색 = 고른색();
       var 결 = (약 && 관) ? 셈부품.셈(p, 약, 관, 타, 색) : null;
       return '[정수기 상세] ' + [p.브랜드 + ' ' + p.이름 + ' (' + p.모델 + ')', 약 && 약.replace(' 약정', ''), 관 && 셈부품.짧게(관),
