@@ -112,6 +112,9 @@ if (typeof dhInflow !== 'function') { window.dhInflow = function () { return {};
 .fd-top{text-align:center;display:flex;flex-direction:column;gap:6px;padding:8px 0 4px}
 .fd-top h1{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--c-title,#0F172A);text-wrap:balance;margin:0}
 .fd-top p{font-size:15px;color:var(--c-sub,#465368);margin:0;word-break:keep-all}
+.fd-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#E9ECF1;border-radius:999px;padding:4px;max-width:280px;margin:6px auto 0;width:100%}
+.fd-tabs a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-size:15px;font-weight:700;color:var(--c-sub,#465368);text-decoration:none}
+.fd-tabs a[aria-current]{background:#fff;color:var(--c-title,#0F172A);box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .fd-card{background:#fff;border:1px solid var(--c-line,#EEEFF3);border-radius:12px;padding:24px 20px;display:flex;flex-direction:column;gap:20px}
 .fd-card[hidden]{display:none}
 .fd-prog{display:flex;align-items:center;gap:12px}
@@ -242,6 +245,7 @@ html.fd-loading .dhai-fab{display:none!important}
     <div class="fd-top">
       <h1>내게 맞는 인터넷 찾기</h1>
       <p>다섯 가지만 고르면 요금제와 사은품을 보여 드려요</p>
+      <nav class="fd-tabs" aria-label="무엇을 찾으세요"><a aria-current="page">인터넷</a><a href="water/find.html">정수기</a></nav>
     </div>
 
     <section class="fd-card" id="fdAsk" aria-live="polite">
