@@ -213,7 +213,18 @@ function dhKakaoToast(번호){
     setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 8000);
   }catch(e){}
 }
-function dhKakaoSend(번호){
+/* ★ 2026-12-18 사장님 「구경하다 카톡한 거면 상담번호 자체가 없어야」 — 번호는 손님이 무언가 골랐을 때만 준다.
+   고른 내용은 각 화면이 window.DH_KK_PICKS 에 { 이름: 함수 } 로 걸어 둔다(AI 상담·정수기 상세·인터넷/정수기 찾기).
+   함수가 돌려준 글을 모두 이어 붙이고, 하나도 없으면 번호·복사·안내 없이 카톡으로 바로 간다.
+   (어느 광고로 왔는지는 손님 눈에 안 보이게 번호 칸 「-」으로 계속 남긴다 — 광고 효율 분석용) */
+function dhKakaoPick(){
+  var 조각 = [];
+  function 더하기(f){ try{ var 글 = typeof f === 'function' ? f() : f; 글 = String(글 || '').replace(/\s+/g, ' ').trim(); if(글 && 조각.indexOf(글) < 0) 조각.push(글); }catch(e){} }
+  try{ var 모음 = window.DH_KK_PICKS || {}; Object.keys(모음).forEach(function(k){ 더하기(모음[k]); }); }catch(e){}
+  더하기(window.DH_KK_PICK);   /* 12/15 정수기 찾기 시험본이 쓰던 이름도 받는다 */
+  return 조각.join(' / ').slice(0, 600);
+}
+function dhKakaoSend(번호, 고른){
   try{
     if(window.DH_BOT || !/(^|\.)danghh\.com$/.test(location.hostname)) return;
     try{
@@ -222,17 +233,20 @@ function dhKakaoSend(번호){
     var 유입 = (typeof dhInflow === 'function') ? (dhInflow() || {}) : {};
     var 사람 = ''; try{ 사람 = localStorage.getItem('dh_uid') || ''; }catch(e){}
     var 몸 = JSON.stringify({ c: 번호, p: window.DH_PAGE || '', h: location.hostname, pa: location.pathname,
-      su: 유입.in_summary || '', so: 유입.in_source || '', ca: 유입.in_campaign || '', de: 유입.in_detail || '', ip: 유입.in_page || '', u: 사람 });
+      su: 유입.in_summary || '', so: 유입.in_source || '', ca: 유입.in_campaign || '', de: 유입.in_detail || '', ip: 유입.in_page || '', u: 사람,
+      pk: 고른 || '' });
     if(navigator.sendBeacon && navigator.sendBeacon(DH_KK_URL, 몸)) return;
     fetch(DH_KK_URL, { method: 'POST', body: 몸, keepalive: true, mode: 'no-cors' });
   }catch(e){}
 }
 function dhKakao(){
   try{
+    var 고른 = dhKakaoPick();
+    if(!고른){ dhKakaoSend('-', ''); return; }
     var 번호 = dhKakaoNo();
     dhKakaoCopy('상담번호 ' + 번호 + ' 로 문의드려요');
     dhKakaoToast(번호);
-    dhKakaoSend(번호);
+    dhKakaoSend(번호, 고른);
   }catch(e){}
 }
 
