@@ -153,7 +153,7 @@ document.addEventListener('click', function(e){
   if(!a) return;
   var href = a.getAttribute('href') || '';
   if(href.indexOf('tel:') === 0) dhTrack('phone_click');
-  else if(href.indexOf('pf.kakao.com') > -1){ dhTrack('kakao_click'); dhKakao(); }
+  else if(href.indexOf('pf.kakao.com') > -1){ dhTrack('kakao_click'); dhKakao(e, a); }
 }, true);
 
 /* 페이지를 절반 이상 읽었는지 */
@@ -172,14 +172,6 @@ window.addEventListener('scroll', function(){
    · 링크 이동은 막지도 늦추지도 않는다. 복사가 안 되는 브라우저에서도 안내는 뜬다(번호를 말로 알려 주면 됨).
    · 로봇(DH_BOT)·?test 방문·danghh.com 이 아닌 곳은 창고에 안 보낸다. 개인정보(이름·번호)는 보내지 않는다. */
 var DH_KK_URL = 'https://danghh-sns-stats.danghh.workers.dev/k';
-function dhKakaoNo(){
-  try{ var 있던 = sessionStorage.getItem('dh_kk'); if(/^[2-9A-HJ-NP-Z]{4}$/.test(있던 || '')) return 있던; }catch(e){}
-  var 글자 = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', 번호 = '', r = [];
-  try{ r = crypto.getRandomValues(new Uint8Array(4)); }catch(e){ for(var i = 0; i < 4; i++) r.push(Math.floor(Math.random() * 256)); }
-  for(var j = 0; j < 4; j++) 번호 += 글자.charAt(r[j] % 글자.length);
-  try{ sessionStorage.setItem('dh_kk', 번호); }catch(e){}
-  return 번호;
-}
 function dhKakaoCopy(글){
   /* 누른 순간(손님 동작 안)에 바로 복사해야 휴대폰에서도 된다 — 옛 방식(execCommand)을 먼저, 안 되면 새 방식(clipboard) */
   var 됨 = false, 전 = document.activeElement;
@@ -195,23 +187,7 @@ function dhKakaoCopy(글){
   }catch(e){}
   /* 키보드로 누른 손님이 돌아왔을 때 자리를 잃지 않게 원래 초점으로 되돌린다(12/13 재검수) */
   try{ if(전 && 전 !== document.body && 전.focus) 전.focus({ preventScroll: true }); }catch(e){}
-  if(!됨){ try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(글).catch(function(){}); }catch(e){} }
-}
-function dhKakaoToast(번호){
-  try{
-    var 옛 = document.getElementById('dh-kk-toast');
-    if(옛 && 옛.parentNode) 옛.parentNode.removeChild(옛);
-    var d = document.createElement('div');
-    d.id = 'dh-kk-toast'; d.setAttribute('role', 'status');
-    d.style.cssText = 'position:fixed;left:50%;bottom:calc(116px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483647;'
-      + 'box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);background:#191F28;color:#fff;padding:12px 16px;border-radius:12px;'
-      + 'box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;cursor:pointer;font:600 15px/1.45 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all';
-    d.innerHTML = '상담번호 <b style="color:#FEE500;letter-spacing:1px">' + 번호 + '</b> · 복사해 두었어요'
-      + '<br><span style="font-weight:500;font-size:13px;color:#D1D6DB">카톡 창에 붙여넣기만 하시면 보시던 조건 그대로 안내해 드려요</span>';
-    d.onclick = function(){ if(d.parentNode) d.parentNode.removeChild(d); };
-    document.body.appendChild(d);
-    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 8000);
-  }catch(e){}
+  return 됨;   /* 12/18 — 됐는지 돌려줌(안 되면 부르는 쪽이 새 방식·손 복사로 넘어감) */
 }
 /* ★ 2026-12-18 사장님 「구경하다 카톡한 거면 상담번호 자체가 없어야」 — 번호는 손님이 무언가 골랐을 때만 준다.
    고른 내용은 각 화면이 window.DH_KK_PICKS 에 { 이름: 함수 } 로 걸어 둔다(AI 상담·정수기 상세·인터넷/정수기 찾기).
@@ -220,11 +196,23 @@ function dhKakaoToast(번호){
 /* 빼기 = 복사에서 뺄 이름들. 12/18 사장님 「정수기 상세는 복사할 필요 없다」 — 상세(detail)는 창고(광고 분석)에만 남기고 복사 안 함 */
 function dhKakaoPick(빼기){
   var 조각 = [];
-  function 더하기(f){ try{ var 글 = typeof f === 'function' ? f() : f; 글 = String(글 || '').replace(/\s+/g, ' ').trim(); if(글 && 조각.indexOf(글) < 0) 조각.push(글); }catch(e){} }
-  try{ var 모음 = window.DH_KK_PICKS || {}; Object.keys(모음).forEach(function(k){ if(!빼기 || 빼기.indexOf(k) < 0) 더하기(모음[k]); }); }catch(e){}
+  /* 각 화면 글은 줄바꿈(\n)으로 항목을 나눈다. 줄 안의 겹친 빈칸만 줄이고 줄은 살린다 */
+  function 더하기(f){ try{ var 글 = typeof f === 'function' ? f() : f; 글 = String(글 || '').replace(/[ \t\r\f\v]+/g, ' ').replace(/ *\n */g, '\n').trim(); if(글 && 조각.indexOf(글) < 0) 조각.push(글); }catch(e){} }
+  /* 같은 탭에서 다른 화면에 남겨 둔 것(인터넷 찾기 결과 등)도 받는다 — 지금 화면에 같은 이름이 살아 있으면 그쪽이 우선 */
+  var 모음 = {};
+  try{ var 남김 = JSON.parse(sessionStorage.getItem('dh_kk_saved') || '{}') || {}; Object.keys(남김).forEach(function(k){ 모음[k] = 남김[k]; }); }catch(e){}
+  try{ var 지금 = window.DH_KK_PICKS || {}; Object.keys(지금).forEach(function(k){ 모음[k] = 지금[k]; }); }catch(e){}
+  Object.keys(모음).forEach(function(k){ if(!빼기 || 빼기.indexOf(k) < 0) 더하기(모음[k]); });
   더하기(window.DH_KK_PICK);   /* 12/15 정수기 찾기 시험본이 쓰던 이름도 받는다 */
-  return 조각.join(' / ').slice(0, 600);
+  /* 너무 길면 줄 단위로 자른다(문장 중간에서 끊기지 않게) */
+  var 글 = 조각.join('\n\n');
+  if(글.length > 1200){ 글 = 글.slice(0, 1200); 글 = 글.slice(0, Math.max(글.lastIndexOf('\n'), 0)) + '\n(이하 생략)'; }
+  return 글;
 }
+/* 다른 화면으로 옮겨도 실리게 같은 탭 기억에 남겨 두는 도우미(이름, 글 — 빈 글이면 지움) */
+window.dhKakaoKeep = function(이름, 글){
+  try{ var 남김 = JSON.parse(sessionStorage.getItem('dh_kk_saved') || '{}') || {}; if(글) 남김[이름] = String(글).slice(0, 1200); else delete 남김[이름]; sessionStorage.setItem('dh_kk_saved', JSON.stringify(남김)); }catch(e){}
+};
 function dhKakaoSend(번호, 고른){
   try{
     if(window.DH_BOT || !/(^|\.)danghh\.com$/.test(location.hostname)) return;
@@ -244,30 +232,70 @@ function dhKakaoSend(번호, 고른){
    번호 대신 고른 내용 자체를 복사한다. 직원은 카톡 메시지만 보면 되고(찾기 화면 불필요), 봇이 대화방을 열 필요도 없다.
    창고에는 번호 칸 「-」 + 고른 내용 + 유입을 계속 남긴다(광고 효율 분석용). */
 function dhKakaoText(고른){
-  return '안녕하세요, 당현함 사이트에서 보고 문의드려요.\n\n' + 고른.split(' / ').join('\n');
+  return '안녕하세요, 당현함 사이트에서 보고 문의드려요.\n\n' + 고른;
 }
-function dhKakaoToast2(){
-  try{
-    var 옛 = document.getElementById('dh-kk-toast');
-    if(옛 && 옛.parentNode) 옛.parentNode.removeChild(옛);
-    var d = document.createElement('div');
-    d.id = 'dh-kk-toast'; d.setAttribute('role', 'status');
-    d.style.cssText = 'position:fixed;left:50%;bottom:calc(116px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483647;'
-      + 'box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);background:#191F28;color:#fff;padding:12px 16px;border-radius:12px;'
-      + 'box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;cursor:pointer;font:600 15px/1.45 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all';
-    d.innerHTML = '<b style="color:#FEE500">고르신 내용</b>을 복사해 두었어요'
-      + '<br><span style="font-weight:500;font-size:13px;color:#D1D6DB">카톡 창에 붙여넣기만 하시면 보시던 조건 그대로 안내해 드려요</span>';
-    d.onclick = function(){ if(d.parentNode) d.parentNode.removeChild(d); };
-    document.body.appendChild(d);
-    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 8000);
-  }catch(e){}
+/* ★ 12/18 전수 조사 — 예전엔 복사하자마자 카톡으로 넘어가 손님이 안내를 거의 못 봤고, 복사가 실패해도 「복사했어요」가 떴다.
+   이제 고른 내용이 있으면 카톡으로 가기 전에 작은 창을 한 번 띄운다:
+   보낼 글을 보여 주고 [복사하고 카톡 열기] → 복사가 됐을 때만 카톡을 연다. 안 되면 글을 골라 두고 「길게 눌러 복사」 안내.
+   손님이 직접 누르는 단추라 클립보드를 말없이 덮어쓰지도 않는다. 고른 게 없으면 예전처럼 바로 카톡. */
+var DH_KK_COPY_SKIP = ['detail', 'appl'];      /* 정수기·가전 상세는 복사 안 함(사장님 12/18) — 창고(광고 분석)에만 */
+function dhKakaoGo(주소, 새창){
+  /* 'noopener' 를 넣으면 창이 열려도 null 이 돌아와 두 번 열리므로 넣지 않고 열린 뒤 끊는다 */
+  try{ if(새창){ var w = window.open(주소, '_blank'); if(w){ try{ w.opener = null; }catch(e2){} return; } } }catch(e){}
+  location.href = 주소;
 }
-function dhKakao(){
+function dhKakaoModal(글, 주소, 새창){
+  var 옛 = document.getElementById('dh-kk-modal'); if(옛 && 옛.parentNode) 옛.parentNode.removeChild(옛);
+  var 막 = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
+  var 판 = document.createElement('div');
+  판.id = 'dh-kk-modal'; 판.setAttribute('role', 'dialog'); 판.setAttribute('aria-modal', 'true'); 판.setAttribute('aria-label', '카톡으로 보낼 내용');
+  판.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(17,24,39,.55);display:flex;align-items:flex-end;justify-content:center;'
+    + 'font:15px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all';
+  판.innerHTML = '<div style="box-sizing:border-box;width:100%;max-width:440px;max-height:88vh;overflow:auto;background:#fff;color:#191F28;border-radius:18px 18px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.18)">'
+    + '<div style="display:flex;align-items:flex-start;gap:8px"><b style="flex:1;font-size:17px">카톡에 이 내용을 붙여 보내 주세요</b>'
+    + '<button type="button" data-kk="x" aria-label="닫기" style="border:0;background:none;font-size:20px;line-height:1;color:#8B95A1;padding:2px 4px;cursor:pointer">✕</button></div>'
+    + '<p style="margin:4px 0 12px;font-size:13px;color:#4E5968">고르신 조건 그대로 상담원이 바로 안내해 드려요.</p>'
+    + '<textarea readonly data-kk="t" style="box-sizing:border-box;width:100%;height:150px;resize:none;border:1px solid #E5E8EB;border-radius:12px;padding:12px;background:#F9FAFB;color:#333D4B;font-size:14px;line-height:1.55;font-family:inherit">' + 막(글) + '</textarea>'
+    + '<p data-kk="m" style="display:none;margin:8px 0 0;font-size:13px;color:#F04452">자동 복사가 안 되는 브라우저예요. 위 글을 길게 눌러 복사한 뒤 「카톡 열기」를 눌러 주세요.</p>'
+    + '<button type="button" data-kk="c" style="display:block;width:100%;height:50px;margin-top:12px;border:0;border-radius:12px;background:#FEE500;color:#191919;font-weight:700;font-size:16px;font-family:inherit;cursor:pointer">복사하고 카톡 열기</button>'
+    + '<button type="button" data-kk="g" style="display:block;width:100%;height:40px;margin-top:6px;border:0;background:none;color:#6B7684;font-weight:500;font-size:14px;font-family:inherit;cursor:pointer">복사 없이 카톡만 열기</button></div>';
+  document.body.appendChild(판);
+  var 글칸 = 판.querySelector('[data-kk="t"]');
+  function 닫기(){ if(판.parentNode) 판.parentNode.removeChild(판); document.removeEventListener('keydown', 키); }
+  function 키(e){ if(e.key === 'Escape') 닫기(); }
+  document.addEventListener('keydown', 키);
+  판.addEventListener('click', function(e){
+    var 누른 = e.target.closest ? e.target.closest('[data-kk]') : null;
+    var k = e.target === 판 ? 'x' : (누른 ? 누른.getAttribute('data-kk') : '');
+    if(k === 'x'){ 닫기(); return; }
+    if(k === 'g'){ dhTrack('kakao_nocopy', { once:false }); 닫기(); dhKakaoGo(주소, 새창); return; }
+    if(k === 'c'){
+      if(dhKakaoCopy(글)){ dhTrack('kakao_copy', { once:false }); 닫기(); dhKakaoGo(주소, 새창); return; }
+      /* 옛 방식이 안 되면 새 방식(비동기) — 되면 연다. 그래도 안 되면 글을 골라 두고 손으로 복사하게 */
+      var 실패 = function(){
+        판.querySelector('[data-kk="m"]').style.display = 'block';
+        var 단추 = 판.querySelector('[data-kk="c"]'); 단추.textContent = '카톡 열기'; 단추.setAttribute('data-kk', 'g');
+        try{ 글칸.focus(); 글칸.select(); }catch(e2){}
+      };
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(글).then(function(){ dhTrack('kakao_copy', { once:false }); 닫기(); dhKakaoGo(주소, false); }, 실패);
+          return;
+        }
+      }catch(e3){}
+      실패();
+    }
+  });
+  try{ 판.querySelector('[data-kk="c"]').focus({ preventScroll: true }); }catch(e){}
+}
+function dhKakao(e, a){
   try{
-    var 복사할 = dhKakaoPick(['detail']);          /* 손님이 붙여 넣을 글: AI 상담·맞춤 찾기 결과만 */
-    if(복사할){ dhKakaoCopy(dhKakaoText(복사할)); dhKakaoToast2(); }
-    dhKakaoSend('-', dhKakaoPick() || '');       /* 광고 분석용 창고에는 상세에서 고른 것까지 모두 */
-  }catch(e){}
+    dhKakaoSend('-', dhKakaoPick() || '');                /* 광고 분석용 창고에는 상세에서 고른 것까지 모두 */
+    var 복사할 = dhKakaoPick(DH_KK_COPY_SKIP);            /* 손님이 붙여 넣을 글 */
+    if(!복사할 || !e || !a) return;                        /* 고른 게 없으면 그대로 카톡으로 */
+    e.preventDefault();
+    dhKakaoModal(dhKakaoText(복사할), a.href, a.target === '_blank');
+  }catch(err){}
 }
 
 /* ══ 마이크로소프트 클래리티 — 모든 화면 (2026-12-13 사장님 「필요하면 사이트들에도 클래리티 붙여」) ══

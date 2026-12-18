@@ -313,35 +313,53 @@
   function 카톡요약() {
     try {
       var 조각 = [], 답 = 상태.도우미.답 || {};
-      var 고른 = 순서(답).filter(function (k) { return k in 답; }).map(function (k) { return 답[k]; });
-      if (고른.length) 조각.push('고른 것: ' + 고른.join(' · '));
-      var 마지막카드 = null, 마지막질문 = '';
+      /* 12/18 전수 조사 — 「아니요」「필요해요」만으로는 무엇에 대한 답인지 몰라 짧은 이름표를 붙임 */
+      var 이름표 = { 품목: '상담', 기능: '물', 관리: '필터 관리', 타사: '지금 다른 정수기 렌탈', 통신사: '휴대폰', 구성: '필요한 것', TV대수: 'TV', 공유기: '공유기' };
+      var 타사말 = { '네, 쓰고 있어요': '쓰는 중', '아니요': '없음' }, 공유기말 = { '필요해요': '필요', '집에 있어요': '집에 있음' };
+      var 고른 = 순서(답).filter(function (k) { return k in 답; }).map(function (k) {
+        var v = k === '타사' ? (타사말[답[k]] || 답[k]) : k === '공유기' ? (공유기말[답[k]] || 답[k]) : 답[k];
+        return (이름표[k] || k) + ' ' + v;
+      });
+      if (고른.length) 조각.push('고른 조건: ' + 고른.join(' · '));
+      /* 정수기 카드와 인터넷 카드를 종류별로 「가장 최근 답」에서 따로 가져옴 — 정수기를 묻고 인터넷을 이어 물어도 둘 다 실림 */
+      var 정수기답 = null, 인터넷답 = null, 마지막질문 = '';
       상태.기록.forEach(function (x) {
         if (x.종류 === 'me' && x.글) 마지막질문 = x.글;
-        if (x.종류 === 'ai' && ((x.카드 && x.카드.length) || (x.인터넷카드 && x.인터넷카드.length))) 마지막카드 = x;
+        if (x.종류 === 'ai' && x.카드 && x.카드.length) 정수기답 = x;
+        if (x.종류 === 'ai' && x.인터넷카드 && x.인터넷카드.length) 인터넷답 = x;
       });
-      if (마지막카드) {
-        var 제품 = (마지막카드.카드 || []).slice(0, 3).map(function (c, i) {
+      /* 손님이 단추를 만진 카드는 ★ 를 붙여 맨 앞으로 */
+      function 앞으로(줄들, 만짐) {
+        if (만짐 == null || !줄들[만짐]) return 줄들;
+        var 별 = '★ ' + 줄들[만짐];
+        return [별].concat(줄들.filter(function (s, i) { return i !== 만짐; }));
+      }
+      if (정수기답) {
+        var 제품 = 정수기답.카드.slice(0, 5).map(function (c, i) {
           /* 카드를 아직 이 화면에 안 그렸으면 고름이 비어 있음 → 카드가 처음 보여 주는 조합과 같은 셈으로 채움(12/18 검수) */
-          var 고 = (마지막카드.고름 || [])[i] || 첫조합(c, 마지막카드.답), 글 = c.브랜드 + ' ' + c.이름 + ' (' + c.모델 + ')';
+          var 고 = (정수기답.고름 || [])[i] || 첫조합(c, 정수기답.답), 글 = c.브랜드 + ' ' + c.이름 + ' (' + c.모델 + ')';
           var 칸 = 고 && c.조합 && c.조합[고.약정] && c.조합[고.약정][고.관리] && c.조합[고.약정][고.관리][고.가입];
-          if (고) 글 += ' ' + 짧은약정(고.약정) + ' · ' + 고.관리 + (고.가입 === '타사보상' ? ' · 타사보상' : '');
-          if (칸 && 칸.줄) 글 += ' 월 ' + 돈(Math.min.apply(null, 칸.줄.map(function (r) { return r[2]; }))) + '원~';
+          if (고) 글 += ' · ' + 짧은약정(고.약정) + ' · ' + 고.관리 + (고.가입 === '타사보상' ? ' · 타사보상' : '');
+          if (칸 && 칸.줄) 글 += ' · 월 ' + 돈(Math.min.apply(null, 칸.줄.map(function (r) { return r[2]; }))) + '원~';
           return 글;
         });
-        var 인터넷 = (마지막카드.인터넷카드 || []).slice(0, 3).map(function (c, i) {
-          var 번 = (마지막카드.인고름 || [])[i];
+        조각.push('본 정수기:\n- ' + 앞으로(제품, 정수기답.만짐).join('\n- '));
+      }
+      if (인터넷답) {
+        var 인터넷 = 인터넷답.인터넷카드.slice(0, 5).map(function (c, i) {
+          var 번 = (인터넷답.인고름 || [])[i];
           if (번 === undefined) { 번 = 0; c.요금.forEach(function (r, j) { if (!번 && r[0] === '500메가') 번 = j; }); }   /* 카드가 처음 고르는 속도(500메가)와 같게 */
           var r = c.요금[번] || c.요금[0] || [];
-          return c.통신사 + ' ' + c.상품 + (r[0] ? ' ' + r[0] : '') + (r[2] ? ' 월 ' + r[2] : '') + (c.결합 && c.결합 !== '미결합' ? ' (' + c.결합 + ')' : '');
+          var 결합 = r[1] || c.결합;   /* 12/18 — 속도 줄마다 결합이 다를 수 있어 고른 줄의 결합을 씀 */
+          return c.통신사 + ' ' + c.상품 + (r[0] ? ' ' + r[0] : '') + (r[2] ? ' · 월 ' + r[2] : '') + (결합 ? ' · ' + (결합 === '미결합' ? '결합 없음' : 결합) : '');
         });
-        if (제품.length + 인터넷.length) 조각.push('보여 준 상품: ' + 제품.concat(인터넷).join(', '));
+        조각.push('본 인터넷:\n- ' + 앞으로(인터넷, 인터넷답.인만짐).join('\n- '));
       }
       /* 12/18 검수 — 손님이 직접 쓴 질문은 싣지 않음(이름·전화·주소가 섞일 수 있고, 창고 kk 는 30일 지우기 밖). 질문이 있었다는 것만 */
       /* 고르기 단추를 끝까지 누르면 프로그램이 만든 글(묶은글)이 손님 말로 들어가므로 그건 질문으로 안 셈(12/18 재검수) */
       var 단추글 = ''; try { 단추글 = 묶은글(답); } catch (e) {}
       if (마지막질문 && 마지막질문 !== 단추글) 조각.push('AI 상담에 질문도 남기셨어요');
-      return 조각.length ? '[AI 상담] ' + 조각.join(' / ') : '';
+      return 조각.length ? '[AI 상담]\n' + 조각.join('\n') : '';
     } catch (e) { return ''; }
   }
   window.DH_KK_PICKS = window.DH_KK_PICKS || {};
@@ -950,7 +968,7 @@
     if (t.hasAttribute('data-dhai-close')) return 닫기();
     if (t.hasAttribute('data-dhai-icard')) {
       var iid = t.getAttribute('data-dhai-icard'), 보i = 카드보관[iid]; if (!보i) return;
-      보i.항목.인고름[보i.번] = +t.getAttribute('data-dhai-ispd'); 기억();
+      보i.항목.인고름[보i.번] = +t.getAttribute('data-dhai-ispd'); 보i.항목.인만짐 = 보i.번; 기억();   /* 인만짐 = 손님이 만진 카드(카톡 글에 ★) */
       var 칸i = document.getElementById(iid); if (칸i) 칸i.innerHTML = 인터넷카드요금(iid);
       [].forEach.call(t.parentNode.children, function (b) { b.className = b === t ? 'on' : ''; });
       return;
@@ -990,7 +1008,7 @@
       if (!조[고.약정]) return;
       if (!조[고.약정][고.관리]) 고.관리 = Object.keys(조[고.약정])[0];
       if (!조[고.약정][고.관리][고.가입]) 고.가입 = '신규';
-      보.항목.고름[보.번] = 고; 기억();
+      보.항목.고름[보.번] = 고; 보.항목.만짐 = 보.번; 기억();
       var 칸 = document.getElementById(id); if (칸) 칸.innerHTML = 카드요금(id);
       return;
     }
@@ -998,6 +1016,7 @@
       var 글 = t.getAttribute('data-dhai-apply'), 참 = t.getAttribute('data-dhai-cardref');
       var g = 참 && 카드보관[참] && 카드보관[참].항목.고름[카드보관[참].번];
       if (g) 글 += ' ' + 짧은약정(g.약정) + '·' + g.관리 + (g.가입 === '타사보상' ? '·타사보상' : '');
+      if (참 && 카드보관[참]) { 카드보관[참].항목.만짐 = 카드보관[참].번; 기억(); }
       return 신청(글);
     }
     if (t.hasAttribute('data-dhai-ev')) 통계('ai_chat_' + t.getAttribute('data-dhai-ev'));

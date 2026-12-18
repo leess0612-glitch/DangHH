@@ -661,10 +661,11 @@ html.fd-loading .dhai-fab{display:none!important}
       내결과 = !열림 || sessionStorage.getItem('dh_fd_mine') === location.hash;
     } catch (e) { 내결과 = !열림; }
     window.DH_KK_PICKS = window.DH_KK_PICKS || {};
+    var 찾기글 = '[인터넷 맞춤 찾기]\n고른 조건: ' + 답요약() + (v ? '\n추천: ' + 상품이름(v, 자료) + ' · 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' : '\n(요금을 못 불러와 조건만)');
     if (!내결과) delete window.DH_KK_PICKS.finder;
-    else window.DH_KK_PICKS.finder = function () {
-      return '[인터넷 찾기] ' + 답요약() + (v ? ' / 추천: ' + 상품이름(v, 자료) + ' 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' : '');
-    };
+    else window.DH_KK_PICKS.finder = function () { return 찾기글; };
+    /* 12/18 전수 조사 — 결과를 보고 다른 화면으로 옮겨 카톡해도 실리게 같은 탭 기억에 남김(받은 주소로 열린 사람은 안 남김) */
+    if (window.dhKakaoKeep) window.dhKakaoKeep('finder', 내결과 ? 찾기글 : '');
     if (콜) 콜.addEventListener('click', function () { 통계('finder_tel'); });
     var 공유 = document.getElementById('fdShare');
     if (공유) 공유.addEventListener('click', function () {
@@ -677,6 +678,7 @@ html.fd-loading .dhai-fab{display:none!important}
     document.getElementById('fdAgain').addEventListener('click', function () {
       답 = {};
       try { delete window.DH_KK_PICKS.finder; } catch (e) {}
+      if (window.dhKakaoKeep) window.dhKakaoKeep('finder', '');
       열림 = false;   /* 다시 고르면 이제 손님이 직접 고른 결과 */
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       결과칸.hidden = true; 묻는칸.hidden = false;

@@ -3282,13 +3282,26 @@ function dh계산기그리기() {
   }
 }
 
-function dh통신사고르기(c){ dh고른값.통신사 = c; dh계산기그리기(); dhTrack('calc_carrier_' + c, {once:false}); }
-function dh상품고르기(p){ dh고른값.상품 = p; dh계산기그리기(); }
-function dh속도고르기(s){ dh고른값.속도 = s; dh계산기그리기(); }
+/* ★ 12/18 카톡 글에 「사은품 계산기에서 고른 것」을 실음(js/dh-track.js dhKakaoPick).
+   처음부터 SK·인터넷+TV 등이 눌린 채 열리므로 손님이 직접 하나라도 누른 뒤에만 실음(구경만 하면 안 실음) */
+var dh계산기만짐 = false;
+window.DH_KK_PICKS = window.DH_KK_PICKS || {};
+window.DH_KK_PICKS.calc = function(){
+  if (!dh계산기만짐) return '';
+  function 글(sel){ var b = document.querySelector(sel + '.on'); return b ? b.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  var 통 = { sk:'SK', kt:'KT', lg:'LG U+' }[dh고른값.통신사] || dh고른값.통신사;
+  return '[사은품 계산기]\n고른 조건: ' + [통, 글('[data-prod]'), 글('[data-speed]'),
+    dh고른값.유심 ? '휴대폰 유심 함께' : '', dh고른값.렌탈 ? '정수기 렌탈 함께' : ''].filter(Boolean).join(' · ')
+    + '\n계산된 사은품: 최대 ' + dh금액(dh고른값.통신사) + '만원 + 비밀지원금';
+};
+function dh통신사고르기(c){ dh계산기만짐 = true; dh고른값.통신사 = c; dh계산기그리기(); dhTrack('calc_carrier_' + c, {once:false}); }
+function dh상품고르기(p){ dh계산기만짐 = true; dh고른값.상품 = p; dh계산기그리기(); }
+function dh속도고르기(s){ dh계산기만짐 = true; dh고른값.속도 = s; dh계산기그리기(); }
 
 /* 렌탈·유심은 신청창 안의 서비스 탭·체크칸과 함께 움직여야 한다.
    안 그러면 손님이 고른 것이 상담원에게 전해지지 않는다. */
 function dh렌탈고르기(v){
+  dh계산기만짐 = true;
   dh고른값.렌탈 = v;
   if (v) selectedServices.add('rental'); else selectedServices.delete('rental');
   selectedServices.add('internet');            /* 이 계산기는 인터넷 가입이 전제다 */
@@ -3299,6 +3312,7 @@ function dh렌탈고르기(v){
   dh계산기그리기();
 }
 function dh유심고르기(v){
+  dh계산기만짐 = true;
   dh고른값.유심 = v;
   var 칸 = document.getElementById('usimCheck');
   if (칸) 칸.checked = v;

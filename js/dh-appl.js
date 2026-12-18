@@ -319,6 +319,19 @@
     }
     function 지금() { return 맞는(고름)[0]; }
 
+    /* ★ 12/18 카톡 고른 내용(js/dh-track.js) — 가전 상세는 정수기 상세처럼 카톡 복사는 안 하고 광고 분석 창고에만 남김.
+       처음부터 가장 싼 조건이 눌린 채 열리므로 손님이 직접 단추를 누른 뒤에만 */
+    var 직접고름 = false;
+    틀.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.it-opt, .ap-pick')) 직접고름 = true; }, true);
+    window.DH_KK_PICKS = window.DH_KK_PICKS || {};
+    window.DH_KK_PICKS.appl = function () {
+      try {
+        var o = 지금(); if (!직접고름 || !o) return '';
+        return '[가전 상세] ' + [s.브 + ' ' + s.이 + (s.모 ? ' (' + s.모 + ')' : ''), s.사[o[0]], 기간(o[1]), o[3], o[4], o[5] ? '선납' : '',
+          o[6] != null ? '월 ' + Number(o[6]).toLocaleString('ko-KR') + '원' : ''].filter(Boolean).join(' · ');
+      } catch (e) { return ''; }
+    };
+
     function 단추줄(이름, 키, 값들, 보기, 덧) {
       if (값들.length < 2 && 키 !== '사') return '';
       return '<div class="it-row ap-opt-row"><span class="it-label">' + 이름 + (덧 || '') + '</span>' +
@@ -393,7 +406,9 @@
       var 표 = s.사.map(function (사, i) {
         var 줄 = 약들.map(function (약) {
           var 값 = null;
-          s.요.forEach(function (o) { if (o[0] === i && o[1] === 약 && !o[5] && (값 == null || o[6] < 값)) 값 = o[6]; });
+          /* 맨 위 「○원~」(최저셈)과 같은 기준: 신규 가입 줄이 있으면 신규만(결합·타사보상은 손님이 골라야 함, 12/18 검수) */
+          var 신규있음 = s.요.some(function (x) { return x[4] === '신규'; });
+          s.요.forEach(function (o) { if (o[0] === i && o[1] === 약 && !o[5] && (!신규있음 || o[4] === '신규') && (값 == null || o[6] < 값)) 값 = o[6]; });
           return 값;
         });
         return { 사: 사, i: i, 줄: 줄, 카: 카드할인(사) };
@@ -403,8 +418,8 @@
       });
       칸.innerHTML =
         '<h2 class="ap-h2">렌탈사별 월 렌탈료 비교</h2>' +
-        '<p class="ap-sub">' + (s.사.length > 1 ? s.사.length + '곳 렌탈사의 약정별 가장 낮은 월 렌탈료입니다(선납 없음, 제휴카드 할인 전).'
-                                                 : '약정별 가장 낮은 월 렌탈료입니다(선납 없음, 제휴카드 할인 전).') + '</p>' +
+        '<p class="ap-sub">' + (s.사.length > 1 ? s.사.length + '곳 렌탈사의 약정별 가장 낮은 월 렌탈료입니다(신규 가입·선납 없음, 제휴카드 할인 전).'
+                                                 : '약정별 가장 낮은 월 렌탈료입니다(신규 가입·선납 없음, 제휴카드 할인 전).') + '</p>' +
         '<div class="ap-table-wrap"><table class="ap-table"><thead><tr><th scope="col">렌탈사</th>' +
         약들.map(function (약) { return '<th scope="col">' + 기간(약) + '</th>'; }).join('') +
         '<th scope="col">제휴카드</th><th scope="col"><span class="ap-sr">고르기</span></th></tr></thead><tbody>' +

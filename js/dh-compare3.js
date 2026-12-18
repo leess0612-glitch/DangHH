@@ -119,6 +119,7 @@
       var 찾 = 찾기(x.사진);
       if (!찾) { 바뀜 = true; return; }            /* 자료에서 없어진 제품 */
       var 새 = 뜬것(찾.제품, 찾.브랜드, 찾.코드);
+      if (x.담은때) 새.담은때 = x.담은때;   /* 12/18 담은 때는 그대로 이어 줌(안 그러면 늘 바뀜으로 보임) */
       if (JSON.stringify(새) !== JSON.stringify(x)) 바뀜 = true;
       새목록.push(새);
     });
@@ -171,10 +172,25 @@
       알림('비교함은 ' + 최대 + '개까지 담을 수 있습니다');
       return true;
     }
-    담긴.push(뜬것(p, 브랜드이름, 코드));
+    var 새것 = 뜬것(p, 브랜드이름, 코드); 새것.담은때 = Date.now();   /* 12/18 카톡 글에는 최근 3일 안에 담은 것만 */
+    담긴.push(새것);
     쓰기(); 다시그리기();
     return true;
   }
+
+  /* ★ 12/18 전수 조사 — 비교함에 담은 2~4개도 카톡 글에 실음(js/dh-track.js dhKakaoPick).
+     비교함은 브라우저에 며칠이고 남으므로 최근 3일 안에 담은 것만(그 전 것·담은 때 모르는 옛 것은 뺌) */
+  window.DH_KK_PICKS = window.DH_KK_PICKS || {};
+  window.DH_KK_PICKS.compare = function () {
+    try {
+      var 요즘 = 담긴.filter(function (x) { return x.담은때 && Date.now() - x.담은때 < 3 * 86400000; });
+      if (!요즘.length) return '';
+      var 돈 = function (n) { return Number(n).toLocaleString('ko-KR'); };
+      return '[비교함에 담은 정수기]\n- ' + 요즘.map(function (x) {
+        return x.브랜드 + ' ' + x.이름 + ' (' + x.모델 + ')' + (x.값 && x.값.프모 != null ? ' · 월 ' + 돈(x.값.프모) + '원~' : '');
+      }).join('\n- ');
+    } catch (e) { return ''; }
+  };
   function 빼기(사진) {
     담긴 = 담긴.filter(function (x) { return x.사진 !== 사진; });
     쓰기(); 다시그리기();
