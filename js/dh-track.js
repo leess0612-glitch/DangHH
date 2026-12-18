@@ -213,6 +213,25 @@ function dhKakaoPick(빼기){
 window.dhKakaoKeep = function(이름, 글){
   try{ var 남김 = JSON.parse(sessionStorage.getItem('dh_kk_saved') || '{}') || {}; if(글) 남김[이름] = String(글).slice(0, 1200); else delete 남김[이름]; sessionStorage.setItem('dh_kk_saved', JSON.stringify(남김)); }catch(e){}
 };
+/* ★ 12/18 공용 부품 — 찾기·고르기 화면은 결과가 나오면 이것 한 줄만 부르면 카톡 「고른 내용 복사」에 실린다.
+   dhKakaoResult(이름, 글, 직접고름)
+   - 이름: 화면마다 다른 이름(인터넷 finder, 정수기 waterfinder, 공청기 airfinder …)
+   - 글: '[○○ 맞춤 찾기]\n고른 조건: …\n추천: …' (빈 글이면 지움 — 「다시 찾기」 때)
+   - 직접고름: 손님이 이 탭에서 질문에 답해 나온 결과면 true. 받은 결과 주소(#r=)로 바로 열렸으면 false →
+     같은 탭에서 전에 직접 고른 그 결과(새로 고침)일 때만 싣고, 남이 보낸 주소로 연 사람에게는 안 싣는다.
+   다른 화면으로 옮겨 카톡을 눌러도 실리게 탭 기억(dhKakaoKeep)에도 남긴다. 돌려주는 값 = 실었는지 */
+window.dhKakaoResult = function(이름, 글, 직접고름){
+  var 키 = 'dh_kkr_' + 이름, 내것 = !!직접고름;
+  try{
+    if(직접고름) sessionStorage.setItem(키, location.hash || '-');
+    else 내것 = sessionStorage.getItem(키) === (location.hash || '-');
+  }catch(e){}
+  var 실음 = !!(글 && 내것);
+  window.DH_KK_PICKS = window.DH_KK_PICKS || {};
+  if(실음) window.DH_KK_PICKS[이름] = function(){ return 글; }; else delete window.DH_KK_PICKS[이름];
+  window.dhKakaoKeep(이름, 실음 ? 글 : '');
+  return 실음;
+};
 function dhKakaoSend(번호, 고른){
   try{
     if(window.DH_BOT || !/(^|\.)danghh\.com$/.test(location.hostname)) return;
