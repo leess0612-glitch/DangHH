@@ -760,6 +760,11 @@ function 렌탈신청창열기() {
   var 짧은 = { place: { top: '위', under: '아래', floor: '바닥', any: '자리무관' }, func: { pure: '정수', cold: '냉', hot: '냉온', ice: '얼음' },
               care: { visit: '방문', self: '셀프', any: '관리무관' }, pri: { price: '요금', popular: '인기' }, now: { other: '타사', none: '신규' } };
   function 짧은요약() { return 열쇠들.map(function (k) { return 짧은[k][답[k]]; }).join('·'); }
+  /* 「LG 퓨리케어」 + 「퓨리케어 정수기」 → 「LG 퓨리케어 정수기」(12/18 라이브 점검 — 카톡 글에 이름 겹침) */
+  function 겹침뺀브랜드(x) {
+    var 브 = String(x.브.이름 || ''), 끝 = 브.split(' ').pop();
+    return (브.indexOf(' ') > 0 && String(x.p.이름 || '').indexOf(끝) === 0) ? 브.slice(0, 브.lastIndexOf(' ')) : 브;
+  }
   function 답요약() { return 열쇠들.map(function (k) { return 이름[k][답[k]]; }).join('·'); }
 
   function 묶기(x) {
@@ -791,7 +796,7 @@ function 렌탈신청창열기() {
     /* 12/18 — 카톡 「고른 내용 복사」(js/dh-track.js dhKakaoPick)에 찾기 결과를 실음. 인터넷 찾기와 같은 방식:
        window.DH_KK_PICKS.waterfinder 에 걸고, 다른 화면으로 옮겨도 실리게 탭 기억(dhKakaoKeep)에도 남김.
        받은 결과 주소(#r=)로 바로 열린 사람은 직접 고른 게 아니므로 걸지 않음(새로 고침은 dh_wfd_mine 으로 알아봄) */
-    var 찾기글 = '[정수기 맞춤 찾기]\n고른 조건: ' + 답요약() + (x ? '\n추천: ' + x.브.이름 + ' ' + x.p.이름 + ' (' + x.p.모델 + ') · 월 ' + 돈(x.값.결.값) + '원 · ' +
+    var 찾기글 = '[정수기 맞춤 찾기]\n고른 조건: ' + 답요약() + (x ? '\n추천: ' + 겹침뺀브랜드(x) + ' ' + x.p.이름 + ' (' + x.p.모델 + ') · 월 ' + 돈(x.값.결.값) + '원 · ' +
       x.값.약정.replace(' 약정', '') + ' · ' + 셈().짧게(x.값.관리) + (x.값.결.타사됨 ? ' · 타사보상' : '') : '\n맞는 제품이 없어 맞춤 상담 원함');
     /* 공용 부품(js/dh-track.js dhKakaoResult) — 받은 결과 주소로 열린 사람은 안 실음·다른 화면으로 옮겨도 실림 */
     if (window.dhKakaoResult) window.dhKakaoResult('waterfinder', 찾기글, !열림);
