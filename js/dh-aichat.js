@@ -307,6 +307,40 @@
   try { var 옛 = JSON.parse(sessionStorage.getItem(저장열쇠) || 'null'); if (옛 && Array.isArray(옛.대화) && Array.isArray(옛.기록)) 상태 = 옛; } catch (e) { /* 기억 없이 */ }
   function 기억() { try { sessionStorage.setItem(저장열쇠, JSON.stringify(상태)); } catch (e) { /* 무시 */ } }
 
+  /* ★ 2026-12-18 카톡 상담번호에 실을 「AI 상담에서 고른 내용」(js/dh-track.js dhKakaoPick 이 카톡 누를 때 부름).
+     고르기 단추 답 · 마지막으로 보여 준 제품 카드(고른 약정·관리·월 요금) · 마지막 질문(전화·이메일 가림).
+     아무것도 안 했으면 빈 글 → 번호를 주지 않음. 대화는 같은 탭 안에서 기억하므로 다른 화면에서 카톡을 눌러도 실림 */
+  function 카톡요약() {
+    try {
+      var 조각 = [], 답 = 상태.도우미.답 || {};
+      var 고른 = 순서(답).filter(function (k) { return k in 답; }).map(function (k) { return 답[k]; });
+      if (고른.length) 조각.push('고른 것: ' + 고른.join(' · '));
+      var 마지막카드 = null, 마지막질문 = '';
+      상태.기록.forEach(function (x) {
+        if (x.종류 === 'me' && x.글) 마지막질문 = x.글;
+        if (x.종류 === 'ai' && ((x.카드 && x.카드.length) || (x.인터넷카드 && x.인터넷카드.length))) 마지막카드 = x;
+      });
+      if (마지막카드) {
+        var 제품 = (마지막카드.카드 || []).slice(0, 3).map(function (c, i) {
+          var 고 = (마지막카드.고름 || [])[i], 글 = c.브랜드 + ' ' + c.이름 + ' (' + c.모델 + ')';
+          var 칸 = 고 && c.조합 && c.조합[고.약정] && c.조합[고.약정][고.관리] && c.조합[고.약정][고.관리][고.가입];
+          if (고) 글 += ' ' + 짧은약정(고.약정) + ' · ' + 고.관리 + (고.가입 === '타사보상' ? ' · 타사보상' : '');
+          if (칸 && 칸.줄) 글 += ' 월 ' + 돈(Math.min.apply(null, 칸.줄.map(function (r) { return r[2]; }))) + '원~';
+          return 글;
+        });
+        var 인터넷 = (마지막카드.인터넷카드 || []).slice(0, 3).map(function (c, i) {
+          var r = c.요금[((마지막카드.인고름 || [])[i]) || 0] || c.요금[0] || [];
+          return c.통신사 + ' ' + c.상품 + (r[0] ? ' ' + r[0] : '') + (r[2] ? ' 월 ' + r[2] : '') + (c.결합 && c.결합 !== '미결합' ? ' (' + c.결합 + ')' : '');
+        });
+        if (제품.length + 인터넷.length) 조각.push('보여 준 상품: ' + 제품.concat(인터넷).join(', '));
+      }
+      if (마지막질문) 조각.push('마지막 질문: 「' + String(마지막질문).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '(이메일)').replace(/\d[\d\s-]{6,}\d/g, '(번호)').slice(0, 80) + '」');
+      return 조각.length ? '[AI 상담] ' + 조각.join(' / ') : '';
+    } catch (e) { return ''; }
+  }
+  window.DH_KK_PICKS = window.DH_KK_PICKS || {};
+  window.DH_KK_PICKS.aichat = 카톡요약;
+
   /* ── 사람 확인(Turnstile, 보이지 않음) ── 질문마다 새 표를 받아 다리에 같이 보냅니다 */
   var 시험설정 = window.DH_AICHAT_TEST || null;           /* 내 PC 시험 사이트만 넣어 줌. 라이브에는 없음 */
   var 사이트키 = 시험설정 ? 시험설정.사이트키 : '0x4AAAAAAF17Fb8QqLgCtfPz';

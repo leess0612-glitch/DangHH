@@ -652,6 +652,11 @@ html.fd-loading .dhai-fab{display:none!important}
     /* 전환 기록(kakao_click·phone_click)은 dh-track.js 가 tel:·카톡 링크 누름을 알아서 잡으므로 여기선 찾기 통계만 */
     var 톡 = document.getElementById('fdKakao'), 콜 = document.getElementById('fdTel');
     if (톡) 톡.addEventListener('click', function () { 통계('finder_kakao'); });
+    /* 12/18 카톡 상담번호에 「찾기 결과」를 실음(js/dh-track.js dhKakaoPick). 결과가 나온 뒤에만 — 질문 중에 누르면 번호 없음 */
+    window.DH_KK_PICKS = window.DH_KK_PICKS || {};
+    window.DH_KK_PICKS.finder = function () {
+      return '[인터넷 찾기] ' + 답요약() + (v ? ' / 추천: ' + 상품이름(v, 자료) + ' 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' : '');
+    };
     if (콜) 콜.addEventListener('click', function () { 통계('finder_tel'); });
     var 공유 = document.getElementById('fdShare');
     if (공유) 공유.addEventListener('click', function () {
@@ -663,6 +668,7 @@ html.fd-loading .dhai-fab{display:none!important}
     });
     document.getElementById('fdAgain').addEventListener('click', function () {
       답 = {};
+      try { delete window.DH_KK_PICKS.finder; } catch (e) {}
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       결과칸.hidden = true; 묻는칸.hidden = false;
       묻기(0);
