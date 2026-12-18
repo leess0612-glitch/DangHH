@@ -1,3 +1,38 @@
+# 2026-12-18 AI 「학습용」 로봇만 막음 (사장님 「크롤링 막는 장치 달아줘」)
+#
+# 막는 것: 사이트 글을 모아 AI 를 「가르치는 데」만 쓰는 로봇(아래 목록).
+# 막지 않는 것(일부러 열어 둠 — 손님이 들어오는 길):
+#   · 검색 로봇: Googlebot(구글) · Yeti(네이버) · Bingbot(빙) · Daumoa(다음)
+#   · AI 「검색·답변」 로봇: OAI-SearchBot·ChatGPT-User(챗GPT 검색), Claude-SearchBot·Claude-User,
+#     PerplexityBot·Perplexity-User, Google-Extended(제미나이 앱 답변 근거에도 쓰여서 열어 둠)
+#     → 챗GPT 답의 링크로 들어와 신청한 손님이 있어서(9월~) 막으면 손해.
+# 한계: robots.txt 는 「지켜 달라는 부탁」이다. 이름을 속이거나 무시하는 긁기 프로그램은 못 막는다.
+#   (깃허브 페이지라 서버 쪽에서 막을 방법이 없음 — 진짜로 막으려면 주소 관리를 클라우드플레어로 옮겨야 함)
+
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: FacebookBot
+User-agent: Applebot-Extended
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: omgili
+User-agent: Omgilibot
+User-agent: ImagesiftBot
+User-agent: Timpibot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: PanguBot
+User-agent: img2dataset
+User-agent: Kangaroo Bot
+User-agent: DeepSeekBot
+Disallow: /
+
 User-agent: *
 Allow: /
 
