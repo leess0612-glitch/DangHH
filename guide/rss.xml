@@ -6,7 +6,15 @@
 <atom:link href="https://danghh.com/guide/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 <language>ko</language>
-<lastBuildDate>Thu, 17 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>매장CCTV 설치, 인터넷 끊기면 녹화도 멈출까요?</title>
+<link>https://danghh.com/guide/store-cctv-internet/</link>
+<guid isPermaLink="true">https://danghh.com/guide/store-cctv-internet/</guid>
+<category>인터넷 가입</category>
+<pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+<description>매장CCTV 가운데 KT 기가아이즈는 인터넷이 끊겨도 카메라 메모리카드에 녹화해요. KT가 공개한 기가아이즈 이용 약관(2022년 7월판)에 적힌 내용이고, 카드가 차면 오래된 영상부터 지워져요. 요금은 2026년 12월 기준이에요. KT·LG U+ 카메라 한 대 월 13,200원은 둘 다 인터넷 결합과 3년 약정을 붙인 값이에요.</description>
+</item>
 <item>
 <title>정수기 타사보상, 보상판매 받으면 신규보다 쌀까요?</title>
 <link>https://danghh.com/guide/water-trade-in/</link>
@@ -398,14 +406,6 @@
 <category>가전렌탈</category>
 <pubDate>Mon, 30 Nov 2026 09:00:00 +0900</pubDate>
 <description>세탁기 렌탈은 세탁기와 건조기를 따로 두 대 들일지, 위아래 한 몸인 워시타워나 한 대로 세탁과 건조를 하는 워시콤보로 들일지에 따라 달 요금과 필요한 자리가 갈립니다. 2026년 11월 기준 LG전자 구독 화면의 6년 약정·12개월마다 방문 기본 월 요금(할인 전)은 세탁기 24kg과 건조기 19kg 두 대 합계 73,800원, 워시타워 76,900원, 워시콤보 78,900원입니다. 렌탈은 목돈 없이 계약 기간 무상 A/S(고객 과실 제외)와 정기 케어를 받고, 당현함 가전 렌탈은 모델·조건에 따라 사은품 혜택이 최대 50만 원입니다.</description>
-</item>
-<item>
-<title>인터넷 설치, 며칠 걸릴까? 와이파이 설치까지 6단계</title>
-<link>https://danghh.com/guide/internet-install/</link>
-<guid isPermaLink="true">https://danghh.com/guide/internet-install/</guid>
-<category>인터넷 가입</category>
-<pubDate>Mon, 30 Nov 2026 09:00:00 +0900</pubDate>
-<description>인터넷 설치는 2026년 11월 기준 KT·SK브로드밴드·LG U+ 약관에 「신청 뒤 며칠 안」으로 정한 일수가 없고, 신청 때 정한 개통 희망일에 맞춰 날짜를 잡습니다. 회사 사유로 개통이 늦어지면 KT는 희망일에서 1일을 넘길 때, SK브로드밴드는 신청일에서 15일 이상, LG U+는 희망일에서 15일 이상 늦을 때 설치비 면제 등 할인이 있습니다. 야간·주말·공휴일 설치는 설치비가 25% 더 붙고, 와이파이 장비는 인터넷과 함께 설치하면 장비 출동비 면제 대상이 될 수 있습니다.</description>
 </item>
 </channel>
 </rss>
