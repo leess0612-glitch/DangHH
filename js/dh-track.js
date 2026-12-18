@@ -217,10 +217,11 @@ function dhKakaoToast(번호){
    고른 내용은 각 화면이 window.DH_KK_PICKS 에 { 이름: 함수 } 로 걸어 둔다(AI 상담·정수기 상세·인터넷/정수기 찾기).
    함수가 돌려준 글을 모두 이어 붙이고, 하나도 없으면 번호·복사·안내 없이 카톡으로 바로 간다.
    (어느 광고로 왔는지는 손님 눈에 안 보이게 번호 칸 「-」으로 계속 남긴다 — 광고 효율 분석용) */
-function dhKakaoPick(){
+/* 빼기 = 복사에서 뺄 이름들. 12/18 사장님 「정수기 상세는 복사할 필요 없다」 — 상세(detail)는 창고(광고 분석)에만 남기고 복사 안 함 */
+function dhKakaoPick(빼기){
   var 조각 = [];
   function 더하기(f){ try{ var 글 = typeof f === 'function' ? f() : f; 글 = String(글 || '').replace(/\s+/g, ' ').trim(); if(글 && 조각.indexOf(글) < 0) 조각.push(글); }catch(e){} }
-  try{ var 모음 = window.DH_KK_PICKS || {}; Object.keys(모음).forEach(function(k){ 더하기(모음[k]); }); }catch(e){}
+  try{ var 모음 = window.DH_KK_PICKS || {}; Object.keys(모음).forEach(function(k){ if(!빼기 || 빼기.indexOf(k) < 0) 더하기(모음[k]); }); }catch(e){}
   더하기(window.DH_KK_PICK);   /* 12/15 정수기 찾기 시험본이 쓰던 이름도 받는다 */
   return 조각.join(' / ').slice(0, 600);
 }
@@ -263,9 +264,9 @@ function dhKakaoToast2(){
 }
 function dhKakao(){
   try{
-    var 고른 = dhKakaoPick();
-    if(고른){ dhKakaoCopy(dhKakaoText(고른)); dhKakaoToast2(); }
-    dhKakaoSend('-', 고른 || '');
+    var 복사할 = dhKakaoPick(['detail']);          /* 손님이 붙여 넣을 글: AI 상담·맞춤 찾기 결과만 */
+    if(복사할){ dhKakaoCopy(dhKakaoText(복사할)); dhKakaoToast2(); }
+    dhKakaoSend('-', dhKakaoPick() || '');       /* 광고 분석용 창고에는 상세에서 고른 것까지 모두 */
   }catch(e){}
 }
 
