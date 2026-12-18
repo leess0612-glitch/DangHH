@@ -245,7 +245,9 @@ function dhKakaoGo(주소, 새창){
   location.href = 주소;
 }
 function dhKakaoModal(글, 주소, 새창){
-  var 옛 = document.getElementById('dh-kk-modal'); if(옛 && 옛.parentNode) 옛.parentNode.removeChild(옛);
+  /* 이미 떠 있으면 그 창의 닫기(키 처리기까지 정리)를 먼저 부름(12/18 검수) */
+  var 옛 = document.getElementById('dh-kk-modal'); if(옛){ if(옛.__닫기) 옛.__닫기(); else if(옛.parentNode) 옛.parentNode.removeChild(옛); }
+  var 연때 = Date.now();
   var 막 = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]; }); };
   var 판 = document.createElement('div');
   판.id = 'dh-kk-modal'; 판.setAttribute('role', 'dialog'); 판.setAttribute('aria-modal', 'true'); 판.setAttribute('aria-label', '카톡으로 보낼 내용');
@@ -261,11 +263,15 @@ function dhKakaoModal(글, 주소, 새창){
     + '<button type="button" data-kk="g" style="display:block;width:100%;height:40px;margin-top:6px;border:0;background:none;color:#6B7684;font-weight:500;font-size:14px;font-family:inherit;cursor:pointer">복사 없이 카톡만 열기</button></div>';
   document.body.appendChild(판);
   var 글칸 = 판.querySelector('[data-kk="t"]');
-  function 닫기(){ if(판.parentNode) 판.parentNode.removeChild(판); document.removeEventListener('keydown', 키); }
-  function 키(e){ if(e.key === 'Escape') 닫기(); }
-  document.addEventListener('keydown', 키);
+  /* Esc 는 가장 먼저 받는 단계(window 캡처)에서 받고 다른 처리기로 안 넘김 — AI 상담 창까지 같이 닫히지 않게(12/18 검수) */
+  function 닫기(){ if(판.parentNode) 판.parentNode.removeChild(판); window.removeEventListener('keydown', 키, true); }
+  function 키(e){ if(e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); 닫기(); } }
+  window.addEventListener('keydown', 키, true);
+  판.__닫기 = 닫기;
   판.addEventListener('click', function(e){
     var 누른 = e.target.closest ? e.target.closest('[data-kk]') : null;
+    /* 카톡 단추를 빠르게 두 번 누르면 두 번째가 바깥에 떨어져 바로 닫히던 것 — 연 뒤 0.4초 안의 바깥 누르기는 무시(12/18 검수) */
+    if(e.target === 판 && Date.now() - 연때 < 400) return;
     var k = e.target === 판 ? 'x' : (누른 ? 누른.getAttribute('data-kk') : '');
     if(k === 'x'){ 닫기(); return; }
     if(k === 'g'){ dhTrack('kakao_nocopy', { once:false }); 닫기(); dhKakaoGo(주소, 새창); return; }

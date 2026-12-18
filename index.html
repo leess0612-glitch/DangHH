@@ -3284,25 +3284,27 @@ function dh계산기그리기() {
 
 /* ★ 12/18 카톡 글에 「사은품 계산기에서 고른 것」을 실음(js/dh-track.js dhKakaoPick).
    처음부터 SK·인터넷+TV 등이 눌린 채 열리므로 손님이 직접 하나라도 누른 뒤에만 실음(구경만 하면 안 실음) */
-var dh계산기만짐 = false;
+/* 12/18 검수 — 칸마다 따로 기록: 손님이 직접 누른 칸만 「고른 조건」에 넣음(처음 켜져 있던 유심·렌탈이 고른 것처럼 보이지 않게, 8/27 신청창과 같은 원칙) */
+var dh계산기만짐 = {};
 window.DH_KK_PICKS = window.DH_KK_PICKS || {};
 window.DH_KK_PICKS.calc = function(){
-  if (!dh계산기만짐) return '';
-  function 글(sel){ var b = document.querySelector(sel + '.on'); return b ? b.textContent.replace(/\s+/g, ' ').trim() : ''; }
-  var 통 = { sk:'SK', kt:'KT', lg:'LG U+' }[dh고른값.통신사] || dh고른값.통신사;
-  var 속도 = { '100M':'100메가', '500M':'500메가', '1G':'1기가' }[dh고른값.속도] || dh고른값.속도;   /* 단추 글엔 「추천·3-4인」 꾸밈이 섞여 값으로 */
-  return '[사은품 계산기]\n고른 조건: ' + [통, 글('[data-prod]'), 속도,
-    dh고른값.유심 ? '휴대폰 유심 함께' : '', dh고른값.렌탈 ? '정수기 렌탈 함께' : ''].filter(Boolean).join(' · ')
-    + '\n계산된 사은품: 최대 ' + dh금액(dh고른값.통신사) + '만원 + 비밀지원금';
+  var 만 = dh계산기만짐; if (!Object.keys(만).length) return '';
+  var 조각 = [];
+  if (만.통신사) 조각.push({ sk:'SK', kt:'KT', lg:'LG U+' }[dh고른값.통신사] || dh고른값.통신사);
+  if (만.상품) 조각.push(dh고른값.상품 === 'net_tv' ? '인터넷+TV' : '인터넷만');
+  if (만.속도) 조각.push({ '100M':'100메가', '500M':'500메가', '1G':'1기가' }[dh고른값.속도] || dh고른값.속도);
+  if (만.유심) 조각.push(dh고른값.유심 ? '휴대폰 유심 함께' : '유심 안 함');
+  if (만.렌탈) 조각.push(dh고른값.렌탈 ? '정수기 렌탈 관심' : '렌탈은 지금 안 함');
+  return '[사은품 계산기]\n고른 조건: ' + 조각.join(' · ');
 };
-function dh통신사고르기(c){ dh계산기만짐 = true; dh고른값.통신사 = c; dh계산기그리기(); dhTrack('calc_carrier_' + c, {once:false}); }
-function dh상품고르기(p){ dh계산기만짐 = true; dh고른값.상품 = p; dh계산기그리기(); }
-function dh속도고르기(s){ dh계산기만짐 = true; dh고른값.속도 = s; dh계산기그리기(); }
+function dh통신사고르기(c){ dh계산기만짐.통신사 = 1; dh고른값.통신사 = c; dh계산기그리기(); dhTrack('calc_carrier_' + c, {once:false}); }
+function dh상품고르기(p){ dh계산기만짐.상품 = 1; dh고른값.상품 = p; dh계산기그리기(); }
+function dh속도고르기(s){ dh계산기만짐.속도 = 1; dh고른값.속도 = s; dh계산기그리기(); }
 
 /* 렌탈·유심은 신청창 안의 서비스 탭·체크칸과 함께 움직여야 한다.
    안 그러면 손님이 고른 것이 상담원에게 전해지지 않는다. */
 function dh렌탈고르기(v){
-  dh계산기만짐 = true;
+  dh계산기만짐.렌탈 = 1;
   dh고른값.렌탈 = v;
   if (v) selectedServices.add('rental'); else selectedServices.delete('rental');
   selectedServices.add('internet');            /* 이 계산기는 인터넷 가입이 전제다 */
@@ -3313,7 +3315,7 @@ function dh렌탈고르기(v){
   dh계산기그리기();
 }
 function dh유심고르기(v){
-  dh계산기만짐 = true;
+  dh계산기만짐.유심 = 1;
   dh고른값.유심 = v;
   var 칸 = document.getElementById('usimCheck');
   if (칸) 칸.checked = v;
