@@ -239,14 +239,33 @@ function dhKakaoSend(번호, 고른){
     fetch(DH_KK_URL, { method: 'POST', body: 몸, keepalive: true, mode: 'no-cors' });
   }catch(e){}
 }
+/* ★ 2026-12-18 오후 사장님 「상담번호를 복사·찾게 하지 말고 상담한 내용을 복사해서 붙이게」 —
+   번호 대신 고른 내용 자체를 복사한다. 직원은 카톡 메시지만 보면 되고(찾기 화면 불필요), 봇이 대화방을 열 필요도 없다.
+   창고에는 번호 칸 「-」 + 고른 내용 + 유입을 계속 남긴다(광고 효율 분석용). */
+function dhKakaoText(고른){
+  return '안녕하세요, 당현함 사이트에서 보고 문의드려요.\n\n' + 고른.split(' / ').join('\n');
+}
+function dhKakaoToast2(){
+  try{
+    var 옛 = document.getElementById('dh-kk-toast');
+    if(옛 && 옛.parentNode) 옛.parentNode.removeChild(옛);
+    var d = document.createElement('div');
+    d.id = 'dh-kk-toast'; d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;left:50%;bottom:calc(116px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483647;'
+      + 'box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);background:#191F28;color:#fff;padding:12px 16px;border-radius:12px;'
+      + 'box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;cursor:pointer;font:600 15px/1.45 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all';
+    d.innerHTML = '<b style="color:#FEE500">고르신 내용</b>을 복사해 두었어요'
+      + '<br><span style="font-weight:500;font-size:13px;color:#D1D6DB">카톡 창에 붙여넣기만 하시면 보시던 조건 그대로 안내해 드려요</span>';
+    d.onclick = function(){ if(d.parentNode) d.parentNode.removeChild(d); };
+    document.body.appendChild(d);
+    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 8000);
+  }catch(e){}
+}
 function dhKakao(){
   try{
     var 고른 = dhKakaoPick();
-    if(!고른){ dhKakaoSend('-', ''); return; }
-    var 번호 = dhKakaoNo();
-    dhKakaoCopy('상담번호 ' + 번호 + ' 로 문의드려요');
-    dhKakaoToast(번호);
-    dhKakaoSend(번호, 고른);
+    if(고른){ dhKakaoCopy(dhKakaoText(고른)); dhKakaoToast2(); }
+    dhKakaoSend('-', 고른 || '');
   }catch(e){}
 }
 
