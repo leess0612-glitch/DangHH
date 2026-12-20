@@ -6,7 +6,21 @@
 <atom:link href="https://danghh.com/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷·TV 가입 현금 사은품과 정수기·가전 렌탈 요금 비교, 당현함</description>
 <language>ko</language>
-<lastBuildDate>Sat, 19 Dec 2026 00:00:00 +0900</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0900</lastBuildDate>
+<item>
+<title>인터넷 가입·정수기·가전렌탈 가이드 | 당현함</title>
+<link>https://danghh.com/guide/</link>
+<guid isPermaLink="true">https://danghh.com/guide/</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
+<description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
+</item>
+<item>
+<title>정수기 누수 났을 때, 아랫집 보상은 누가 할까요? | 당현함</title>
+<link>https://danghh.com/guide/water-leak/</link>
+<guid isPermaLink="true">https://danghh.com/guide/water-leak/</guid>
+<pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
+<description>정수기 누수·정수기 물샘이 보이면 밸브 잠그기부터 접수까지, 정수기 물 안나옴 때 볼 것, 정수기 누수 보상과 보험 확인 순서를 공식 안내 기준으로 알려요.</description>
+</item>
 <item>
 <title>당현함 | 인터넷 가입 사은품 많이 주는 곳 비교사이트, 현금지원금 당일입금 | 인터넷·티비 설치 신청 변경 SKT SK KT LG U플러스 | 정수기렌탈</title>
 <link>https://danghh.com/</link>
@@ -251,13 +265,6 @@
 <guid isPermaLink="true">https://danghh.com/wifi/hello-wifi/</guid>
 <pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
 <description>LG헬로비전 프리미엄 기가 와이파이의 특징과 월 임대료, 제품 상세 사양을 한자리에서 확인하세요. 가입·요금 상담은 당현함에서 안내드립니다.</description>
-</item>
-<item>
-<title>인터넷 가입·정수기·가전렌탈 가이드 | 당현함</title>
-<link>https://danghh.com/guide/</link>
-<guid isPermaLink="true">https://danghh.com/guide/</guid>
-<pubDate>Sat, 19 Dec 2026 00:00:00 +0900</pubDate>
-<description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 </item>
 <item>
 <title>정수기 약정 끝나면 내 것일까, 정수기 수명 점검 | 당현함</title>
