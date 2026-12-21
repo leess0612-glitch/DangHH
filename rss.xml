@@ -6,13 +6,20 @@
 <atom:link href="https://danghh.com/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷·TV 가입 현금 사은품과 정수기·가전 렌탈 요금 비교, 당현함</description>
 <language>ko</language>
-<lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0900</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0900</lastBuildDate>
 <item>
 <title>인터넷 가입·정수기·가전렌탈 가이드 | 당현함</title>
 <link>https://danghh.com/guide/</link>
 <guid isPermaLink="true">https://danghh.com/guide/</guid>
-<pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
+<pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
+</item>
+<item>
+<title>빌트인 정수기 렌탈 비교, 하부장 크기부터 재 봐요 | 당현함</title>
+<link>https://danghh.com/guide/builtin-water-compare/</link>
+<guid isPermaLink="true">https://danghh.com/guide/builtin-water-compare/</guid>
+<pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
+<description>빌트인 정수기 비교: 코웨이·LG·삼성·쿠쿠·청호나이스 냉온 빌트인 6개 모델의 하부장 크기, 상판 구멍, 5년 약정 월 렌탈료를 견줘요. 언더싱크 정수기 설치 전에 잴 곳도 담았어요.</description>
 </item>
 <item>
 <title>정수기 누수 났을 때, 아랫집 보상은 누가 할까요? | 당현함</title>
@@ -27140,7 +27147,7 @@
 <description>LG 스타일러 오브제컬렉션 슈케어 SS4RWS60E.AKOR 렌탈 — LG구독 월 29,900원부터 · 약정·관리 방식별 요금과 제휴카드 할인은 당현함에서 확인하세요.</description>
 </item>
 <item>
-<title>내게 맞는 정수기 찾기 — 자리·기능·관리 다섯 가지로 고르는 정수기 렌탈 | 당현함</title>
+<title>정수기 AI 맞춤추천 — 자리·기능·관리 다섯 가지로 고르는 정수기 렌탈 | 당현함</title>
 <link>https://danghh.com/water/find.html</link>
 <guid isPermaLink="true">https://danghh.com/water/find.html</guid>
 <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
@@ -27511,7 +27518,7 @@
 <description>공기청정기 렌탈을 평형, 공기청정기 필터 교체 주기, 방문·자가관리, 브랜드 모델, 5년 렌탈료 순서로 골라요. 코웨이·LG·SK 공기청정기 렌탈 비교와 원룸 공기청정기 평형 셈법을 담았어요.</description>
 </item>
 <item>
-<title>내게 맞는 인터넷 찾기 | 30초 요금·사은품 추천 | 당현함</title>
+<title>인터넷 AI 맞춤추천 | 30초 요금·사은품 비교 | 당현함</title>
 <link>https://danghh.com/internet-find.html</link>
 <guid isPermaLink="true">https://danghh.com/internet-find.html</guid>
 <pubDate>Wed, 09 Dec 2026 00:00:00 +0900</pubDate>
