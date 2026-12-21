@@ -29,6 +29,12 @@
   </url>
   <!-- 내게 맞는 인터넷 찾기 (2026-12-09) — 질문 5개로 요금제·사은품 추천 -->
   <url>
+    <loc>https://danghh.com/recommend/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://danghh.com/water/find.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>

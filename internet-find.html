@@ -112,7 +112,7 @@ if (typeof dhInflow !== 'function') { window.dhInflow = function () { return {};
 .fd-top{text-align:center;display:flex;flex-direction:column;gap:6px;padding:8px 0 4px}
 .fd-top h1{font-size:24px;font-weight:800;letter-spacing:-.5px;color:var(--c-title,#0F172A);text-wrap:balance;margin:0}
 .fd-top p{font-size:15px;color:var(--c-sub,#465368);margin:0;word-break:keep-all}
-.fd-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#E9ECF1;border-radius:999px;padding:4px;max-width:280px;margin:6px auto 0;width:100%}
+.fd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E9ECF1;border-radius:999px;padding:4px;max-width:340px;margin:6px auto 0;width:100%}
 .fd-tabs a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-size:15px;font-weight:700;color:var(--c-sub,#465368);text-decoration:none}
 .fd-tabs a[aria-current]{background:#fff;color:var(--c-title,#0F172A);box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .fd-card{background:#fff;border:1px solid var(--c-line,#EEEFF3);border-radius:12px;padding:24px 20px;display:flex;flex-direction:column;gap:20px}
@@ -243,9 +243,9 @@ html.fd-loading .dhai-fab{display:none!important}
 <main class="fd" id="finder">
   <div class="fd-wrap">
     <div class="fd-top">
-      <h1>인터넷 AI 맞춤추천</h1>
+      <h1>AI 맞춤추천</h1>
       <p>다섯 가지만 고르면 요금제와 사은품을 보여 드려요</p>
-      <nav class="fd-tabs" aria-label="무엇을 찾으세요"><a aria-current="page">인터넷</a><a href="water/find.html">정수기</a></nav>
+      <nav class="fd-tabs" aria-label="무엇을 추천받을지 고르기"><a aria-current="page">인터넷</a><a href="water/find.html">정수기</a><a href="recommend/#hubEtc">다른 렌탈</a></nav>
     </div>
 
     <section class="fd-card" id="fdAsk" aria-live="polite">
@@ -665,7 +665,7 @@ html.fd-loading .dhai-fab{display:none!important}
       내결과 = !열림 || sessionStorage.getItem('dh_fd_mine') === location.hash;
     } catch (e) { 내결과 = !열림; }
     window.DH_KK_PICKS = window.DH_KK_PICKS || {};
-    var 찾기글 = '[인터넷 AI 맞춤추천]\n고른 조건: ' + 답요약() + (v ? '\n추천: ' + 상품이름(v, 자료) + ' · 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' : '\n(요금을 못 불러와 조건만)');
+    var 찾기글 = '[AI 맞춤추천 · 인터넷]\n고른 조건: ' + 답요약() + (v ? '\n추천: ' + 상품이름(v, 자료) + ' · 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' : '\n(요금을 못 불러와 조건만)');
     if (!내결과) delete window.DH_KK_PICKS.finder;
     else window.DH_KK_PICKS.finder = function () { return 찾기글; };
     /* 12/18 전수 조사 — 결과를 보고 다른 화면으로 옮겨 카톡해도 실리게 같은 탭 기억에 남김(받은 주소로 열린 사람은 안 남김) */
@@ -857,6 +857,6 @@ if(window.wcs && !window.DH_BOT) {
 }
 </script>
 <script src="js/dh-pick.js?v=63"></script>
-<script src='js/dh-aichat.js?v=20' defer></script>
+<script src='js/dh-aichat.js?v=21' defer></script>
 </body>
 </html>

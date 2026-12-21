@@ -228,12 +228,12 @@ html.fd-loading .dhai-fab{display:none!important}
 .fd-d{font-weight:700}
 @media (max-width:380px){.fd-num b{font-size:24px}}
 /* 12/14 정수기 찾기 시험본으로 넘어가는 단추 */
-.fd-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#E9ECF1;border-radius:999px;padding:4px;max-width:280px;margin:6px auto 0;width:100%}
+.fd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E9ECF1;border-radius:999px;padding:4px;max-width:340px;margin:6px auto 0;width:100%}
 .fd-tabs a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-size:15px;font-weight:700;color:var(--c-sub,#465368);text-decoration:none}
 .fd-tabs a[aria-current]{background:#fff;color:var(--c-title,#0F172A);box-shadow:0 1px 3px rgba(15,23,42,.12)}
 
 /* 정수기 찾기에만 있는 것 */
-.fd-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#E9ECF1;border-radius:999px;padding:4px;max-width:280px;margin:6px auto 0;width:100%}
+.fd-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E9ECF1;border-radius:999px;padding:4px;max-width:340px;margin:6px auto 0;width:100%}
 .fd-tabs a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;font-size:15px;font-weight:700;color:var(--c-sub,#465368);text-decoration:none}
 .fd-tabs a[aria-current]{background:#fff;color:var(--c-title,#0F172A);box-shadow:0 1px 3px rgba(15,23,42,.12)}
 .fd-prod{display:flex;gap:14px;align-items:flex-start}
@@ -283,9 +283,9 @@ html.fd-loading .dhai-fab{display:none!important}
 <main class="fd" id="finder">
   <div class="fd-wrap">
     <div class="fd-top">
-      <h1>정수기 AI 맞춤추천</h1>
+      <h1>AI 맞춤추천</h1>
       <p>다섯 가지만 고르면 맞는 정수기와 월 렌탈료를 보여 드려요</p>
-      <nav class="fd-tabs" aria-label="무엇을 찾으세요"><a href="../internet-find.html">인터넷</a><a aria-current="page">정수기</a></nav>
+      <nav class="fd-tabs" aria-label="무엇을 추천받을지 고르기"><a href="../internet-find.html">인터넷</a><a aria-current="page">정수기</a><a href="../recommend/#hubEtc">다른 렌탈</a></nav>
     </div>
 
     <section class="fd-card" id="fdAsk" aria-live="polite">
@@ -667,7 +667,7 @@ function 렌탈신청창열기() {
       줄.push('<li><b>제휴카드로 내면</b><span>카드 할인으로 월 렌탈료가 더 내려가요.</span>' +
         '<small>카드마다 전월 실적 조건이 있어 맞는 카드는 상담 때 알려 드려요.</small></li>');
     }
-    줄.push('<li><b>인터넷도 함께 바꾸면</b><span>정수기와 인터넷을 함께 신청하시면 혜택이 더 커져요.</span><small><a href="../internet-find.html">인터넷 AI 맞춤추천 ›</a></small></li>');
+    줄.push('<li><b>인터넷도 함께 바꾸면</b><span>정수기와 인터넷을 함께 신청하시면 혜택이 더 커져요.</span><small><a href="../internet-find.html">인터넷도 AI 맞춤추천 받기 ›</a></small></li>');
     return '<div class="fd-more"><h3>더 아끼는 방법</h3><ul>' + 줄.join('') + '</ul></div>';
   }
   function 곁글(r) {
@@ -796,7 +796,7 @@ function 렌탈신청창열기() {
     /* 12/18 — 카톡 「고른 내용 복사」(js/dh-track.js dhKakaoPick)에 찾기 결과를 실음. 인터넷 찾기와 같은 방식:
        window.DH_KK_PICKS.waterfinder 에 걸고, 다른 화면으로 옮겨도 실리게 탭 기억(dhKakaoKeep)에도 남김.
        받은 결과 주소(#r=)로 바로 열린 사람은 직접 고른 게 아니므로 걸지 않음(새로 고침은 dh_wfd_mine 으로 알아봄) */
-    var 찾기글 = '[정수기 AI 맞춤추천]\n고른 조건: ' + 답요약() + (x ? '\n추천: ' + 겹침뺀브랜드(x) + ' ' + x.p.이름 + ' (' + x.p.모델 + ') · 월 ' + 돈(x.값.결.값) + '원 · ' +
+    var 찾기글 = '[AI 맞춤추천 · 정수기]\n고른 조건: ' + 답요약() + (x ? '\n추천: ' + 겹침뺀브랜드(x) + ' ' + x.p.이름 + ' (' + x.p.모델 + ') · 월 ' + 돈(x.값.결.값) + '원 · ' +
       x.값.약정.replace(' 약정', '') + ' · ' + 셈().짧게(x.값.관리) + (x.값.결.타사됨 ? ' · 타사보상' : '') : '\n맞는 제품이 없어 맞춤 상담 원함');
     /* 공용 부품(js/dh-track.js dhKakaoResult) — 받은 결과 주소로 열린 사람은 안 실음·다른 화면으로 옮겨도 실림 */
     if (window.dhKakaoResult) window.dhKakaoResult('waterfinder', 찾기글, !열림);
@@ -831,6 +831,6 @@ function 렌탈신청창열기() {
   if (!열림) 묻기(0, true);
 })();
 </script>
-<script src="../js/dh-aichat.js?v=20" defer></script>
+<script src="../js/dh-aichat.js?v=21" defer></script>
 </body>
 </html>
