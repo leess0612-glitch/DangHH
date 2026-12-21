@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>내게 맞는 정수기 찾기 — 자리·기능·관리 다섯 가지로 고르는 정수기 렌탈 | 당현함</title>
+<title>정수기 AI 맞춤추천 — 자리·기능·관리 다섯 가지로 고르는 정수기 렌탈 | 당현함</title>
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <meta name="description" content="정수기 렌탈료를 브랜드·약정·관리 방식별로 한자리에서 비교하세요. 반값·타사보상까지 계산된 실제 월 요금을 보여 드립니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://danghh.com/water/find.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="내게 맞는 정수기 찾기 — 자리·기능·관리 다섯 가지로 고르는 정수기 렌탈 | 당현함">
+<meta property="og:title" content="정수기 AI 맞춤추천 — 자리·기능·관리 다섯 가지로 고르는 정수기 렌탈 | 당현함">
 <meta property="og:description" content="두는 자리, 필요한 기능, 관리 방식 다섯 가지만 고르면 맞는 정수기와 실제 월 렌탈료를 바로 보여 드립니다.">
 <meta property="og:url" content="https://danghh.com/water/find.html">
 <meta property="og:image" content="https://danghh.com/images/share-rental.png">
@@ -283,7 +283,7 @@ html.fd-loading .dhai-fab{display:none!important}
 <main class="fd" id="finder">
   <div class="fd-wrap">
     <div class="fd-top">
-      <h1>내게 맞는 정수기 찾기</h1>
+      <h1>정수기 AI 맞춤추천</h1>
       <p>다섯 가지만 고르면 맞는 정수기와 월 렌탈료를 보여 드려요</p>
       <nav class="fd-tabs" aria-label="무엇을 찾으세요"><a href="../internet-find.html">인터넷</a><a aria-current="page">정수기</a></nav>
     </div>
@@ -667,7 +667,7 @@ function 렌탈신청창열기() {
       줄.push('<li><b>제휴카드로 내면</b><span>카드 할인으로 월 렌탈료가 더 내려가요.</span>' +
         '<small>카드마다 전월 실적 조건이 있어 맞는 카드는 상담 때 알려 드려요.</small></li>');
     }
-    줄.push('<li><b>인터넷도 함께 바꾸면</b><span>정수기와 인터넷을 함께 신청하시면 혜택이 더 커져요.</span><small><a href="../internet-find.html">내게 맞는 인터넷 찾기 ›</a></small></li>');
+    줄.push('<li><b>인터넷도 함께 바꾸면</b><span>정수기와 인터넷을 함께 신청하시면 혜택이 더 커져요.</span><small><a href="../internet-find.html">인터넷 AI 맞춤추천 ›</a></small></li>');
     return '<div class="fd-more"><h3>더 아끼는 방법</h3><ul>' + 줄.join('') + '</ul></div>';
   }
   function 곁글(r) {
@@ -796,7 +796,7 @@ function 렌탈신청창열기() {
     /* 12/18 — 카톡 「고른 내용 복사」(js/dh-track.js dhKakaoPick)에 찾기 결과를 실음. 인터넷 찾기와 같은 방식:
        window.DH_KK_PICKS.waterfinder 에 걸고, 다른 화면으로 옮겨도 실리게 탭 기억(dhKakaoKeep)에도 남김.
        받은 결과 주소(#r=)로 바로 열린 사람은 직접 고른 게 아니므로 걸지 않음(새로 고침은 dh_wfd_mine 으로 알아봄) */
-    var 찾기글 = '[정수기 맞춤 찾기]\n고른 조건: ' + 답요약() + (x ? '\n추천: ' + 겹침뺀브랜드(x) + ' ' + x.p.이름 + ' (' + x.p.모델 + ') · 월 ' + 돈(x.값.결.값) + '원 · ' +
+    var 찾기글 = '[정수기 AI 맞춤추천]\n고른 조건: ' + 답요약() + (x ? '\n추천: ' + 겹침뺀브랜드(x) + ' ' + x.p.이름 + ' (' + x.p.모델 + ') · 월 ' + 돈(x.값.결.값) + '원 · ' +
       x.값.약정.replace(' 약정', '') + ' · ' + 셈().짧게(x.값.관리) + (x.값.결.타사됨 ? ' · 타사보상' : '') : '\n맞는 제품이 없어 맞춤 상담 원함');
     /* 공용 부품(js/dh-track.js dhKakaoResult) — 받은 결과 주소로 열린 사람은 안 실음·다른 화면으로 옮겨도 실림 */
     if (window.dhKakaoResult) window.dhKakaoResult('waterfinder', 찾기글, !열림);

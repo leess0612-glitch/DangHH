@@ -37,15 +37,15 @@ if (typeof dhInflow !== 'function') { window.dhInflow = function () { return {};
 <!-- ===== 전환추적 끝 ===== -->
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>내게 맞는 인터넷 찾기 | 30초 요금·사은품 추천 | 당현함</title>
+<title>인터넷 AI 맞춤추천 | 30초 요금·사은품 비교 | 당현함</title>
 <link rel="canonical" href="https://danghh.com/internet-find.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="내게 맞는 인터넷 찾기 | 30초 요금·사은품 추천 | 당현함">
+<meta property="og:title" content="인터넷 AI 맞춤추천 | 30초 요금·사은품 비교 | 당현함">
 <meta property="og:description" content="휴대폰 통신사, 함께 쓰는 사람 수, TV 여부 등 다섯 가지만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
 <meta property="og:url" content="https://danghh.com/internet-find.html">
 <meta property="og:image" content="https://danghh.com/images/share-main.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="내게 맞는 인터넷 찾기 | 당현함">
+<meta property="og:title" content="인터넷 AI 맞춤추천 | 당현함">
 <meta property="og:description" content="휴대폰 통신사·함께 쓰는 사람 수·TV 여부만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
 <meta property="og:url" content="https://danghh.com/internet-find.html">
 <meta name="description" content="휴대폰 통신사, 함께 쓰는 사람 수, TV 여부 등 다섯 가지만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
@@ -243,7 +243,7 @@ html.fd-loading .dhai-fab{display:none!important}
 <main class="fd" id="finder">
   <div class="fd-wrap">
     <div class="fd-top">
-      <h1>내게 맞는 인터넷 찾기</h1>
+      <h1>인터넷 AI 맞춤추천</h1>
       <p>다섯 가지만 고르면 요금제와 사은품을 보여 드려요</p>
       <nav class="fd-tabs" aria-label="무엇을 찾으세요"><a aria-current="page">인터넷</a><a href="water/find.html">정수기</a></nav>
     </div>
@@ -665,7 +665,7 @@ html.fd-loading .dhai-fab{display:none!important}
       내결과 = !열림 || sessionStorage.getItem('dh_fd_mine') === location.hash;
     } catch (e) { 내결과 = !열림; }
     window.DH_KK_PICKS = window.DH_KK_PICKS || {};
-    var 찾기글 = '[인터넷 맞춤 찾기]\n고른 조건: ' + 답요약() + (v ? '\n추천: ' + 상품이름(v, 자료) + ' · 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' : '\n(요금을 못 불러와 조건만)');
+    var 찾기글 = '[인터넷 AI 맞춤추천]\n고른 조건: ' + 답요약() + (v ? '\n추천: ' + 상품이름(v, 자료) + ' · 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' : '\n(요금을 못 불러와 조건만)');
     if (!내결과) delete window.DH_KK_PICKS.finder;
     else window.DH_KK_PICKS.finder = function () { return 찾기글; };
     /* 12/18 전수 조사 — 결과를 보고 다른 화면으로 옮겨 카톡해도 실리게 같은 탭 기억에 남김(받은 주소로 열린 사람은 안 남김) */

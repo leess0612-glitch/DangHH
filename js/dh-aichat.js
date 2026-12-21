@@ -603,7 +603,7 @@
       '<div class="dhai-foot"><div class="dhai-form"><textarea rows="1" maxlength="500" placeholder="궁금한 점을 물어보세요" aria-label="질문"></textarea>' +
       '<button type="button" class="dhai-send" aria-label="질문 보내기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>' +
       '<div class="dhai-sub"><span>이름·연락처는 적지 말아 주세요.</span><span class="dhai-subr"><button type="button" class="dhai-agent dhai-reset" data-dhai-new>초기화</button><button type="button" class="dhai-agent" data-dhai-apply="AI 상담 창에서 상담원 연결 요청">상담원 연결</button></span></div></div>';
-    if (찾기있음) document.body.appendChild(찾기링크('dhai-findfab', '인터넷 요금 찾기'));
+    if (찾기있음) document.body.appendChild(찾기링크('dhai-findfab', 'AI 맞춤추천'));
     document.body.appendChild(단추); document.body.appendChild(가림); document.body.appendChild(판);
     가림.addEventListener('click', 닫기);
     /* 글이 길어지면 입력칸을 몇 줄까지 늘립니다 */
@@ -675,12 +675,12 @@
     b.innerHTML = '<span class="dhai-face" aria-hidden="true"></span>AI 상담';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 열기(); });
     자리.insertBefore(b, 자리.firstChild);
-    if (찾기있음 && !자리.querySelector('.dhai-findbox')) 자리.insertBefore(찾기링크((클래스 ? 클래스 + ' ' : '') + 'dhai-findbox', '내게 맞는 인터넷 찾기'), b);
+    if (찾기있음 && !자리.querySelector('.dhai-findbox')) 자리.insertBefore(찾기링크((클래스 ? 클래스 + ' ' : '') + 'dhai-findbox', '인터넷 AI 맞춤추천'), b);
   }
   /* 2026-12-11 폰 아래 띠 맨 오른쪽 작은 칸(찾기 → AI 상담 순) */
   function 폰띠단추(칸) {
     if (칸.querySelector('.dhai-mb-ai')) return;
-    if (찾기있음) { var a = 찾기링크('dhai-mb dhai-mb-find', '요금 찾기'); a.setAttribute('aria-label', '내게 맞는 인터넷 요금 찾기'); 칸.appendChild(a); }
+    if (찾기있음) { var a = 찾기링크('dhai-mb dhai-mb-find', 'AI 추천'); a.setAttribute('aria-label', '인터넷 AI 맞춤추천'); 칸.appendChild(a); }
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'dhai-mb dhai-mb-ai'; b.setAttribute('aria-label', 'AI 상담 열기');
     b.innerHTML = '<span class="dhai-face" aria-hidden="true"></span>AI 상담';
@@ -695,7 +695,7 @@
     b.type = 'button'; b.className = 'dhai-inbar'; b.setAttribute('aria-label', 'AI 상담 열기');
     b.innerHTML = '<span class="dhai-face" aria-hidden="true"></span>AI 상담';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); 열기(); });
-    if (찾기있음 && !칸.querySelector('.dhai-findbar')) 칸.appendChild(찾기링크('dhai-findbar', '인터넷 요금 찾기'));
+    if (찾기있음 && !칸.querySelector('.dhai-findbar')) 칸.appendChild(찾기링크('dhai-findbar', 'AI 맞춤추천'));
     칸.appendChild(b);
   }
   function 뭉치만들기(원) {
@@ -704,7 +704,7 @@
     var 전화아이콘 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>';
     var 카톡아이콘 = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.667 1.556 5.011 3.9 6.4L5 21l4.1-2.7c.94.2 1.91.3 2.9.3 5.523 0 10-3.477 10-7.5S17.523 3 12 3z"/></svg>';
     뭉치.innerHTML = '<div class="dhai-menu" id="dhai-menu">' +
-      (찾기있음 ? '<a class="dhai-mi dhai-mi-find" href="' + 찾기주소 + '" data-dhai-find>' + 찾기아이콘 + '내게 맞는 인터넷 찾기</a>' : '') +
+      (찾기있음 ? '<a class="dhai-mi dhai-mi-find" href="' + 찾기주소 + '" data-dhai-find>' + 찾기아이콘 + '인터넷 AI 맞춤추천</a>' : '') +
       '<button type="button" class="dhai-mi dhai-mi-ai" data-k="ai"><span class="dhai-face" aria-hidden="true"></span>AI 상담</button>' +
       (전화원 ? '<button type="button" class="dhai-mi dhai-mi-tel" data-k="tel"><i>' + 전화아이콘 + '</i>전화 상담</button>' : '') +
       (카톡원 ? '<button type="button" class="dhai-mi dhai-mi-kk" data-k="kk"><i>' + 카톡아이콘 + '</i>카톡 상담</button>' : '') +
