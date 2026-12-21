@@ -273,6 +273,7 @@ html.fd-loading .dhai-fab{display:none!important}
 .fd .fd-chip{border:0;background:var(--dh-gray-100,#F5F6F8)}
 .fd-detail{display:inline-flex;align-items:center;min-height:36px;margin-top:4px;font-size:14px;font-weight:700;color:var(--c-strong,#1257C9);text-decoration:none}
 .fd-after{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--c-body,#0F172A)}
+.fd-first{margin:2px 0 0}
 .fd-none .fd-btn{min-height:44px;font-size:15px;background:#fff;border:1px solid var(--c-line,#D5DAE1);color:var(--c-title,#0F172A)}
 .fd-altrow em .fd-d{white-space:normal;word-break:keep-all}
 .fd-altrow img{background:#fff}
@@ -608,10 +609,11 @@ function 렌탈신청창열기() {
     return 줄.join(' → ') + ' → ' + (끝 + 1) + '회차부터 ' + 돈(결.뒤값) + '원';
   }
   /* 큰 숫자가 첫 몇 달 할인 요금일 때 「첫 10개월 · 11회차부터 15,900원」 */
-  function 앞달글(결) {
+  /* 12/21 사장님(시안 3번): 「첫 N개월」은 큰 숫자 위에, 「N+1회차부터 ○원」은 아래에 — 같은 모양 두 줄 */
+  function 앞달(결) {
     var 일 = 결.일정 || [], 끝 = 0;
     일.forEach(function (g) { if (g[1] > 끝) 끝 = g[1]; });
-    return '첫 ' + 끝 + '개월 요금<br>' + (끝 + 1) + '회차부터 ' + 돈(결.뒤값) + '원';
+    return { 위: '첫 ' + 끝 + '개월', 아래: (끝 + 1) + '회차부터 ' + 돈(결.뒤값) + '원' };
   }
   function 차글(이름, 차) {
     if (!차) return '<span class="fd-d">' + 이름 + ' 요금 같아요</span>';
@@ -745,8 +747,8 @@ function 렌탈신청창열기() {
       '<div class="fd-name"><span class="fd-co">' + 막(x.브.이름) + ' <span class="fd-model">' + 막(p.모델) + '</span></span>' +
       '<h2 id="fdR" tabindex="-1">' + 막(p.이름) + '</h2>' + (딱 ? '<div class="li-tags">' + 딱 + '</div>' : '') +
       '<a class="fd-detail" href="' + 막(셈().제품주소(p)) + '/">제품 자세히 보기 ›</a></div></div>' +
-      '<div class="fd-nums"><div class="fd-num"><span>월 렌탈료</span><b>' + 돈(결.값) + '<small>원</small></b>' +
-      (일정 ? '<em class="fd-sub fd-after">' + 앞달글(결) + '</em>' : (결.취소 ? '<s class="fd-was">정상가 ' + 돈(결.취소) + '원</s>' : '')) + '</div>' +
+      '<div class="fd-nums"><div class="fd-num"><span>월 렌탈료</span>' + (일정 ? '<em class="fd-sub fd-after fd-first">' + 앞달(결).위 + '</em>' : '') + '<b>' + 돈(결.값) + '<small>원</small></b>' +
+      (일정 ? '<em class="fd-sub fd-after">' + 앞달(결).아래 + '</em>' : (결.취소 ? '<s class="fd-was">정상가 ' + 돈(결.취소) + '원</s>' : '')) + '</div>' +
       '<div class="fd-num"><span>약정 · 관리</span><b class="fd-sm">' + 막(값.약정.replace(' 약정', '')) + '</b><em class="fd-sub">' + 막(셈().짧게(값.관리)) + '</em></div></div>' +
       /* 12/21 사장님(손님 평가 뒤 시안 2번): 신청·카톡·전화 단추를 요금 상자 바로 아래로, 「더 아끼는 방법」은 접어 둠.
          조건을 풀어 고른 안내(푼글)는 신청 전에 보이도록 단추 위에 둠(검수) */
