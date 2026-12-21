@@ -219,6 +219,14 @@ if (typeof dhInflow !== 'function') { window.dhInflow = function () { return {};
 .fd-more{border:0;background:var(--dh-gray-100,#F5F6F8)}
 .fd-more.on{border:0;background:var(--c-highlight-bg,#FFF3EB)}
 .fd-more-sub{margin:-6px 0 0!important}
+/* 12/21 「사은품을 더 받는 방법」 접기(정수기 찾기 「다른 브랜드」 접기와 같은 모양) */
+.fd-fold{border:1px solid var(--c-line,#EEEFF3);border-radius:12px;padding:0 14px}
+.fd-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:16px;font-weight:700;color:var(--c-title,#0F172A)}
+.fd-fold>summary::-webkit-details-marker{display:none}
+.fd-fold>summary::after{content:'▾';font-size:14px;color:var(--c-sub,#465368)}
+.fd-fold[open]>summary::after{content:'▴'}
+.fd-fold[open]{padding-bottom:14px}
+.fd-fold>summary:focus-visible{outline:3px solid var(--c-strong,#1257C9);outline-offset:2px;border-radius:8px}
 .fd-more li b{font-size:15px}
 .fd-more li span{font-size:14px;font-weight:400}
 .fd-more li em{font-size:15px}
@@ -614,14 +622,15 @@ html.fd-loading .dhai-fab{display:none!important}
       '<div class="fd-nums"><div class="fd-num"><span>월 요금</span><b>' + 돈(v.월) + '<small>원</small></b>' +
       (v.결합 && v.결합전 > v.월 ? '<s class="fd-was">결합 전 ' + 돈(v.결합전) + '원</s>' : '') + '</div>' +
       '<div class="fd-num gift"><span>현금 사은품</span><b>' + v.사은품 + '<small>만원</small></b><em class="fd-plus">+ 비밀지원금</em></div></div>' +
-      '<p class="fd-foot">' + 막(기준) + '<br>사은품은 개통 당일 현금 지급<br>비밀지원금은 표의 사은품 위에 당현함이 더 얹어 드리는 몫으로, 상담 때 알려 드려요.</p>' +
-      '<ul class="fd-why">' + 이유들(r, 자료).map(function (s) { return '<li>' + 막(s) + '</li>'; }).join('') + '</ul>' +
-      더받기글(v) + 약정글 +
-      /* 12/9 사장님: AI 상담으로 넘기지 말고 신청서로 — 단추 하나, 받을 금액을 단추에 적고 아래에 걱정 덜어 주는 한 줄 */
+      /* 12/9 사장님: AI 상담으로 넘기지 말고 신청서로 — 단추 하나, 받을 금액을 단추에 적고 아래에 걱정 덜어 주는 한 줄
+         12/21 사장님(손님 평가 뒤 시안 2번): 신청·카톡·전화 단추를 요금 상자 바로 아래로 올리고, 「사은품을 더 받는 방법」은 접어 둠 */
       '<div class="fd-acts"><button type="button" class="fd-btn main fd-cta" id="fdApply">사은품 ' + v.사은품 + '만원 + 비밀지원금 받기 신청</button>' +
       '<div class="fd-cta2"><a class="fd-kk" href="https://pf.kakao.com/_yxgTAs" target="_blank" rel="noopener" id="fdKakao">카톡 상담</a>' +
       '<a class="fd-tel" href="tel:1600-4670" id="fdTel">전화 상담</a></div>' +
       '</div>' +
+      '<p class="fd-foot">' + 막(기준) + '<br>사은품은 개통 당일 현금 지급<br>비밀지원금은 표의 사은품 위에 당현함이 더 얹어 드리는 몫으로, 상담 때 알려 드려요.</p>' +
+      '<ul class="fd-why">' + 이유들(r, 자료).map(function (s) { return '<li>' + 막(s) + '</li>'; }).join('') + '</ul>' +
+      (function (글) { return 글 ? '<details class="fd-fold" ontoggle="this.open&&window.gtag&&gtag(&quot;event&quot;,&quot;finder_fold_open&quot;)"><summary>사은품을 더 받는 방법 보기</summary>' + 글 + '</details>' : ''; })(더받기글(v)) + 약정글 +
       '<div class="fd-links"><a class="fd-link" href="' + 쪽[v.c] + '">' + 막(탭) + ' 요금표 전체 보기</a>' +
       '<button type="button" class="fd-link" id="fdShare">결과 복사</button>' +
       '<button type="button" class="fd-link" id="fdAgain">처음부터 다시</button></div>';

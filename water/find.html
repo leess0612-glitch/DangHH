@@ -277,6 +277,16 @@ html.fd-loading .dhai-fab{display:none!important}
 .fd-altrow em .fd-d{white-space:normal;word-break:keep-all}
 .fd-altrow img{background:#fff}
 .fd-diffnote{display:block;font-size:12px;color:var(--c-sub,#465368)}
+.fd-fold{border:1px solid var(--c-line,#EEEFF3);border-radius:12px;padding:0 14px}
+.fd-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:16px;font-weight:700;color:var(--c-title,#0F172A)}
+.fd-fold>summary::-webkit-details-marker{display:none}
+.fd-fold>summary::after{content:'▾';font-size:14px;color:var(--c-sub,#465368)}
+.fd-fold[open]>summary::after{content:'▴'}
+.fd-fold[open]{padding-bottom:14px}
+.fd-fold>summary:focus-visible{outline:3px solid var(--c-strong,#1257C9);outline-offset:2px;border-radius:8px}
+/* 정수기는 바로 아래 「다른 브랜드로 보기」와 같은 줄 모양으로 */
+.fd .fd-fold{border:0;border-top:1px solid var(--c-line,#EEEFF3);border-radius:0;padding:4px 0 0}
+.fd .fd-fold>summary{padding:0 4px}
 @media (max-width:380px){.fd-photo{width:80px;height:80px}}
 </style>
 
@@ -738,13 +748,15 @@ function 렌탈신청창열기() {
       '<div class="fd-nums"><div class="fd-num"><span>월 렌탈료</span><b>' + 돈(결.값) + '<small>원</small></b>' +
       (일정 ? '<em class="fd-sub fd-after">' + 앞달글(결) + '</em>' : (결.취소 ? '<s class="fd-was">정상가 ' + 돈(결.취소) + '원</s>' : '')) + '</div>' +
       '<div class="fd-num"><span>약정 · 관리</span><b class="fd-sm">' + 막(값.약정.replace(' 약정', '')) + '</b><em class="fd-sub">' + 막(셈().짧게(값.관리)) + '</em></div></div>' +
+      /* 12/21 사장님(손님 평가 뒤 시안 2번): 신청·카톡·전화 단추를 요금 상자 바로 아래로, 「더 아끼는 방법」은 접어 둠.
+         조건을 풀어 고른 안내(푼글)는 신청 전에 보이도록 단추 위에 둠(검수) */
       푼글(r) +
-      '<p class="fd-foot">' + '월 렌탈료는 본사가 정하는 값이라 어디서 신청하셔도 같아요. 당현함은 여기에 별도 혜택을 더해 드려요.</p>' +
-      '<ul class="fd-why">' + 이유들(r).map(function (s) { return '<li>' + 막(s) + '</li>'; }).join('') + '</ul>' +
-      아끼기글(r) + 곁글(r) +
       '<div class="fd-acts"><button type="button" class="fd-btn main fd-cta" id="fdApply">이 정수기로 무료 상담 신청</button>' +
       '<div class="fd-cta2"><a class="fd-kk" href="https://pf.kakao.com/_yxgTAs" target="_blank" rel="noopener" id="fdKakao">카톡 상담</a>' +
       '<a class="fd-tel" href="tel:1600-4670" id="fdTel">전화 상담</a></div></div>' +
+      '<p class="fd-foot">' + '월 렌탈료는 본사가 정하는 값이라 어디서 신청하셔도 같아요. 당현함은 여기에 별도 혜택을 더해 드려요.</p>' +
+      '<ul class="fd-why">' + 이유들(r).map(function (s) { return '<li>' + 막(s) + '</li>'; }).join('') + '</ul>' +
+      '<details class="fd-fold" ontoggle="this.open&&window.gtag&&gtag(&quot;event&quot;,&quot;water_finder_fold_open&quot;)"><summary>더 아끼는 방법 보기</summary>' + 아끼기글(r) + '</details>' + 곁글(r) +
       /* 12/15 사장님 「마음에 드는 제품이 안 나왔을 때는 상담으로 확인」 */
       '<div class="fd-none"><b>마음에 드는 제품이 없으신가요?</b>' +
       '<span>고르신 조건을 그대로 전해 드려요. 상담원이 브랜드·약정·관리 방식까지 맞춰 다시 찾아 드려요.</span>' +
