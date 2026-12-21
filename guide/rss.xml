@@ -6,7 +6,15 @@
 <atom:link href="https://danghh.com/guide/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 <language>ko</language>
-<lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>빌트인 정수기 렌탈 비교, 하부장 크기부터 재 봐요</title>
+<link>https://danghh.com/guide/builtin-water-compare/</link>
+<guid isPermaLink="true">https://danghh.com/guide/builtin-water-compare/</guid>
+<category>정수기·렌탈</category>
+<pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+<description>빌트인 정수기를 렌탈하면 목돈 없이 월 렌탈료로 시작하고, 방문 관리나 필터 교체가 요금에 들어 있습니다. 2026년 12월 기준 당현함 정수기 요금표에서 코웨이·LG전자·삼성전자·쿠쿠·청호나이스 냉온 빌트인 6개 모델을 5년 약정으로 맞추면 방문관리 월 렌탈료는 37,900~46,860원입니다(쿠쿠는 공식몰 할인 적용가). 고르기 전에 싱크대 하부장의 폭·깊이·높이와 상판 구멍을 낼 수 있는지부터 확인합니다.</description>
+</item>
 <item>
 <title>정수기 누수 났을 때, 아랫집 보상은 누가 할까요?</title>
 <link>https://danghh.com/guide/water-leak/</link>
@@ -398,14 +406,6 @@
 <category>인터넷 가입</category>
 <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
 <description>인터넷 신청은 2026년 12월 기준 신청 경로 고르기, 신청서 쓰기, 명의자 본인 확인, 신청 뒤 연락 받기, 설치, 사은품 받기의 여섯 단계입니다. KT·SK브로드밴드·LG U+ 약관 모두 명의자 본인 신청이 원칙이고, 대리인은 위임장과 인감증명서를, 미성년자는 법정대리인 동의서를 더 냅니다. 전화나 온라인으로 신청하면 이용계약서를 문자나 이메일로 받고, 접수 뒤에는 최저속도 보장제도 안내 문자가 옵니다.</description>
-</item>
-<item>
-<title>직수 정수기 비교, 탱크형보다 월 얼마 더 낼까요?</title>
-<link>https://danghh.com/guide/water-direct-vs-tank/</link>
-<guid isPermaLink="true">https://danghh.com/guide/water-direct-vs-tank/</guid>
-<category>정수기·렌탈</category>
-<pubDate>Thu, 03 Dec 2026 09:00:00 +0900</pubDate>
-<description>직수 정수기는 정수를 탱크에 담아 두지 않고 받을 때 바로 걸러 내보내고, 탱크형(저수조형) 정수기는 정수·냉수·온수를 본체 탱크에 담아 둡니다. 2026년 12월 기준 당현함 정수기 요금표에서 냉온정수기 데스크형을 3년 약정 방문관리로 맞추면 기본 월 렌탈료 가운데값은 직수형 39,900원, 탱크형 24,900원이고, 직수형은 폭이 좁고 셀프 관리를 고를 수 있는 모델이 많습니다. 렌탈로 받으면 목돈 없이 시작하고, 당현함에서는 모델·조건에 따라 사은품 혜택을 최대 50만 원까지 받을 수 있습니다.</description>
 </item>
 </channel>
 </rss>
