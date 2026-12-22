@@ -318,8 +318,8 @@ if (typeof dhInflow !== 'function') { window.dhInflow = function () { return {};
     return '<a class="up-nc" style="--up-co:' + 색[x.co] + '" href="' + 상세주소 + '?p=' + encodeURIComponent(x.id) + '"><span><i aria-hidden="true"></i>' + 짧은[x.co] + '</span><b>' + 막(x.이름) + '</b><em>데이터 ' + 막(x.데이터) + '</em><strong>월 ' + 돈(x.할인가) + '원</strong></a>';
   }).join('') + '</div></section>';
 
-  var 결합 = '<section class="up-card up-join"><h2>인터넷과 함께 하면 더 아낍니다</h2><p>휴대폰과 집 인터넷을 ' + 짧은[p.co] + '로 묶으면 결합 할인을 받을 수 있습니다. 함께 신청하시면 한 번에 안내해 드립니다.</p>' +
-    '<div class="up-acts"><button type="button" class="up-btn main" data-go>이 요금제로 상담 신청</button><a class="up-btn sub" href="plans.html">인터넷 요금표 보기</a></div></section>';
+  var 결합 = '<section class="up-card up-join"><h2>인터넷과 함께 해야 유심 지원금을 받아요</h2><p>유심 지원금은 집 인터넷을 ' + 짧은[p.co] + '로 함께 가입할 때 드립니다. 휴대폰과 인터넷을 묶으면 결합 할인도 받습니다. 함께 신청하시면 한 번에 안내해 드립니다.</p>' +
+    '<div class="up-acts"><button type="button" class="up-btn main" data-go>이 요금제로 상담 신청</button><a class="up-btn sub" href="plans-' + ({ SKT: 'sk', KT: 'kt', 'LG유플러스': 'lg' }[p.co] || 'kt') + '.html">인터넷+유심 지원금 계산하기</a></div></section>';
 
   var 출처 = '<p class="up-src">' + 회사[p.co] + ' 공식 홈페이지 요금제 안내 기준(' + 자료.기준일 + ' 확인). 요금은 부가세 포함이며, 통신사 사정으로 바뀔 수 있습니다.</p>';
 

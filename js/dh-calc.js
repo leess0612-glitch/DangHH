@@ -323,25 +323,17 @@
       var 조각 = [사.이름];
       if (만짐.tv) 조각.push(상태.tv ? '인터넷+TV' : '인터넷만');
       if (만짐.속도) 조각.push(속도이름[상태.속도]);
-      if (유심만짐()) 조각.push(상태.유심 ? '유심 번호이동 ' + 상태.대수 + '대(' + 고른요금제.이름 + ')' : '유심 안 함');
+      if (유심만짐()) 조각.push(상태.유심 ? '유심 번호이동 ' + 상태.대수 + '대' + (만짐.요금제 ? '(' + 고른요금제.이름 + ')' : '') : '유심 안 함');
       if (만짐.렌탈) 조각.push(상태.렌탈 ? '렌탈 관심' : '렌탈 안 함');
       return 조각.join(' · ');
-    }
-    function 예상글() {
-      var 값 = 요금 ? 값구하기(요금, c, 상태) : null;
-      if (!값 || 값.사은품 == null) return '';
-      var 대상아님 = 상태.유심 && 고른요금제.정가 < 사.최소;
-      return '최대 ' + (값.사은품 + (상태.렌탈 ? 정책.렌탈최대 : 0)) + '만원' +
-        (상태.유심 && !대상아님 ? ' + 유심 지원금' : '') + ' + 추가 비밀지원금';
     }
     window.DH_KK_PICKS = window.DH_KK_PICKS || {};
     window.DH_KK_PICKS['calc2_' + c] = function () {
       if (!Object.keys(만짐).length) return '';
-      var 예 = 예상글();
-      return '[사은품 계산기]\n고른 조건: ' + 고른조건() + (예 ? '\n예상: ' + 예 : '');
+      return '[사은품 계산기]\n고른 조건: ' + 고른조건();
     };
-    /* 신청서 — 요청사항 칸 맨 위에 [계산기] 줄을 붙여 보낸다(dh-pick.js 와 같은 방식, 공용 신청창 파일은 그대로).
-       구글 쪽이 요청사항을 200자에서 자르므로 짧게, 손님 글보다 위에 둔다. */
+    /* 신청서 — 요청사항 손님 글 뒤에 [계산기] 줄을 붙여 보낸다(dh-pick.js 와 같은 방식, 공용 신청창 파일은 그대로).
+       짧게 두고 손님 글 뒤에 붙인다(손님 글이 먼저 남게). */
     function 신청줄() { return Object.keys(만짐).length ? '[계산기] ' + 고른조건() : ''; }
     신청감싸기();
 
@@ -498,7 +490,10 @@
     if (!몸) return;
     function 자리잡기() {
       var 표 = 몸.querySelector('.rate-wrap');
-      if (표 && 표.nextSibling !== 자리) 표.parentNode.insertBefore(자리, 표.nextSibling);
+      if (!표) return;
+      /* 폰에서는 dh-ratecard.js 가 표 바로 뒤에 요금 카드(.rate-cards)를 넣는다 — 그 뒤에 둔다 */
+      var 뒤 = 표.nextElementSibling && 표.nextElementSibling.classList.contains('rate-cards') ? 표.nextElementSibling : 표;
+      if (뒤.nextSibling !== 자리) 뒤.parentNode.insertBefore(자리, 뒤.nextSibling);
     }
     자리잡기();
     window.addEventListener('load', 자리잡기);
