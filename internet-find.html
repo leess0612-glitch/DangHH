@@ -41,14 +41,14 @@ if (typeof dhInflow !== 'function') { window.dhInflow = function () { return {};
 <link rel="canonical" href="https://danghh.com/internet-find.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="인터넷 AI 맞춤추천 | 30초 요금·사은품 비교 | 당현함">
-<meta property="og:description" content="휴대폰 통신사, 함께 쓰는 사람 수, TV 여부 등 여섯 가지만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
+<meta property="og:description" content="휴대폰 통신사, 유심, 함께 쓰는 사람 수, TV 여부 등 다섯 가지만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
 <meta property="og:url" content="https://danghh.com/internet-find.html">
 <meta property="og:image" content="https://danghh.com/images/share-main.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="인터넷 AI 맞춤추천 | 당현함">
 <meta property="og:description" content="휴대폰 통신사·함께 쓰는 사람 수·TV 여부만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
 <meta property="og:url" content="https://danghh.com/internet-find.html">
-<meta name="description" content="휴대폰 통신사, 함께 쓰는 사람 수, TV 여부 등 여섯 가지만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
+<meta name="description" content="휴대폰 통신사, 유심, 함께 쓰는 사람 수, TV 여부 등 다섯 가지만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -260,14 +260,14 @@ html.fd-loading .dhai-fab{display:none!important}
   <div class="fd-wrap">
     <div class="fd-top">
       <h1>AI 맞춤추천</h1>
-      <p>여섯 가지만 고르면 요금제와 사은품을 보여 드려요</p>
+      <p>다섯 가지만 고르면 요금제와 사은품을 보여 드려요</p>
       <nav class="fd-tabs" aria-label="무엇을 추천받을지 고르기"><a aria-current="page">인터넷</a><a href="water/find.html">정수기</a><a href="recommend/#hubEtc">다른 렌탈</a></nav>
     </div>
 
     <section class="fd-card" id="fdAsk" aria-live="polite">
       <div class="fd-prog">
         <div class="fd-bar" aria-hidden="true"><i id="fdBar"></i></div>
-        <span class="fd-step" id="fdStep">1 / 6</span>
+        <span class="fd-step" id="fdStep">1 / 5</span>
       </div>
       <div class="fd-anim" id="fdBody"></div>
       <button type="button" class="fd-back" id="fdBack" hidden>‹ 이전</button>
@@ -435,10 +435,7 @@ html.fd-loading .dhai-fab{display:none!important}
       묻: ['TV를 함께하면 무엇이 달라지나요?', '매달 요금은 조금 오르지만 현금 사은품이 크게 늘어납니다. 아래 결과에서 차이를 바로 보여 드립니다.'] },
     { 키: 'pri', 글: '둘 중 더 중요한 것은요?',
       답: [['price', '매달 내는 요금이 낮은 것'], ['gift', '현금 사은품이 큰 것']],
-      묻: ['사은품은 언제 받나요?', '설치가 끝난 날 현금으로 드립니다. 결과에서 다른 통신사와의 차이도 함께 보실 수 있습니다.'] },
-    { 키: 'contract', 글: '지금 쓰는 인터넷의 약정이 남아 있나요?',
-      답: [['none', '없음', '처음 가입하거나 약정이 끝났습니다'], ['yes', '남아 있음'], ['unknown', '잘 모르겠음']],
-      묻: ['약정이 남아 있어도 바꿀 수 있나요?', '네. 위약금이 생길 수 있어, 상담 때 남은 위약금과 사은품을 견줘 드립니다.'] }
+      묻: ['사은품은 언제 받나요?', '설치가 끝난 날 현금으로 드립니다. 결과에서 다른 통신사와의 차이도 함께 보실 수 있습니다.'] }
   ];
   var 이름 = {
     phone: { kt: 'KT 휴대폰', sk: 'SKT 휴대폰', lg: 'LG U+ 휴대폰', etc: '알뜰폰' },
@@ -446,7 +443,6 @@ html.fd-loading .dhai-fab{display:none!important}
     people: { small: '1~2명', mid: '3~4명', big: '5명 이상' },
     tv: { no: '인터넷만', yes: 'TV 함께' },
     pri: { price: '요금 우선', gift: '사은품 우선' },
-    contract: { none: '인터넷 약정 없음', yes: '인터넷 약정 남음', unknown: '인터넷 약정 모름' }
   };
   var 쪽 = { kt: 'plans-kt.html', sk: 'plans-sk.html', lg: 'plans-lg.html', sky: 'plans-sky.html', hello: 'plans-hello.html' };
 
@@ -635,7 +631,7 @@ html.fd-loading .dhai-fab{display:none!important}
   function 그리기() {
     묻는칸.hidden = true;
     결과칸.hidden = false;
-    var 칩 = '<div class="fd-chips">' + ['phone', 'usim', 'people', 'tv', 'pri', 'contract'].map(function (k) {
+    var 칩 = '<div class="fd-chips">' + ['phone', 'usim', 'people', 'tv', 'pri'].map(function (k) {
       return '<span class="fd-chip">' + 막(이름[k][답[k]]) + '</span>';
     }).join('') + '</div>';
     var r = 자료 ? window.DH찾기.추천(자료, 답) : null;
@@ -656,8 +652,8 @@ html.fd-loading .dhai-fab{display:none!important}
     }
     var v = r.주, 탭 = 자료[v.c].탭이름;
     var 기준 = v.결합 ? '3년 약정, ' + 탭 + ' 휴대폰결합 기준' : '3년 약정, 결합 없는 기준';
-    var 약정글 = 답.contract === 'none' ? '' :
-      '<div class="fd-note">지금 인터넷 약정 중에 해지하면 위약금이 생길 수 있어요. 남은 위약금은 지금 쓰는 통신사 앱이나 고객센터에서 볼 수 있고, 상담 때 알려 주시면 사은품과 비교해 드려요. ' +
+    /* 12/22 사장님 「약정 질문 빼기」 — 결과를 바꾸지 않던 질문이라 빼고, 위약금 안내는 모든 손님에게 한 줄로 */
+    var 약정글 = '<div class="fd-note">지금 인터넷 약정이 남았다면 위약금이 생길 수 있어요. 상담 때 남은 위약금과 사은품을 비교해 드려요. ' +
       '<a href="guide/internet-contract-penalty/">위약금 알아보기</a></div>';
 
     결과칸.style.setProperty('--fd-co', getComputedStyle(document.documentElement).getPropertyValue('--' + v.c).trim() || '#1257C9');
@@ -686,7 +682,7 @@ html.fd-loading .dhai-fab{display:none!important}
   }
 
   function 답요약() {
-    return ['phone', 'usim', 'people', 'tv', 'pri', 'contract'].map(function (k) { return 이름[k][답[k]]; }).join('·');
+    return ['phone', 'usim', 'people', 'tv', 'pri'].map(function (k) { return 이름[k][답[k]]; }).join('·');
   }
 
   function 묶기(v) {
@@ -747,13 +743,15 @@ html.fd-loading .dhai-fab{display:none!important}
   }
 
   /* 주소에 남은 답(#r=kt.mid.yes.gift.none)이 맞으면 바로 결과를 엽니다 */
-  var 열쇠들 = ['phone', 'usim', 'people', 'tv', 'pri', 'contract'];
+  var 열쇠들 = ['phone', 'usim', 'people', 'tv', 'pri'];
   var 남은답 = /^#r=([a-z.]+)$/.exec(location.hash || '');
   var 열림 = false;
   if (남은답) {
     var 조각 = 남은답[1].split('.');
-    if (조각.length === 5) 조각.splice(1, 0, 'maybe');   /* 12/22 이전 결과 주소(질문 5개)도 열리게 */
-    if (조각.length === 6 && 열쇠들.every(function (k, i) {
+    /* 예전 결과 주소도 열리게 — 12/22 오전 판(휴대폰.인원.tv.우선.약정), 12/22 오후 판(휴대폰.유심.인원.tv.우선.약정) */
+    if (조각.length === 6) 조각.pop();
+    if (조각.length === 5 && /^(small|mid|big)$/.test(조각[1])) { 조각.pop(); 조각.splice(1, 0, 'maybe'); }
+    if (조각.length === 5 && 열쇠들.every(function (k, i) {
       return 질문[i].답.some(function (a) { return a[0] === 조각[i]; });
     })) {
       열쇠들.forEach(function (k, i) { 답[k] = 조각[i]; });
