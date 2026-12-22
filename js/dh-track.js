@@ -199,10 +199,18 @@ function dhKakaoPick(빼기){
   /* 각 화면 글은 줄바꿈(\n)으로 항목을 나눈다. 줄 안의 겹친 빈칸만 줄이고 줄은 살린다 */
   function 더하기(f){ try{ var 글 = typeof f === 'function' ? f() : f; 글 = String(글 || '').replace(/[ \t\r\f\v]+/g, ' ').replace(/ *\n */g, '\n').trim(); if(글 && 조각.indexOf(글) < 0) 조각.push(글); }catch(e){} }
   /* 같은 탭에서 다른 화면에 남겨 둔 것(인터넷 찾기 결과 등)도 받는다 — 지금 화면에 같은 이름이 살아 있으면 그쪽이 우선 */
-  var 모음 = {};
+  var 모음 = {}, 때 = {};
   try{ var 남김 = JSON.parse(sessionStorage.getItem('dh_kk_saved') || '{}') || {}; Object.keys(남김).forEach(function(k){ 모음[k] = 남김[k]; }); }catch(e){}
-  try{ var 지금 = window.DH_KK_PICKS || {}; Object.keys(지금).forEach(function(k){ 모음[k] = 지금[k]; }); }catch(e){}
-  Object.keys(모음).forEach(function(k){ if(!빼기 || 빼기.indexOf(k) < 0) 더하기(모음[k]); });
+  try{ 때 = JSON.parse(sessionStorage.getItem('dh_kk_time') || '{}') || {}; }catch(e){}
+  var 지금이름 = [];
+  try{ var 지금 = window.DH_KK_PICKS || {}; Object.keys(지금).forEach(function(k){ 모음[k] = 지금[k]; 지금이름.push(k); }); }catch(e){}
+  /* 12/22 사장님(손님 평가 7번) — 마지막에 본 품목이 맨 위. 지금 화면에 걸린 것 먼저, 나머지는 남긴 때가 늦은 순 */
+  var 차례 = Object.keys(모음).sort(function(가, 나){
+    var 가지금 = 지금이름.indexOf(가) >= 0, 나지금 = 지금이름.indexOf(나) >= 0;
+    if(가지금 !== 나지금) return 가지금 ? -1 : 1;
+    return (때[나] || 0) - (때[가] || 0);
+  });
+  차례.forEach(function(k){ if(!빼기 || 빼기.indexOf(k) < 0) 더하기(모음[k]); });
   더하기(window.DH_KK_PICK);   /* 12/15 정수기 찾기 시험본이 쓰던 이름도 받는다 */
   /* 너무 길면 줄 단위로 자른다(문장 중간에서 끊기지 않게) */
   var 글 = 조각.join('\n\n');
@@ -212,6 +220,7 @@ function dhKakaoPick(빼기){
 /* 다른 화면으로 옮겨도 실리게 같은 탭 기억에 남겨 두는 도우미(이름, 글 — 빈 글이면 지움) */
 window.dhKakaoKeep = function(이름, 글){
   try{ var 남김 = JSON.parse(sessionStorage.getItem('dh_kk_saved') || '{}') || {}; if(글) 남김[이름] = String(글).slice(0, 1200); else delete 남김[이름]; sessionStorage.setItem('dh_kk_saved', JSON.stringify(남김)); }catch(e){}
+  try{ var 때 = JSON.parse(sessionStorage.getItem('dh_kk_time') || '{}') || {}; if(글) 때[이름] = Date.now(); else delete 때[이름]; sessionStorage.setItem('dh_kk_time', JSON.stringify(때)); }catch(e){}
 };
 /* ★ 12/18 공용 부품 — 찾기·고르기 화면은 결과가 나오면 이것 한 줄만 부르면 카톡 「고른 내용 복사」에 실린다.
    dhKakaoResult(이름, 글, 직접고름)
