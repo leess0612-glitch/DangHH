@@ -8,9 +8,10 @@
 
 - [첫 화면](https://danghh.com/): 인터넷 가입 현금 사은품 안내, 자주 묻는 질문 9개
 - [인터넷 요금표 모아보기](https://danghh.com/plans.html): KT·SK·LG·스카이라이프·헬로비전 요금제 한눈에
-- [KT 인터넷 요금표](https://danghh.com/plans-kt.html)
-- [SK브로드밴드 인터넷 요금표](https://danghh.com/plans-sk.html)
-- [LG U+ 인터넷 요금표](https://danghh.com/plans-lg.html)
+- [KT 인터넷 요금표](https://danghh.com/plans-kt.html): 상품·속도·결합별 월 요금과 현금 사은품 전체 표, 인터넷+핸드폰 유심 번호이동 계산기(유심 지원금은 인터넷과 함께 가입할 때, 상담 때 확정), 자주 묻는 질문
+- [SK브로드밴드 인터넷 요금표](https://danghh.com/plans-sk.html): 상품·속도·결합별 월 요금과 현금 사은품 전체 표, 인터넷+핸드폰 유심 번호이동 계산기(유심 지원금은 인터넷과 함께 가입할 때, 상담 때 확정), 자주 묻는 질문
+- [LG U+ 인터넷 요금표](https://danghh.com/plans-lg.html): 상품·속도·결합별 월 요금과 현금 사은품 전체 표, 인터넷+핸드폰 유심 번호이동 계산기(유심 지원금은 인터넷과 함께 가입할 때, 상담 때 확정), 자주 묻는 질문
+- [유심 요금제](https://danghh.com/usim.html): SKT·KT·LG U+ 휴대폰 요금제를 선택약정 25% 할인가로 비교. 인터넷과 함께 쓰던 휴대폰·번호 그대로 유심만 옮기면 유심 지원금이 더해짐
 - [KT 스카이라이프 요금표](https://danghh.com/plans-sky.html)
 - [LG 헬로비전 요금표](https://danghh.com/plans-hello.html)
 - [KT 셋톱박스 안내](https://danghh.com/settop/genie-a/): 지니 TV 셋톱 5종 비교

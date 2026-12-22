@@ -12,11 +12,47 @@
    ══════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var 차례 = ['인터넷가입', '정수기렌탈', '가전렌탈', '혜택안내', '설치후기', '정보글', '사은품지급명단', '자주묻는질문'];
+  var 차례 = ['인터넷가입', '유심요금제', '정수기렌탈', '가전렌탈', '혜택안내', '설치후기', '정보글', '사은품지급명단', '자주묻는질문'];
 
   function 글(a) { return (a.textContent || '').replace(/\s+/g, '').trim(); }
 
+  /* ══ 메뉴 목록 한 곳 (2026-12-22 사장님 「메뉴가 화면마다 박혀 있어 1만 1천 장을 고쳐야 하면 개선부터」) ══
+     메뉴는 화면마다 글로 박혀 있습니다(컴퓨터 nav + 폰 #mobileMenu). 새 메뉴를 더할 때 1만 장을 고치지 않도록,
+     여기 「더할메뉴」에 한 줄만 적으면 모든 화면이 읽을 때 그 자리에 끼워 넣습니다(이 부품은 거의 모든 화면이 부릅니다).
+     - 뒤: 이 글자 메뉴 바로 뒤에 넣습니다. 그 화면 메뉴 하나를 복제해 쓰므로 모양·누름 동작(메뉴 닫기)이 그대로입니다.
+     - 주소는 / 로 시작(화면 깊이와 상관없이 같은 곳으로 갑니다).
+     - 이미 같은 글자 메뉴가 있으면 넣지 않습니다(화면에 직접 적어 둔 경우).
+     ⚠ 판 번호(?v=)는 안 올려도 됩니다 — 이 사이트는 파일을 10분만 기억(max-age=600)하므로 10분 안에 모두 새 것을 받습니다. */
+  var 더할메뉴 = [
+    { 글: '유심요금제', 주소: '/usim.html', 뒤: '인터넷가입', 이화면: /\/usim(-plan)?\.html$/ }
+  ];
+  function 메뉴채우기() {
+    [].forEach.call(document.querySelectorAll('header nav, #mobileMenu'), function (상자) {
+      더할메뉴.forEach(function (m) {
+        var 모두 = [].slice.call(상자.querySelectorAll('a'));
+        if (모두.some(function (a) { return 글(a) === m.글; })) return;
+        var 앞 = 모두.filter(function (a) { return 글(a) === m.뒤; })[0];
+        if (!앞) return;
+        var 새 = 앞.cloneNode(false);
+        새.textContent = m.글;
+        새.setAttribute('href', m.주소);
+        새.removeAttribute('aria-current');
+        새.classList.remove('on', 'active');
+        새.removeAttribute('data-coway-door');
+        새.style.display = '';
+        if (m.이화면.test(location.pathname)) {
+          새.classList.add('on'); 새.setAttribute('aria-current', 'page');
+          if (앞.classList.contains('on')) 앞.classList.remove('on');
+        }
+        앞.parentNode.insertBefore(새, 앞.nextSibling);
+        /* 줄바꿈·띄어쓰기 글자도 앞 메뉴와 똑같이 둡니다(메뉴 사이 간격이 글자 간격으로 정해지는 화면이 있음) */
+        if (앞.previousSibling && 앞.previousSibling.nodeType === 3) 앞.parentNode.insertBefore(document.createTextNode(앞.previousSibling.nodeValue), 새);
+      });
+    });
+  }
+
   function 만들기() {
+    메뉴채우기();
     if (document.getElementById('상단메뉴줄')) return;
     var 메뉴 = document.querySelector('#mobileMenu');
     var 머리 = document.querySelector('header');

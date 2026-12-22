@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script>/* 2026-09-22 — 프로그램이 자동으로 조종하는 브라우저(사이트 확인용)의 방문·신청은 구글·메타·네이버 통계에 넣지 않습니다. 손님 브라우저는 그대로 셉니다. */
+if(navigator.webdriver===true){window.DH_BOT=true;window['ga-disable-G-NBGKQ2Y301']=true;window.fbq=window._fbq=function(){};}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NBGKQ2Y301"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NBGKQ2Y301');
+</script>
+
+<!-- Meta Pixel Code (공용 부품 js/dh-meta.js) -->
+<script src="js/dh-meta.js?v=2"></script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4048280455303580&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- ===== 당현함 통합 전환추적 v1 (다섯 페이지 공통: index·internet·rental·gift·plans / 수정 시 5개 파일 모두 동일하게) ===== -->
+<script>/* 이 화면을 통계에서 부를 이름 */
+var DH_PAGE = 'danghh-usim-plan';</script>
+<script src="js/dh-track.js?v=2"></script>
+<script src="js/dh-inflow.js?v=72"></script>
+<script src="js/dh-nocash.js?v=69"></script>
+<script src="js/dh-topnav.js?v=9"></script>
+<script src="js/dh-find.js?v=16"></script>
+<script src="js/dh-usim-data.js?v=3"></script>
+<script src="js/dh-footer.js?v=14"></script>
+<script src="js/dh-terms.js?v=65"></script>
+<!-- 신청창(팝업) 공용 부품 — 이 줄 덕분에 이 페이지에서도 신청칸이 그 자리에서 뜬다 (2026-09-02) -->
+<script src="js/dh-apply.js?v=73"></script>
+<script>
+/* 부품 파일을 못 받아 왔더라도 신청 접수는 막히지 않게 한다 (유입 칸만 비게 된다) */
+if (typeof dhInflow !== 'function') { window.dhInflow = function () { return {}; }; }
+</script>
+<!-- ===== 전환추적 끝 ===== -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>유심 요금제 상세 | 당현함</title>
+<meta name="description" content="통신사 공식 안내 기준 유심 요금제 상세 — 데이터·공유·통화·혜택·유의사항과 선택약정 25% 할인가.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="css/dh-frame.css?v=4">
+<link rel="stylesheet" href="css/dh-shell.css?v=6">
+<link rel="stylesheet" href="css/dh-plans.css?v=23">
+<link rel="stylesheet" href="css/dh-pick.css?v=60">
+</head>
+<body>
+<!-- 당현함 로고 원본 정의 (2026-08-28). 아래에서 <use> 로 불러 쓴다.
+     테두리 x 25.6~272 / y 68~230.4 — 원본 logo.png 를 실측한 값 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="dh-logo"><path d="M42 68H268.4v29.4H65.4v103.2H272v29.8H25.6V84.4A16.4 16.4 0 0 1 42 68Z"/><g><rect x="124.17" y="118.6" width="18.47" height="8.4"/><rect x="96" y="127" width="74.84" height="12"/><path fill-rule="evenodd" d="M168.88 157.4C168.88 169.33 160.31 173.1 133.18 173.1C106.05 173.1 97.48 169.33 97.48 157.4C97.48 145.47 106.05 141.7 133.18 141.7C160.31 141.7 168.88 145.47 168.88 157.4ZM150.63 157.41C150.63 159.98 145.83 160.96 133.18 160.96C120.53 160.96 115.73 159.98 115.73 157.41C115.73 154.84 120.53 153.86 133.18 153.86C145.83 153.86 150.63 154.84 150.63 157.41Z"/></g><g transform="translate(93 0)"><rect x="124.17" y="118.6" width="18.47" height="8.4"/><rect x="96" y="127" width="74.84" height="12"/><path fill-rule="evenodd" d="M168.88 157.4C168.88 169.33 160.31 173.1 133.18 173.1C106.05 173.1 97.48 169.33 97.48 157.4C97.48 145.47 106.05 141.7 133.18 141.7C160.31 141.7 168.88 145.47 168.88 157.4ZM150.63 157.41C150.63 159.98 145.83 160.96 133.18 160.96C120.53 160.96 115.73 159.98 115.73 157.41C115.73 154.84 120.53 153.86 133.18 153.86C145.83 153.86 150.63 154.84 150.63 157.41Z"/></g></g><path id="dh-ico-phone" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/><path id="dh-ico-kakao" d="M12 3C6.477 3 2 6.477 2 10.5c0 2.667 1.556 5.011 3.9 6.4L5 21l4.1-2.7c.94.2 1.91.3 2.9.3 5.523 0 10-3.477 10-7.5S17.523 3 12 3z"/></defs></svg>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo"><svg class="logo-mark" width="46" height="30" viewBox="25.6 68 246.4 162.4" aria-hidden="true"><use href="#dh-logo" fill="currentColor"/></svg><span>당<span>현</span>함</span></a>
+    <nav>
+      <a href="index.html#compare">혜택안내</a>
+      <a href="plans.html">인터넷가입</a>
+      <a href="water/">정수기렌탈</a>
+      <a href="appliance/">가전렌탈</a>
+      <a href="reviews/">설치후기</a>
+      <a href="guide/">정보글</a>
+      <a href="gift.html">사은품지급명단</a>
+      <a href="index.html#faq">자주묻는질문</a>
+    </nav>
+    <!-- 전화·카톡 단추 묶음. 카톡은 화면 아래를 따라다니던 것을 여기로 옮겼다 (2026-08-25) -->
+    <div class="header-cta">
+      <a href="tel:1600-4670" class="header-phone">
+        <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        1600-4670
+      </a>
+      <a href="https://pf.kakao.com/_yxgTAs" class="header-kakao" title="카카오 상담">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.667 1.556 5.011 3.9 6.4L5 21l4.1-2.7c.94.2 1.91.3 2.9.3 5.523 0 10-3.477 10-7.5S17.523 3 12 3z"/></svg>
+        <span class="kakao-label">카카오 상담</span>
+      </a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#compare">혜택안내</a>
+  <a href="plans.html">인터넷가입</a>
+      <a href="water/">정수기렌탈</a>
+      <a href="appliance/">가전렌탈</a>
+  <a href="reviews/">설치후기</a>
+      <a href="guide/">정보글</a>
+  <a href="gift.html">사은품지급명단</a>
+  <a href="index.html#faq">자주묻는질문</a>
+  <a href="javascript:void(0)" onclick="closeMobileMenu(); 신청창열기();" style="color:var(--primary);font-weight:700;">무료상담</a>
+</div>
+<style>
+/* ═════ 유심 요금제 상세 (2026-11-20 시험본) ═════
+   색은 사이트 이름표(--c-*, --kt·--sk·--lg)만. 글자 13·14·15·16 + 제목 20·24 / 모서리 8·12·알약 */
+.up{background:var(--dh-gray-100,#F5F6F8);padding:84px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.up-wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.up-crumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--c-sub,#465368);padding:4px 2px}
+.up-crumb a{color:inherit;text-decoration:none;font-weight:600}
+.up-crumb a:hover{text-decoration:underline}
+.up-card{background:#fff;border:1px solid var(--c-line,#EEEFF3);border-radius:12px;padding:24px 20px;display:flex;flex-direction:column;gap:16px}
+.up-card h2{font-size:18px;font-weight:800;letter-spacing:-.3px;color:var(--c-title,#0F172A);margin:0}
+.up-card h2 small{font-size:13px;font-weight:600;color:var(--c-sub,#465368);margin-left:6px;letter-spacing:0}
+
+/* 요약 */
+.up-co{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--c-sub,#465368)}
+.up-co i{width:10px;height:10px;border-radius:999px;background:var(--up-co,#1257C9)}
+.up-title{display:flex;flex-direction:column;gap:8px}
+.up-title h1{font-size:24px;font-weight:800;letter-spacing:-.5px;line-height:1.3;color:var(--c-title,#0F172A);margin:0;word-break:keep-all}
+.up-tag{align-self:flex-start;font-size:13px;font-weight:700;color:var(--c-highlight-text,#B84900);background:var(--c-highlight-bg,#FFF3EB);border-radius:999px;padding:3px 10px}
+.up-stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--c-line,#EEEFF3);border-radius:12px;overflow:hidden}
+.up-stat{padding:14px 10px;display:flex;flex-direction:column;gap:4px;text-align:center;min-width:0}
+.up-stat + .up-stat{border-left:1px solid var(--c-line,#EEEFF3)}
+.up-stat span{font-size:13px;font-weight:600;color:var(--c-sub,#465368)}
+.up-stat b{font-size:16px;font-weight:800;color:var(--c-title,#0F172A);word-break:keep-all;font-variant-numeric:tabular-nums}
+.up-pay{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;background:var(--c-strong-bg,#EFF6FF);border-radius:12px;padding:16px}
+.up-pay div{display:flex;flex-direction:column;gap:2px}
+.up-pay s{font-size:14px;color:var(--c-sub,#465368);font-variant-numeric:tabular-nums}
+.up-pay em{font-style:normal;font-size:13px;font-weight:600;color:var(--c-strong,#1257C9)}
+.up-pay b{font-size:28px;font-weight:800;letter-spacing:-.5px;color:var(--c-strong,#1257C9);font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
+.up-pay b small{font-size:16px;font-weight:700;color:var(--c-title,#0F172A);margin-right:3px}
+.up-acts{display:flex;flex-direction:column;gap:8px}
+.up-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:12px;border:1px solid transparent;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none}
+.up-btn.main{background:var(--c-strong,#1257C9);color:#fff}
+.up-btn.main:hover{background:var(--c-strong-press,#0E45A0)}
+.up-btn.sub{background:#fff;color:var(--c-strong,#1257C9);border-color:var(--c-strong,#1257C9)}
+.up-note{font-size:13px;line-height:1.6;color:var(--c-sub,#465368);margin:0;word-break:keep-all}
+
+/* 혜택 고르기 */
+.up-opts{display:flex;flex-direction:column;gap:8px}
+.up-opt{display:flex;gap:12px;align-items:flex-start;width:100%;padding:14px 16px;border:1px solid var(--c-line,#EEEFF3);border-radius:12px;background:#fff;font-family:inherit;text-align:left;cursor:pointer}
+.up-opt::before{content:"";flex:none;width:20px;height:20px;margin-top:1px;border-radius:999px;border:2px solid var(--c-line,#EEEFF3);box-sizing:border-box}
+.up-opt[aria-checked="true"]{border-color:var(--c-strong,#1257C9);background:var(--c-strong-bg,#EFF6FF)}
+.up-opt[aria-checked="true"]::before{border:6px solid var(--c-strong,#1257C9);background:#fff}
+.up-opt b{display:block;font-size:15px;font-weight:700;color:var(--c-title,#0F172A)}
+.up-opt span{display:block;font-size:14px;line-height:1.55;color:var(--c-sub,#465368);margin-top:2px;word-break:keep-all}
+@media (hover:hover){.up-opt:hover{border-color:var(--c-strong,#1257C9)}}
+
+/* 표 */
+.up-table{display:flex;flex-direction:column;border-top:1px solid var(--c-line,#EEEFF3)}
+.up-row{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--c-line,#EEEFF3)}
+.up-row dt{font-size:14px;font-weight:700;color:var(--c-sub,#465368)}
+.up-row dd{margin:0;font-size:15px;line-height:1.55;color:var(--c-body,#0F172A);word-break:keep-all}
+.up-row dd small{display:block;font-size:13px;color:var(--c-sub,#465368);margin-top:4px}
+.up-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.up-list li{display:flex;flex-direction:column;gap:2px;padding-left:16px;position:relative}
+.up-list li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:999px;background:var(--c-strong,#1257C9)}
+.up-list b{font-size:15px;font-weight:700;color:var(--c-title,#0F172A);word-break:keep-all}
+.up-list span{font-size:14px;line-height:1.55;color:var(--c-sub,#465368);word-break:keep-all}
+.up-warn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.up-warn li{position:relative;padding-left:16px;font-size:14px;line-height:1.6;color:var(--c-body,#0F172A);word-break:keep-all}
+.up-warn li::before{content:"";position:absolute;left:2px;top:9px;width:5px;height:5px;border-radius:999px;background:var(--c-highlight,#F26100)}
+.up-more{border:0;background:none;padding:4px 0;font-family:inherit;font-size:14px;font-weight:700;color:var(--c-strong,#1257C9);cursor:pointer;align-self:flex-start}
+
+/* 진행 */
+.up-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:st}
+.up-steps li{position:relative;padding-left:40px;counter-increment:st}
+.up-steps li::before{content:counter(st);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:999px;background:var(--c-strong,#1257C9);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.up-steps b{display:block;font-size:15px;font-weight:700;color:var(--c-title,#0F172A);padding-top:3px}
+.up-steps span{display:block;font-size:14px;line-height:1.55;color:var(--c-sub,#465368);margin-top:2px;word-break:keep-all}
+
+/* 비슷한 요금제 */
+.up-near{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.up-nc{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid var(--c-line,#EEEFF3);border-radius:12px;text-decoration:none;min-width:0}
+.up-nc span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--c-sub,#465368)}
+.up-nc span i{width:8px;height:8px;border-radius:999px;background:var(--up-co)}
+.up-nc b{font-size:15px;font-weight:800;color:var(--c-title,#0F172A);word-break:keep-all}
+.up-nc em{font-style:normal;font-size:13px;color:var(--c-sub,#465368)}
+.up-nc strong{font-size:16px;font-weight:800;color:var(--c-strong,#1257C9);font-variant-numeric:tabular-nums}
+@media (hover:hover){.up-nc:hover{border-color:var(--c-strong,#1257C9)}}
+.up-join{background:var(--c-strong,#1257C9);border:0}
+.up-join h2{color:#fff}
+.up-join p{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.9);word-break:keep-all}
+.up-join .up-btn.main{background:#fff;color:var(--c-strong,#1257C9)}
+.up-join .up-btn.sub{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.up-src{font-size:13px;line-height:1.6;color:var(--c-sub,#465368);text-align:center;margin:4px 0 0;word-break:keep-all}
+.up-miss{text-align:center;padding:40px 20px}
+.up-btn:focus-visible,.up-opt:focus-visible,.up-nc:focus-visible,.up-more:focus-visible{outline:3px solid var(--c-strong,#1257C9);outline-offset:2px}
+.up-join .up-btn:focus-visible{outline-color:#fff}
+@media (max-width:380px){.up-title h1{font-size:20px}.up-pay b{font-size:24px}.up-stat b{font-size:15px}.up-row{grid-template-columns:88px 1fr}}
+@media (min-width:768px){.up-card{padding:28px}.up-acts{flex-direction:row}.up-acts .up-btn{flex:1}.up-near{grid-template-columns:repeat(4,1fr)}}
+</style>
+
+<main class="up" id="usimPlan">
+  <div class="up-wrap" id="upWrap">
+    <div class="up-card up-miss"><p class="up-note">요금제 정보를 불러오는 중입니다…</p></div>
+  </div>
+</main>
+
+<script>
+/* ═════ 유심 요금제 상세 — 주소 ?p=요금제번호 로 한 장을 그립니다. 자료는 window.DH_유심 하나만 봅니다 ═════ */
+(function () {
+  'use strict';
+  var 자료 = window.DH_유심, 판 = document.getElementById('upWrap');
+  if (!자료 || !판) return;
+  var 목록주소 = 'usim.html';
+  var 상세주소 = 'usim-plan.html';
+  var 색 = { SKT: 'var(--sk,#E7630F)', KT: 'var(--kt,#e60012)', 'LG유플러스': 'var(--lg,#DE0087)' };
+  var 짧은 = { SKT: 'SKT', KT: 'KT', 'LG유플러스': 'LG U+' };
+  var 해시 = { SKT: '#sk', KT: '#kt', 'LG유플러스': '#lg' };
+  var 회사 = { SKT: 'SK텔레콤', KT: 'KT', 'LG유플러스': 'LG유플러스' };
+
+  function 돈(n) { return Number(n).toLocaleString('ko-KR'); }
+  function 막(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  /* 공홈에 없던 칸(미확인·「-」·표기 없음·기본 제공 없음)은 손님께 보이지 않습니다 */
+  function 있음(s) { return s && !/^미확인|^-$|^해당 없음|없음\(공홈|표기 없음|표시 없음|제공 없음|「-」/.test(String(s)); }
+  function 배열(v) { return Array.isArray(v) ? v : (v ? [v] : []); }
+  function 대상이름(p) { return { 청년: '만 19~34세', 청소년: '만 13~18세', 시니어: '만 65세 이상' }[p.대상] || ''; }
+
+  var 모두 = [];
+  Object.keys(자료.통신사).forEach(function (c) { 자료.통신사[c].forEach(function (p) { p.co = c; 모두.push(p); }); });
+  var 번호 = new URLSearchParams(location.search).get('p');
+  var p = 모두.filter(function (x) { return x.id === 번호; })[0];
+  if (!p) {
+    판.innerHTML = '<div class="up-card up-miss"><h2>요금제를 찾을 수 없습니다</h2><p class="up-note">주소가 바뀌었거나 판매가 끝난 요금제일 수 있습니다.</p><a class="up-btn main" href="' + 목록주소 + '">유심 요금제 전체 보기</a></div>';
+    return;
+  }
+  var d = p.상세 || {};
+  var 데 = d.데이터 || {};
+  document.title = 짧은[p.co] + ' ' + p.이름 + (p.덤 ? '(' + p.대상 + p.덤 + ')' : '') + ' 유심 요금제 | 당현함';
+
+  /* ── 요약 ── */
+  var 데이터큰 = p.데이터 === '무제한' ? '무제한' : p.데이터;
+  var 공유 = 있음(데.테더링공유) ? 데.테더링공유 : '';
+  var 통화 = /무제한|기본/.test(d.음성 || p.음성 || '무제한') ? '무제한' : '기본 제공';
+  var 요약 =
+    '<nav class="up-crumb" aria-label="현재 위치"><a href="' + 목록주소 + '">유심 요금제</a><span aria-hidden="true">›</span><a href="' + 목록주소 + 해시[p.co] + '">' + 짧은[p.co] + '</a></nav>' +
+    '<section class="up-card" style="--up-co:' + 색[p.co] + '">' +
+      '<div class="up-title"><span class="up-co"><i aria-hidden="true"></i>' + 회사[p.co] + ' · 유심 요금제</span>' +
+        '<h1>' + 막(p.이름) + (p.덤 ? ' <span style="white-space:nowrap">(' + 막(p.대상 + ' ' + p.덤) + ')</span>' : '') + '</h1>' +
+        (대상이름(p) ? '<span class="up-tag">' + 대상이름(p) + ' 전용</span>' : '') + '</div>' +
+      '<div class="up-stats">' +
+        '<div class="up-stat"><span>데이터</span><b>' + 막(데이터큰) + '</b></div>' +
+        '<div class="up-stat"><span>공유·테더링</span><b>' + 막(/제공량 내|안에서/.test(공유) ? '기본량 안' : ((/\d+(\.\d+)?\s*GB/.exec(공유 || '') || [])[0] || '기본량 안')) + '</b></div>' +
+        '<div class="up-stat"><span>통화·문자</span><b>' + 통화 + '</b></div>' +
+      '</div>' +
+      '<div class="up-pay"><div><s>정가 월 ' + 돈(p.정가) + '원</s><em>선택약정 25% 할인 적용</em></div><b><small>월</small>' + 돈(p.할인가) + '원</b></div>' +
+      '<div class="up-acts"><button type="button" class="up-btn main" data-go>이 요금제로 상담 신청</button><a class="up-btn sub" href="tel:1600-4670">전화 상담 1600-4670</a></div>' +
+      '<p class="up-note">약정은 1년·2년 중 고르실 수 있고 매달 할인율(25%)은 같습니다. 중간 해지 때 위약금만 다릅니다.</p>' +
+    '</section>';
+
+  /* ── 혜택 고르기 ── */
+  /* 고르는 혜택 — 「[프리미엄플러스 택1] 넷플릭스」처럼 묶음 이름이 붙으면 묶음마다 하나씩 고릅니다.
+     이름이 묶음 이름뿐인 줄(예: 「[데일리플러스 택1]」)은 고르는 칸이 아니라 안내 줄로 보입니다. */
+  var 묶음들 = [], 묶음표 = {};
+  배열(d.선택혜택).forEach(function (x) {
+    if (!x || !x.이름) return;
+    var m = /^\[(.+?)\]\s*(.*)$/.exec(x.이름), 묶 = m ? m[1].replace(/\s*택\s*1$/, '') : '혜택', 이 = m ? m[2] : x.이름;
+    if (!묶음표[묶]) { 묶음표[묶] = { 이름: 묶, 칸: [], 안내: [] }; 묶음들.push(묶음표[묶]); }
+    if (이) 묶음표[묶].칸.push({ 이름: 이, 내용: x.내용 }); else 묶음표[묶].안내.push(x.내용);
+  });
+  var 고른혜택 = {};
+  묶음들.forEach(function (g) { if (g.칸.length) 고른혜택[g.이름] = g.칸[0].이름; });
+  var 혜택칸 = 묶음들.length ? '<section class="up-card"><h2>혜택 고르기</h2>' + 묶음들.map(function (g, gi) {
+    var 제목 = (묶음들.length > 1 ? g.이름 + ' ' : '') + '1개 고르기' + (g.칸.length > 1 ? '<small>' + g.칸.length + '가지 중</small>' : '');
+    return (묶음들.length > 1 ? '<h2 style="font-size:16px">' + 제목 + '</h2>' : '<p class="up-note" style="margin-top:-8px">' + g.칸.length + '가지 중 1개를 고릅니다.</p>') +
+      (g.칸.length ? '<div class="up-opts" role="radiogroup" aria-label="' + 막(g.이름) + ' 고르기">' + g.칸.map(function (x, i) {
+        return '<button type="button" class="up-opt" role="radio" aria-checked="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-g="' + gi + '" data-perk="' + 막(x.이름) + '"><span style="margin:0"><b>' + 막(x.이름) + '</b><span>' + 막(x.내용) + '</span></span></button>';
+      }).join('') + '</div>' : '') +
+      g.안내.map(function (s) { return '<p class="up-note" style="font-size:14px;color:var(--c-body,#0F172A)">' + 막(s) + '</p>'; }).join('');
+  }).join('') + '<p class="up-note">혜택만 다르고 요금·데이터는 같습니다. 고르신 혜택은 상담 신청에 함께 적어 드립니다.</p></section>' : '';
+  function 혜택글() { return Object.keys(고른혜택).map(function (k) { return 고른혜택[k]; }).join('+'); }
+
+  /* ── 기본 제공 ── */
+  function 줄(이름, 값, 작은) { return 있음(값) ? '<div class="up-row"><dt>' + 이름 + '</dt><dd>' + 막(값) + (작은 ? '<small>' + 막(작은) + '</small>' : '') + '</dd></div>' : ''; }
+  var 기본 = '<section class="up-card"><h2>기본 제공</h2><dl class="up-table" style="margin:0">' +
+    줄('데이터', 데.기본 || p.데이터, 데.설명) +
+    줄('다 쓴 뒤', 데.소진후속도 || (p.속도 ? p.속도 + '로 계속' : '')) +
+    줄('공유·테더링', 데.테더링공유) +
+    줄('음성통화', d.음성) + 줄('문자', d.문자) + 줄('영상·부가통화', d.부가영상통화) +
+    줄('멤버십', d.멤버십) + 줄('망', d.망 || p.망) +
+  '</dl></section>';
+
+  function 목록칸(제목, 배열값) {
+    var 줄들 = 배열(배열값).filter(function (x) { return x && (x.이름 || x.대상) && 있음(x.내용); });
+    if (!줄들.length) return '';
+    return '<section class="up-card"><h2>' + 제목 + '</h2><ul class="up-list">' + 줄들.map(function (x) {
+      return '<li><b>' + 막(x.이름 || x.대상) + '</b><span>' + 막(x.내용) + '</span></li>';
+    }).join('') + '</ul></section>';
+  }
+  var 혜택들 = 목록칸('함께 주는 혜택', d.기본혜택) + 목록칸('나이별 덤 혜택', d.나이별덤) + 목록칸('할인', d.할인);
+
+  var 조건 = 배열(d.가입조건).filter(있음);
+  var 조건칸 = 조건.length ? '<section class="up-card"><h2>가입 조건</h2><ul class="up-warn">' + 조건.map(function (s) { return '<li>' + 막(s) + '</li>'; }).join('') + '</ul></section>' : '';
+
+  /* ── 진행 ── */
+  var 진행 = '<section class="up-card"><h2>유심 이동은 이렇게 진행돼요</h2><ol class="up-steps">' +
+    '<li><b>약정 기간 고르기</b><span>1년·2년 할인율은 같습니다. 중간에 바꿀 계획이 있으면 1년을 고르고 해마다 연장하시는 편이 낫습니다.</span></li>' +
+    '<li><b>요금제 확정</b><span>달 중간에 요금제를 바꾸면 그 달은 날짜만큼 나눠 계산되어, 나눠진 양을 넘기면 추가 요금이 나올 수 있습니다.</span></li>' +
+    '<li><b>미리 개통 또는 받고 나서 개통</b><span>미리 개통한 유심은 받아서 끼우고 전원만 껐다 켜면 됩니다(받기 전까지 지금 휴대폰은 데이터만 됨). 받고 나서 개통은 연락 주시면 그때 개통해 드립니다.</span></li>' +
+  '</ol></section>';
+
+  var 공통주의 = ['지금 통신사의 위약금은 고객님이 따로 내셔야 하고, 남은 휴대폰 할부금은 그대로 이어서 냅니다.',
+    '지금 통신사에 밀린 요금이 있으면 이동이 막힐 수 있습니다.',
+    '약정 기간 안에 다른 통신사로 옮기면 그동안 받은 할인 금액을 돌려내야 합니다.',
+    '가족 결합은 개통 뒤 고객님이 114로 직접 신청해 주셔야 합니다.'];
+  var 주의 = 배열(d.유의사항).filter(있음);
+  var 주의칸 = '<section class="up-card"><h2>꼭 확인하세요</h2><ul class="up-warn" id="upWarn">' +
+    주의.concat(공통주의).map(function (s, i) { return '<li' + (i >= 6 ? ' hidden' : '') + '>' + 막(s) + '</li>'; }).join('') + '</ul>' +
+    (주의.length + 공통주의.length > 6 ? '<button type="button" class="up-more" id="upMore">' + (주의.length + 공통주의.length - 6) + '개 더 보기</button>' : '') + '</section>';
+
+  /* ── 비슷한 요금제: 같은 통신사 바로 위·아래 + 다른 통신사에서 할인가가 가장 가까운 것 ── */
+  var 같은 = 자료.통신사[p.co].filter(function (x) { return x.대상 === p.대상; });
+  var 자리 = 같은.indexOf(p);
+  var 곁 = [같은[자리 - 1], 같은[자리 + 1]].filter(Boolean);
+  ['SKT', 'KT', 'LG유플러스'].forEach(function (c) {
+    if (c === p.co) return;
+    var 가장 = null;
+    자료.통신사[c].forEach(function (x) { if (x.대상 !== '일반') return; if (!가장 || Math.abs(x.할인가 - p.할인가) < Math.abs(가장.할인가 - p.할인가)) 가장 = x; });
+    if (가장) 곁.push(가장);
+  });
+  var 비슷 = '<section class="up-card"><h2>함께 비교해 보세요</h2><div class="up-near">' + 곁.map(function (x) {
+    return '<a class="up-nc" style="--up-co:' + 색[x.co] + '" href="' + 상세주소 + '?p=' + encodeURIComponent(x.id) + '"><span><i aria-hidden="true"></i>' + 짧은[x.co] + '</span><b>' + 막(x.이름) + '</b><em>데이터 ' + 막(x.데이터) + '</em><strong>월 ' + 돈(x.할인가) + '원</strong></a>';
+  }).join('') + '</div></section>';
+
+  var 결합 = '<section class="up-card up-join"><h2>인터넷과 함께 하면 더 아낍니다</h2><p>휴대폰과 집 인터넷을 ' + 짧은[p.co] + '로 묶으면 결합 할인을 받을 수 있습니다. 함께 신청하시면 한 번에 안내해 드립니다.</p>' +
+    '<div class="up-acts"><button type="button" class="up-btn main" data-go>이 요금제로 상담 신청</button><a class="up-btn sub" href="plans.html">인터넷 요금표 보기</a></div></section>';
+
+  var 출처 = '<p class="up-src">' + 회사[p.co] + ' 공식 홈페이지 요금제 안내 기준(' + 자료.기준일 + ' 확인). 요금은 부가세 포함이며, 통신사 사정으로 바뀔 수 있습니다.</p>';
+
+  판.innerHTML = 요약 + 혜택칸 + 기본 + 혜택들 + 조건칸 + 진행 + 주의칸 + 비슷 + 결합 + 출처;
+
+  /* ── 동작 ── */
+  판.addEventListener('click', function (e) {
+    var o = e.target.closest('.up-opt');
+    if (o) {
+      판.querySelectorAll('.up-opt[data-g="' + o.dataset.g + '"]').forEach(function (b) { b.setAttribute('aria-checked', b === o); b.tabIndex = b === o ? 0 : -1; });
+      고른혜택[묶음들[Number(o.dataset.g)].이름] = o.dataset.perk; return;
+    }
+    if (e.target.closest('#upMore')) {
+      판.querySelectorAll('#upWarn li[hidden]').forEach(function (li) { li.hidden = false; });
+      e.target.closest('#upMore').remove(); return;
+    }
+    if (e.target.closest('[data-go]')) 신청();
+  });
+  판.addEventListener('keydown', function (e) {
+    var o = e.target.closest('.up-opt'); if (!o) return;
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    var 다 = Array.prototype.slice.call(판.querySelectorAll('.up-opt[data-g="' + o.dataset.g + '"]')), i = 다.indexOf(o);
+    var n = 다[(i + (e.key === 'ArrowDown' ? 1 : 다.length - 1)) % 다.length]; n.focus(); n.click();
+  });
+  function 신청() {
+    if (!window.DH_BOT && typeof window.gtag === 'function') window.gtag('event', 'usim_apply', { plan: p.이름, from: 'detail' });
+    if (typeof window.고른제품담기 === 'function') {
+      window.고른제품담기([{
+        브랜드: 짧은[p.co] + ' 유심',
+        이름: p.이름 + (p.덤 ? '(' + p.대상 + p.덤 + ')' : ''),
+        조건: (혜택글() ? '혜택 ' + 혜택글() + ' · ' : '') + '데이터 ' + p.데이터 + ' · 선택약정 25%',
+        값: { 프모: p.할인가 }
+      }]);
+    }
+    if (typeof window.신청창열기 === 'function') {
+      window.신청창열기();
+      setTimeout(function () { var c = document.getElementById('usimCheck'); if (c) c.checked = true; }, 0);
+    } else location.href = 'tel:1600-4670';
+  }
+})();
+</script>
+
+<footer data-dh-footer><!--구움 2026-10-26 당현함굽기/굽기.py--><div class="footer-inner"><div class="footer-top"><div class="footer-logo"><svg class="footer-mark" width="21" height="14" viewBox="25.6 68 246.4 162.4" aria-hidden="true"><use href="#dh-logo" fill="currentColor"></use></svg><span>당현함</span></div><div class="footer-links"><a href="javascript:void(0)" onclick="openPrivacy()">개인정보처리방침</a><a href="javascript:void(0)" onclick="openTerms()">서비스이용약관</a><a href="tel:1600-4670">1600-4670</a></div></div><div class="footer-info"><strong>유진텔레콤</strong> | 대표: 조성현 | 사업자등록번호: 291-40-00301<br>주소: 경상남도 함안군 산인면 송산로 122, 2층 201호(은혜벌) | 대표번호: 1600-4670</div><div class="footer-disclaimer">당현함은 KT, SKT, LG U+ 공식 파트너로서 인터넷 가입 및 가전렌탈 서비스를 제공합니다.<br>제시된 요금 및 혜택은 약정 조건에 따라 변경될 수 있으며, 정확한 내용은 상담을 통해 안내드립니다.<br>코웨이는 사은품 등 별도 혜택으로 제공됩니다.<br>© 2026 당현함. All rights reserved.</div></div><!--/구움--></footer>
+
+<!-- 넓은 화면(1600 이상) 상담 패널 — 2026-08-28 -->
+<div class="consult-panel" id="consultPanel">
+  <a href="tel:1600-4670" class="cs-btn cs-phone">
+    <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><use href="#dh-ico-phone"/></svg>
+    1600-4670
+  </a>
+  <a href="https://pf.kakao.com/_yxgTAs" class="cs-btn cs-kakao">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><use href="#dh-ico-kakao"/></svg>
+    카톡 상담
+  </a>
+  <!-- 영업시간. 시간 밖이면 아래 안내로 바뀐다 -->
+  <p class="consult-hours" id="consultHours">평일 9:00–18:00 · 토 10:00–14:00</p>
+  <p class="consult-note" id="consultNote" style="display:none"></p>
+</div>
+
+<div class="floating-btns">
+  <a href="tel:1600-4670" class="float-btn float-phone" title="전화 상담">
+    <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+  </a>
+  <a href="https://pf.kakao.com/_yxgTAs" class="float-btn float-kakao" title="카카오 상담">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.477 3 2 6.477 2 10.5c0 2.667 1.556 5.011 3.9 6.4L5 21l4.1-2.7c.94.2 1.91.3 2.9.3 5.523 0 10-3.477 10-7.5S17.523 3 12 3z"/></svg>
+  </a>
+</div>
+
+<script>
+/* 휴대폰 메뉴: 메뉴 밖을 누르면 닫히게 — index.html과 같은 동작 (2026-08-21) */
+document.addEventListener('click', function (e) {
+  if (e.target.closest('header') || e.target.closest('.mobile-menu')) return;
+  /* 공용 부품(js/dh-apply.js)이 있으면 그쪽으로 닫는다 — 뒤로가기 기록까지 정리해 준다 */
+  if (typeof closeMobileMenu === 'function') closeMobileMenu();
+  else document.getElementById('mobileMenu').classList.remove('open');
+});
+</script>
+<script>
+/* 아래 따라오는 카드를 잠깐 뒤에 부드럽게 띄운다 (gift.html 과 같은 방식).
+   이 페이지에는 신청폼이 없어 감출 조건이 없으므로 한 번 뜨면 계속 머문다. */
+(function () {
+  var 카드 = document.getElementById('deskCtaBar');
+  if (!카드) return;
+  var 띄우기 = function () { setTimeout(function () { 카드.classList.add('visible'); }, 260); };
+  if (document.readyState === 'complete') 띄우기();
+  else window.addEventListener('load', 띄우기);
+})();
+</script>
+<script>
+/* ═════ 상담 상자 — 영업시간 안내 (2026-08-28) ═════
+   평일(월~금) 9:00–18:00 · 토요일 10:00–14:00 · 일요일 쉼
+   시간 밖이면 '다음에 여는 때'를 스스로 셈해서 알려 준다.
+   밤에 눌렀다가 답이 없어 실망하는 일을 막으려는 것이다.
+   공휴일·직접 쉬는 날은 data/휴무일.json 을 읽어 가린다 (2026-08-28 추가).
+   그 파일은 이 컴퓨터에서 만들어 올린 '날짜 목록'뿐이라 인증키가 들어 있지 않다. */
+(function 상담시간() {
+  var 시간줄 = document.getElementById('consultHours');
+  var 안내 = document.getElementById('consultNote');
+  if (!시간줄 || !안내) return;
+
+  /* 요일별 여는 시각·닫는 시각 (0=일요일). null 이면 그날은 쉰다 */
+  var 표 = [null, [9,18], [9,18], [9,18], [9,18], [9,18], [10,14]];
+  var 요일이름 = ['일','월','화','수','목','금','토'];
+
+  /* ── 쉬는 날 목록 (data/휴무일.json) ──
+     이 컴퓨터에서 만들어 올린 '날짜 목록'만 읽는다. 인증키는 들어 있지 않다.
+     못 읽거나 너무 낡았으면 쉬는 날을 아예 안 따진다 (요일·시간만으로 판단).
+     틀린 안내를 하느니 조용히 줄이는 편이 안전하다. */
+  var 쉬는날 = null;
+
+  function 날짜글(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  function 자리표(d) { return d.getFullYear() + '-' + 날짜글(d); }
+
+  function 쉬는날인가(d) {
+    if (!쉬는날) return false;
+    return 쉬는날.indexOf(자리표(d)) !== -1;
+  }
+
+  /* 그 날짜에 문을 여는가 (요일 + 쉬는 날) */
+  function 여는날인가(d) {
+    return !!표[d.getDay()] && !쉬는날인가(d);
+  }
+
+  function 판정() {
+    var 지금 = new Date();
+    var 분 = 지금.getHours() * 60 + 지금.getMinutes();
+    var 오늘여는가 = 여는날인가(지금);
+    var 오늘 = 오늘여는가 ? 표[지금.getDay()] : null;
+
+    if (오늘 && 분 >= 오늘[0] * 60 && 분 < 오늘[1] * 60) {
+      시간줄.style.display = '';
+      안내.style.display = 'none';
+      return;
+    }
+
+    var 언제 = '';
+    if (오늘 && 분 < 오늘[0] * 60) {
+      언제 = '오늘 ' + 오늘[0] + '시';
+    } else {
+      /* 다음에 여는 날을 찾는다. 연휴가 길어도 30일까지 훑어 본다 */
+      var d = new Date(지금.getFullYear(), 지금.getMonth(), 지금.getDate());
+      for (var i = 1; i <= 30; i++) {
+        d.setDate(d.getDate() + 1);
+        if (여는날인가(d)) {
+          var 여는시 = 표[d.getDay()][0];
+          언제 = (i === 1 ? '내일' : (d.getMonth() + 1) + '월 ' + d.getDate() + '일') + ' ' + 여는시 + '시';
+          break;
+        }
+      }
+      if (!언제) 언제 = '다음 영업일';
+    }
+    시간줄.style.display = 'none';
+    안내.style.display = '';
+    var 첫줄 = (쉬는날 && 쉬는날인가(지금)) ? '오늘은 쉬는 날이에요.' : '지금은 상담시간이 아니에요.';
+    안내.innerHTML = 첫줄 + '<br>카톡을 남겨 주시면 <b>' + 언제 + '</b>에 바로 연락드립니다.';
+  }
+
+  판정();
+  setInterval(판정, 60000);   /* 1분마다 다시 본다 — 여는 순간 저절로 바뀐다 */
+
+  /* 쉬는 날 목록을 받아 온 뒤 한 번 더 판정한다 */
+  fetch('data/휴무일.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (자료) {
+      if (!자료 || !자료.공휴일) return;
+      /* 만든 지 60일 넘게 지난 목록은 믿지 않는다 (임시공휴일이 빠졌을 수 있다) */
+      var 만든날 = new Date(자료.만든날);
+      if (!isNaN(만든날) && (Date.now() - 만든날.getTime()) > 60 * 86400000) return;
+      쉬는날 = 자료.공휴일.concat(자료.직접쉬는날 || []);
+      판정();
+    })
+    .catch(function () { /* 못 읽으면 요일·시간만으로 계속 간다 */ });
+})();
+</script>
+
+<!-- 네이버 애널리틱스 (2026-09-04 발급 · 발급ID 1acd2d92ff9ef60)
+     광고 전환추적(s_2e8bfd0103db)과는 별개다. 네이버 공식 안내대로 둘 다 심는 것이 정상이며,
+     페이지뷰 기록이 두 번(각 번호마다 한 번씩) 나가는 것이 정상이다.
+     목적: 네이버 유입 검색어 보기. 서치어드바이저는 검색어를 주지 않는다. -->
+<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "1acd2d92ff9ef60";
+if(window.wcs && !window.DH_BOT) {
+  wcs_do();
+}
+</script>
+<script src="js/dh-pick.js?v=63"></script>
+<script src='js/dh-aichat.js?v=18' defer></script>
+</body>
+</html>

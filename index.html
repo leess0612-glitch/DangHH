@@ -3323,9 +3323,15 @@ window.DH_KK_PICKS.calc = function(){
       var 줄 = ''; try { 줄 = (window.DH_KK_PICKS.calc() || '').split(String.fromCharCode(10))[1] || ''; } catch(e){}
       줄 = 줄 ? '[계산기] ' + 줄.replace(/^고른 조건: /, '') : '';
       var 옛통화 = window.dh통화붙이기;
-      if (!줄 || typeof 옛통화 !== 'function') return 옛.apply(this, arguments);
-      window.dh통화붙이기 = function(m){ var 몸 = 옛통화(m); return 몸 ? 줄 + String.fromCharCode(10) + 몸 : 줄; };
-      try { return 옛.apply(this, arguments); } finally { window.dh통화붙이기 = 옛통화; }
+      if (!줄) return 옛.apply(this, arguments);
+      /* 구글 쪽이 요청사항을 200자에서 자르므로 손님 글 뒤에 붙인다 */
+      if (typeof 옛통화 === 'function') {
+        window.dh통화붙이기 = function(m){ var 몸 = 옛통화(m); return 몸 ? 몸 + String.fromCharCode(10) + 줄 : 줄; };
+        try { return 옛.apply(this, arguments); } finally { window.dh통화붙이기 = 옛통화; }
+      }
+      var 칸 = document.getElementById('inputMemo'); if (!칸) return 옛.apply(this, arguments);
+      var 원문 = 칸.value; 칸.value = (원문.trim() ? 원문.trim() + String.fromCharCode(10) : '') + 줄;
+      try { return 옛.apply(this, arguments); } finally { 칸.value = 원문; }
     };
     window.submitForm.__calc = true;
   }
