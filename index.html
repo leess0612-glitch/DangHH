@@ -1503,7 +1503,7 @@ body.apply-open{ overflow:hidden; }
 
         <div class="dh-calc-result">
           <div class="dh-calc-result-label">예상 지원금</div>
-          <div class="dh-calc-result-num"><em>최대</em> <strong id="dhCalcSum">0</strong>만원 <span class="dh-calc-plus">+ 비밀지원금</span></div>
+          <div class="dh-calc-result-num"><em>최대</em> <strong id="dhCalcSum">0</strong>만원 <span class="dh-calc-plus">+ 추가 비밀지원금</span></div>
           <div class="dh-calc-break" id="dhCalcBreak"></div>
           <!-- 12/22 사장님 「라이브에 넣어」 — 가족 휴대폰 4대 유심 예상 최대(통신사·인터넷만/TV·속도별 계산은 DH가족유심) -->
           <div class="dh-family" style="margin-top:12px;padding:14px 16px;border-radius:12px;background:#FFF3EB;border:1px solid #FFD8BF;text-align:left"><div style="font-size:14px;font-weight:700;color:#C2410C">가족 휴대폰까지 함께 바꾸면</div><div style="margin-top:2px;font-size:22px;font-weight:800;color:#0F172A;letter-spacing:-.3px">예상 최대 <span style="color:#F26100" id="dhFamilySum">260</span><span style="color:#F26100">만원</span></div><div style="margin-top:4px;font-size:13px;color:#465368;word-break:keep-all">가족 휴대폰 4대까지 유심만 옮기면(휴대폰·번호 그대로) 받는 금액이 크게 늘어나요. 정확한 금액은 상담 때 알려 드려요.</div></div>
@@ -2101,7 +2101,7 @@ function promiseZoom(src){ document.getElementById('promiseViewerImg').src=src; 
         <h3>현금 지원 업계 최고<br>당일 바로 입금</h3>
         <div class="benefit-amount-highlight">
           <span class="amount-main">현금 지원 최대 147만원+α<br class="mob-br"> 업계 1등</span>
-          <span class="amount-sub">인터넷 45만원 + 유심 52만원 + 렌탈 50만원 + 비밀지원금</span>
+          <span class="amount-sub">인터넷 45만원 + 유심 52만원 + 렌탈 50만원 + 추가 비밀지원금</span>
         </div>
         <p>요금은 통신사 본사 그대로,<br>현금은 업계 최고 수준으로 드립니다.<br>다른 곳이 더 준다면 차액의 120%,<br>차액이 작아도 최소 1만원 더 드려요.</p>
         <div class="benefit-guarantee">다른 곳이 더 준다면<br class="mob-br"> 차액 120%, 최소 1만원 더</div>
@@ -3290,7 +3290,7 @@ function dh계산기그리기() {
     /* 2026-09-02: '추가혜택 (상담 시 안내)'를 이 줄로 되돌렸다 (사장님 지시).
        아래에 따로 있던 주황 칸은 없앴다 — 한 화면에 같은 말이 세 번 나와 반복으로 읽혔다.
        금액이 없는 항목이라 주황(#F26100)으로 다른 항목과 구분한다. */
-    조각.push('<b class="extra">비밀지원금</b> <span class="soft">(상담 시 안내)</span>');
+    조각.push('<b class="extra">추가 비밀지원금</b> <span class="soft">(상담 시 안내)</span>');
     내역칸.innerHTML = 조각.join(' + ');
   }
   /* 가족 휴대폰 4대 칸 — 인터넷(고른 통신사·상품·속도) + 가족 유심 4대 + 렌탈(켰을 때) */

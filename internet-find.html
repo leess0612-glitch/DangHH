@@ -570,13 +570,13 @@ html.fd-loading .dhai-fab{display:none!important}
 
 
   /* 찾는 중 화면 — 12/9 사장님 「마케팅 장치니 넣어」(다주다 2초 연출 차용). 결과 주소로 바로 연 때는 건너뜀 */
-  var 찾는글 = ['5개 통신사 요금표를 맞춰 보고 있어요', '고르신 조건에 맞는 속도를 고르고 있어요', '현금 사은품과 비밀지원금을 계산하고 있어요'];
-  /* 사은품을 더 받는 방법(속도 올리기·TV 더하기·유심 번호이동) — 맨 위 추천과의 차이만, 금액마다 「+ 비밀지원금」 */
-  /* 차이를 화살표로 — 12/9 사장님 「위아래 화살표로 직관적으로」, 받는 돈·사은품에는 늘 「+ 비밀지원금」.
+  var 찾는글 = ['5개 통신사 요금표를 맞춰 보고 있어요', '고르신 조건에 맞는 속도를 고르고 있어요', '현금 사은품과 추가 비밀지원금을 계산하고 있어요'];
+  /* 사은품을 더 받는 방법(속도 올리기·TV 더하기·유심 번호이동) — 맨 위 추천과의 차이만, 금액마다 「+ 추가 비밀지원금」 */
+  /* 차이를 화살표로 — 12/9 사장님 「위아래 화살표로 직관적으로」, 받는 돈·사은품에는 늘 「+ 추가 비밀지원금」.
      좋은 쪽(사은품↑·요금↓)은 주황, 손님이 더 내는 쪽(요금↑)은 회색 */
   function 오름(이름, 차, 단위, 돈은) {
     var 값 = 단위 === '원' ? 돈(Math.abs(차)) : Math.abs(차);
-    var 덧 = 돈은 ? ' <i class="fd-plus2">+ 비밀지원금</i>' : '';
+    var 덧 = 돈은 ? ' <i class="fd-plus2">+ 추가 비밀지원금</i>' : '';
     if (!차) return '<span class="fd-d">' + 이름 + ' 같음' + 덧 + '</span>';
     var 좋음 = 돈은 ? 차 > 0 : 차 < 0;
     return '<span class="fd-d ' + (좋음 ? 'good' : 'bad') + '">' + 이름 + ' ' + (차 > 0 ? '▲' : '▼') + 값 + 단위 + 덧 + '</span>';
@@ -590,16 +590,16 @@ html.fd-loading .dhai-fab{display:none!important}
       var v = o.v, 제목, 내용, 차 = [];
       if (o.종류 === '속도') {
         제목 = v.속도 + '로 올리면';
-        내용 = 상품이름(v, 자료) + ' · <nobr>사은품 ' + v.사은품 + '만원</nobr> + 비밀지원금';
+        내용 = 상품이름(v, 자료) + ' · <nobr>사은품 ' + v.사은품 + '만원</nobr> + 추가 비밀지원금';
         차.push(오름('사은품', v.사은품 - 주.사은품, '만원', true));
       } else if (o.종류 === 'tv') {
         제목 = 'TV를 함께하면';
-        내용 = 상품이름(v, 자료) + ' · <nobr>사은품 ' + v.사은품 + '만원</nobr> + 비밀지원금';
+        내용 = 상품이름(v, 자료) + ' · <nobr>사은품 ' + v.사은품 + '만원</nobr> + 추가 비밀지원금';
         차.push(오름('사은품', v.사은품 - 주.사은품, '만원', true));
       } else {
         var 탭 = 자료[v.c].탭이름;
         제목 = '핸드폰 유심을 ' + 탭 + '로 옮기면 (번호·휴대폰은 그대로)';
-        내용 = 상품이름(v, 자료) + ' · <nobr>사은품 ' + v.사은품 + '만원</nobr> + <nobr>번호이동 지원 ' + v.유심 + '만원</nobr> + 비밀지원금';
+        내용 = 상품이름(v, 자료) + ' · <nobr>사은품 ' + v.사은품 + '만원</nobr> + <nobr>번호이동 지원 ' + v.유심 + '만원</nobr> + 추가 비밀지원금';
         var 차액 = v.사은품 + v.유심 - 주.사은품;
         차.push(오름('현금 합계', 차액, '만원', true));
       }
@@ -662,17 +662,17 @@ html.fd-loading .dhai-fab{display:none!important}
       '<h2 id="fdR" tabindex="-1">' + 막(상품이름(v, 자료)) + '</h2></div>' +
       '<div class="fd-nums"><div class="fd-num"><span>월 요금</span><b>' + 돈(v.월) + '<small>원</small></b>' +
       (v.결합 && v.결합전 > v.월 ? '<s class="fd-was">결합 전 ' + 돈(v.결합전) + '원</s>' : '') + '</div>' +
-      '<div class="fd-num gift"><span>예상 현금 사은품</span><b>' + v.사은품 + '<small>만원</small></b><em class="fd-plus">' + (v.유심 ? '+ 유심 번호이동 ' + v.유심 + '만원<br>' : '') + '+ 비밀지원금</em></div></div>' +
+      '<div class="fd-num gift"><span>예상 현금 사은품</span><b>' + v.사은품 + '<small>만원</small></b><em class="fd-plus">' + (v.유심 ? '+ 유심 번호이동 ' + v.유심 + '만원<br>' : '') + '+ 추가 비밀지원금</em></div></div>' +
       (v.유심 ? '<div class="fd-note">휴대폰 유심을 ' + 막(탭) + '로 옮기는 조건이에요(휴대폰·번호 그대로). ' + 유심요금글(v.c, v.유심) + '정확한 금액과 남은 휴대폰 약정은 상담 때 함께 확인해 드려요.</div>' : '') +
       /* 12/9 사장님: AI 상담으로 넘기지 말고 신청서로 — 단추 하나, 받을 금액을 단추에 적고 아래에 걱정 덜어 주는 한 줄
          12/21 사장님(손님 평가 뒤 시안 2번): 신청·카톡·전화 단추를 요금 상자 바로 아래로 올리고, 「사은품을 더 받는 방법」은 접어 둠 */
-      '<div class="fd-acts"><button type="button" class="fd-btn main fd-cta" id="fdApply">' + (v.유심 ? '현금 ' + (v.사은품 + v.유심) + '만원' : '사은품 ' + v.사은품 + '만원') + ' + 비밀지원금 받기 신청</button>' +
+      '<div class="fd-acts"><button type="button" class="fd-btn main fd-cta" id="fdApply">' + (v.유심 ? '현금 ' + (v.사은품 + v.유심) + '만원' : '사은품 ' + v.사은품 + '만원') + ' + 추가 비밀지원금 받기 신청</button>' +
       '<div class="fd-cta2"><a class="fd-kk" href="https://pf.kakao.com/_yxgTAs" target="_blank" rel="noopener" id="fdKakao">카톡 상담</a>' +
       '<a class="fd-tel" href="tel:1600-4670" id="fdTel">전화 상담</a></div>' +
       '</div>' +
       /* 12/22 사장님 — 「사은품을 더 받는 방법 보기」를 카톡·전화 단추 바로 밑으로, 빨간 글씨 */
 (function (글) { return 글 ? '<details class="fd-fold" ontoggle="this.open&&window.gtag&&gtag(&quot;event&quot;,&quot;finder_fold_open&quot;)"><summary>사은품을 더 받는 방법 보기</summary>' + 글 + '</details>' : ''; })(더받기글(v)) +
-      '<p class="fd-foot">' + 막(기준) + '<br>사은품은 개통 당일 현금 지급<br>비밀지원금은 표의 사은품 위에 당현함이 더 얹어 드리는 몫으로, 상담 때 알려 드려요.</p>' +
+      '<p class="fd-foot">' + 막(기준) + '<br>사은품은 개통 당일 현금 지급<br>추가 비밀지원금은 표의 사은품 위에 당현함이 더 얹어 드리는 몫으로, 상담 때 알려 드려요.</p>' +
       '<ul class="fd-why">' + 이유들(r, 자료).map(function (s) { return '<li>' + 막(s) + '</li>'; }).join('') + '</ul>' + 약정글 +
       '<div class="fd-links"><a class="fd-link" href="' + 쪽[v.c] + '">' + 막(탭) + ' 요금표 전체 보기</a>' +
       '<button type="button" class="fd-link" id="fdShare">결과 복사</button>' +
@@ -696,7 +696,7 @@ html.fd-loading .dhai-fab{display:none!important}
         window.고른제품담기([v ? {
           브랜드: 자료[v.c].탭이름,
           이름: 상품이름(v, 자료).replace(자료[v.c].탭이름 + ' ', ''),
-          조건: (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' + (v.유심 ? '+유심 번호이동 ' + v.유심 + '만원' : '') + '+비밀지원금 · 찾기: ' + 답요약(),
+          조건: (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' + (v.유심 ? '+유심 번호이동 ' + v.유심 + '만원' : '') + '+추가 비밀지원금 · 찾기: ' + 답요약(),
           값: { 프모: v.월 }
         } : { 브랜드: '인터넷 찾기', 이름: '요금 못 불러옴', 조건: 답요약() }]);
       }
