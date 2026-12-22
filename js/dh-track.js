@@ -365,3 +365,16 @@ function dhKakao(e, a){
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', 붙이기);
   else 붙이기();
 })();
+
+/* 긁기 살피기 (2026-12-22 사장님 「크롤링 추적 최대한 완벽하게」) — 화면이 열릴 때마다 AI 상담 다리(/v)에 「화면 하나 봄」만 한 번 알린다.
+   보내는 것: 화면 경로와 자동 브라우저(navigator.webdriver) 여부뿐. 이름·번호·쿠키는 보내지 않는다.
+   다리가 같은 곳에서 하루 150장 넘게 보거나 자동 브라우저·서버에서 몰려오면 텔레그램으로 알린다(막지는 않음 — 손님 화면에 영향 없음).
+   · 로봇도 일부러 보낸다(DH_BOT 이어도) — 자동 브라우저로 훑는 것을 보려는 장치라서.
+   · ?test 방문(그 창)·danghh.com / www.danghh.com 이 아닌 곳(jdh·내 컴퓨터 시험본)은 보내지 않는다. */
+(function(){
+  try{
+    if(!/^(www\.)?danghh\.com$/.test(location.hostname) || !navigator.sendBeacon) return;
+    try{ if(/[?&]test(=|&|$)/.test(location.search) || sessionStorage.getItem('dh_sns_test')) return; }catch(e){}
+    navigator.sendBeacon('https://danghh-ai.danghh.workers.dev/v', JSON.stringify({ p: location.pathname.slice(0, 120), w: navigator.webdriver ? 1 : 0 }));
+  }catch(e){}
+})();
