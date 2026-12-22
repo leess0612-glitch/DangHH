@@ -3308,7 +3308,7 @@ window.DH_KK_PICKS.calc = function(){
   return '[사은품 계산기]\n고른 조건: ' + 조각.join(' · ');
 };
 /* 12/22 사장님 「신청서 쓰거나 카톡상담 누르면 해당 내용이 자동으로 들어가야」 — 신청서 요청사항 손님 글 뒤에 [계산기] 줄.
-   통화 시간 부품(dh통화붙이기)이 손님 글을 [요청] 으로 묶은 결과 위에 붙인다. 손님이 계산기를 하나라도 누른 뒤에만. */
+   통화 시간 부품(dh통화붙이기)이 손님 글을 [요청] 으로 묶은 결과 뒤에 붙인다. 손님이 계산기를 하나라도 누른 뒤에만. */
 (function(){
   function 감싸기(){
     if (typeof window.submitForm !== 'function' || window.submitForm.__calc) return;
