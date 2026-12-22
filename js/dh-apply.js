@@ -303,7 +303,7 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
               '</div>' +
               '<p class="form-urgency">⏰ 오후 5:30 이전 설치 시 당일 현금 입금</p>' +
               '<button type="button" class="form-submit" id="submitBtn">놓친 지원금 무료 확인</button>' +
-              '<p style="margin-top:10px;font-size:13px;color:var(--gray,#64748b);text-align:center;">타업체가 더 준다면? <strong style="color:var(--primary,#1257C9);">차액 120% 보상</strong></p>' +
+              '<p style="margin-top:10px;font-size:13px;color:var(--gray,#64748b);text-align:center;">다른 곳이 더 준다면? <strong style="color:var(--primary,#1257C9);">차액 120%, 최소 1만원 더</strong></p>' +
             '</div>' +
             '<div class="form-success" id="formSuccess">' +
               '<div class="s-icon">✅</div>' +
