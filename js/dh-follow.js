@@ -43,7 +43,13 @@
 
   // 화면에 data-follow-kind="rental" 이 있으면(정수기·가전 후기, 렌탈 글) 신청창을 「렌탈」만 골라 둔 채로 연다
   function 신청() {
-    if (typeof window.신청창열기 !== 'function') { location.href = '/#apply'; return; }
+    if (typeof window.신청창열기 !== 'function') {
+      /* 12/22 — 신청창 부품을 못 불렀을 때의 예비 길도 들어온 문의 집으로(예전엔 늘 인터넷 첫 화면 = 코웨이 손님에게 현금 화면) */
+      var 문 = null;
+      try { 문 = window.dhDoor && window.dhDoor.지금(); } catch (e) {}
+      location.href = ({ rental: '/rental.html', coway: '/rental-c.html' }[문] || '/') + '#apply';
+      return;
+    }
     window.신청창열기();
     if (!document.querySelector('[data-follow-kind="rental"]') || typeof window.toggleService !== 'function') return;
     var 렌 = document.getElementById('tab-rental'), 인 = document.getElementById('tab-internet');

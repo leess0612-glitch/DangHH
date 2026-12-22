@@ -593,12 +593,52 @@ global.dhInflowReset = dhInflowReset;
     catch (e) { return global.location.pathname || '/'; }
   }
 
+  /* ★ 2026-12-22 — 새 탭에서도 문을 잊지 않게 (사장님 「고쳐(시험본 먼저)」)
+     창 저장소(sessionStorage)는 탭마다 따로라, 손님이 링크를 길게 눌러 「새 탭에서 열기」·가운데 단추로 열면
+     새 탭은 문을 모릅니다 → 코웨이로 들어온 손님도 후기·가이드에서 로고를 누르면 현금이 있는 인터넷 첫 화면으로 갔습니다.
+     그래서 문을 브라우저 저장소(localStorage)에도 「짝」으로 적어 둡니다.
+       · 창 저장소가 비었을 때만 짝을 꺼내 창 저장소에 되살립니다 — 이 파일이 다른 부품(dh-nocash·dh-appl·dh-footer)보다
+         먼저 돌므로(12/22 전 화면 확인) 그 부품들도 되살린 문을 그대로 읽습니다.
+       · 짝은 마지막으로 본 뒤 1시간까지만 씁니다(볼 때마다 시간을 늘림). 창을 닫고 한참 뒤 다시 온 손님은 예전처럼 처음부터.
+       · 집을 정하는 화면(첫화면·렌탈·코웨이)에 닿으면 창 저장소와 짝을 함께 바꿉니다. */
+  var 짝열쇠 = 'dh_door_bak';
+  var 짝시간 = 60 * 60 * 1000;
+  /* 짝은 탭끼리 하나를 같이 씁니다. 코웨이 탭과 인터넷 탭을 함께 띄운 손님이 코웨이 탭에서 새 탭을 열 때
+     인터넷 문을 물려받지 않게, 1시간 안에 코웨이 문이 한 번이라도 있었으면 새 탭은 코웨이로 되살립니다
+     (틀려도 현금이 안 보이는 쪽 — 코웨이 정책이 더 무겁기 때문, 12/22 검수). c = 코웨이 문을 마지막으로 본 때 */
+  function 짝쓰기(값) {
+    try {
+      if (!값) { global.localStorage.removeItem(짝열쇠); return; }
+      var 옛 = null;
+      try { 옛 = JSON.parse(global.localStorage.getItem(짝열쇠) || 'null'); } catch (e2) {}
+      var 지금 = Date.now();
+      var c = 값 === 'coway' ? 지금 : (옛 && +옛.c) || 0;
+      global.localStorage.setItem(짝열쇠, JSON.stringify({ v: 값, t: 지금, c: c }));
+    } catch (e) {}
+  }
+  function 짝읽기() {
+    try {
+      var 짝 = JSON.parse(global.localStorage.getItem(짝열쇠) || 'null');
+      if (!짝 || !(짝.v === 'index' || 짝.v === 'rental' || 짝.v === 'coway')) return null;
+      var 지금 = Date.now(), 지난 = 지금 - (+짝.t || 0);
+      if (지난 < 0 || 지난 > 짝시간) { global.localStorage.removeItem(짝열쇠); return null; }
+      var 코지난 = 지금 - (+짝.c || 0);
+      if (짝.c && 코지난 >= 0 && 코지난 <= 짝시간) return 'coway';
+      return 짝.v;
+    } catch (e) { return null; }
+  }
+
   function 기억읽기() {
     try {
       var v = global.sessionStorage.getItem(열쇠);
       if (v === 'index' || v === 'rental' || v === 'coway') return v;
       if (global.sessionStorage.getItem(옛열쇠) === '1') return 'coway';
     } catch (e) {}
+    var 짝 = 짝읽기();                      /* 새 탭 — 짝에서 되살려 창 저장소에도 적는다 */
+    if (짝) {
+      try { global.sessionStorage.setItem(열쇠, 짝); } catch (e) {}
+      return 짝;
+    }
     return null;
   }
   function 기억쓰기(값) {
@@ -607,6 +647,7 @@ global.dhInflowReset = dhInflowReset;
       else global.sessionStorage.removeItem(열쇠);
       global.sessionStorage.removeItem(옛열쇠);
     } catch (e) {}
+    짝쓰기(값);
   }
 
   /* 지금 화면이 정하는 집. null 이면 이 화면은 집을 바꾸지 않습니다.
@@ -691,6 +732,7 @@ global.dhInflowReset = dhInflowReset;
        기억이 아예 없으면 만들지도 않습니다 — 화면에 적힌 그대로 다닙니다. */
     var 이집 = 이화면의집(길());
     if (이집) 기억쓰기(이집);
+    else { var 지금 = 기억읽기(); if (지금) 짝쓰기(지금); }   /* 따라가는 화면 — 짝의 시간만 늘린다(새 탭이면 여기서 되살아남) */
     고치기();
   }
 
