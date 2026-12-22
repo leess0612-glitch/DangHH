@@ -41,14 +41,14 @@ if (typeof dhInflow !== 'function') { window.dhInflow = function () { return {};
 <link rel="canonical" href="https://danghh.com/internet-find.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="인터넷 AI 맞춤추천 | 30초 요금·사은품 비교 | 당현함">
-<meta property="og:description" content="휴대폰 통신사, 함께 쓰는 사람 수, TV 여부 등 다섯 가지만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
+<meta property="og:description" content="휴대폰 통신사, 함께 쓰는 사람 수, TV 여부 등 여섯 가지만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
 <meta property="og:url" content="https://danghh.com/internet-find.html">
 <meta property="og:image" content="https://danghh.com/images/share-main.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="인터넷 AI 맞춤추천 | 당현함">
 <meta property="og:description" content="휴대폰 통신사·함께 쓰는 사람 수·TV 여부만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
 <meta property="og:url" content="https://danghh.com/internet-find.html">
-<meta name="description" content="휴대폰 통신사, 함께 쓰는 사람 수, TV 여부 등 다섯 가지만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
+<meta name="description" content="휴대폰 통신사, 함께 쓰는 사람 수, TV 여부 등 여섯 가지만 고르면 맞는 인터넷 요금제와 현금 사은품을 바로 보여 드려요.">
 <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -246,20 +246,28 @@ html.fd-loading .dhai-fab{display:none!important}
 #fdResult,#fdAsk{scroll-margin-top:124px}
 .fd-d{font-weight:700}
 @media (max-width:380px){.fd-num b{font-size:24px}}
+
+/* 5번(12/22) — 「‹ 이전」·「▶ 설명」을 누르기 쉬운 크기로(높이 44px, 글자 15px) */
+.fd-back{display:inline-flex;align-items:center;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--c-line,#D5DAE1);border-radius:10px;background:#fff;font-size:15px}
+.fd-faq summary{display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--c-strong,#1257C9)}
+.fd-faq summary::-webkit-details-marker{display:none}
+.fd-faq summary::before{content:"▶";font-size:11px;transition:transform .15s}
+.fd-faq[open] summary::before{transform:rotate(90deg)}
+.fd-fold>summary{color:#DC2626}
 </style>
 
 <main class="fd" id="finder">
   <div class="fd-wrap">
     <div class="fd-top">
       <h1>AI 맞춤추천</h1>
-      <p>다섯 가지만 고르면 요금제와 사은품을 보여 드려요</p>
+      <p>여섯 가지만 고르면 요금제와 사은품을 보여 드려요</p>
       <nav class="fd-tabs" aria-label="무엇을 추천받을지 고르기"><a aria-current="page">인터넷</a><a href="water/find.html">정수기</a><a href="recommend/#hubEtc">다른 렌탈</a></nav>
     </div>
 
     <section class="fd-card" id="fdAsk" aria-live="polite">
       <div class="fd-prog">
         <div class="fd-bar" aria-hidden="true"><i id="fdBar"></i></div>
-        <span class="fd-step" id="fdStep">1 / 5</span>
+        <span class="fd-step" id="fdStep">1 / 6</span>
       </div>
       <div class="fd-anim" id="fdBody"></div>
       <button type="button" class="fd-back" id="fdBack" hidden>‹ 이전</button>
@@ -315,12 +323,20 @@ html.fd-loading .dhai-fab{display:none!important}
     });
     var 추천품 = 상품들.filter(function (p) { return p.추천; })[0];
     if (추천품) 상품들 = [추천품];
+    /* 12/22 사장님 「사은품 우선을 고르면 속도를 올려」 — 사람 수에 맞는 속도부터 1기가까지 견줘 사은품이 가장 큰 속도(같으면 낮은 요금)를 고름 */
+    var 줄속도 = ['100메가', '500메가', '1기가'];
+    var 속도목록 = 답.pri === 'gift' ? 줄속도.slice(Math.max(0, 줄속도.indexOf(속도))) : [속도];
+    var 기본 = null;
     상품들.forEach(function (p) {
-      var v = 값(자료, c, p, 속도, 결합);
-      if (!v) return;
-      v.c = c; v.상품 = p; v.속도 = 속도; v.결합 = v.줄이름 === '휴대폰결합';
-      if (낫다(v, 고른, 답.pri)) 고른 = v;
+      속도목록.forEach(function (sp) {
+        var v = 값(자료, c, p, sp, 결합);
+        if (!v) return;
+        v.c = c; v.상품 = p; v.속도 = sp; v.결합 = v.줄이름 === '휴대폰결합';
+        if (낫다(v, 고른, 답.pri)) 고른 = v;
+        if (sp === 속도 && 낫다(v, 기본, 답.pri)) 기본 = v;
+      });
     });
+    if (고른 && 기본 && 고른.속도 !== 속도) 고른.올림 = { 속도: 속도, 사은품: 기본.사은품, 월: 기본.월 };
     return 고른;
   }
 
@@ -357,7 +373,7 @@ html.fd-loading .dhai-fab{display:none!important}
   }
 
   /* 사은품을 더 받는 방법 — 12/9 사장님: 사은품 우선이어도 휴대폰 통신사 때문에 같은 곳이 나오니
-     ① 속도 올리기 ② TV 더하기 ③ 휴대폰도 옮기기(유심 번호이동, 첫 화면 계산기 DH_유심표 값)를 대안으로 보인다.
+     ① 속도 올리기 ② TV 더하기 ③ 휴대폰도 옮기기(유심 번호이동, 화면 쪽 유심계산 — 12월 정책)를 대안으로 보인다.
      유심 안내는 결합 없이 고른 손님(알뜰폰 등)에게도 뜬다. 모두 맨 위 추천과의 차이만 낸다 */
   var 속도들 = ['100메가', '500메가', '1기가'];
   function 같은상품(자료, c, 상품, 속도, 결합) {
@@ -387,7 +403,7 @@ html.fd-loading .dhai-fab{display:none!important}
       var 답2 = {}; for (var k in 답) 답2[k] = 답[k];
       var v = 통신사안(자료, c, 답2, true);
       if (!v) return;
-      v.유심 = 유심표[c];
+      v.유심 = typeof 유심표[c] === 'function' ? 유심표[c](v) : 유심표[c];
       if (!고른 || v.사은품 + v.유심 > 고른.사은품 + 고른.유심 || (v.사은품 + v.유심 === 고른.사은품 + 고른.유심 && v.월 < 고른.월)) 고른 = v;
     });
     if (고른) 결과.push({ 종류: '유심', v: 고른 });
@@ -405,8 +421,12 @@ html.fd-loading .dhai-fab{display:none!important}
   /* 묻: 질문마다 붙는 짧은 묻고 답하기(12/9 아정당·다주다 대조 — 두 곳 모두 질문 아래 문답으로 망설임을 줄임) */
   var 질문 = [
     { 키: 'phone', 글: '휴대폰은 어느 통신사를 쓰세요?', 힌트: '같은 통신사로 묶으면 요금이 함께 내려가요',
-      답: [['kt', 'KT'], ['sk', 'SKT'], ['lg', 'LG U+'], ['etc', '알뜰폰·기타', '결합 없는 요금으로 견줘 드려요']],
+      답: [['kt', 'KT'], ['sk', 'SKT'], ['lg', 'LG U+'], ['etc', '알뜰폰', '결합 없는 요금으로 견줘 드려요. 일부 알뜰폰은 결합 할인이 돼 상담 때 확인해 드려요']],
       묻: ['휴대폰 통신사를 바꿔야 하나요?', '아니요. 지금 쓰시는 휴대폰은 그대로 두고, 같은 통신사 인터넷을 골라 묶기만 하면 됩니다.'] },
+    /* 12/22 사장님 「인터넷 추천기에서 유심에 대한 선택 내용도 필요해」 — 유심 번호이동(동판) 여부 */
+    { 키: 'usim', 글: '휴대폰 유심도 함께 옮길 수 있나요?', 힌트: '휴대폰·번호는 그대로, 유심만 바꾸면 지원금이 더 붙어요',
+      답: [['yes', '네, 옮길 수 있어요', '가장 많이 받는 통신사로 맞춰 드려요'], ['no', '아니요, 지금 그대로 쓸게요'], ['maybe', '잘 모르겠어요', '결과에서 옮기면 얼마 더 받는지 보여 드려요']],
+      묻: ['유심만 옮기면 무엇이 달라지나요?', '휴대폰과 번호는 그대로 두고 유심만 바꾸면 번호이동 지원금을 더 받고, 인터넷과 묶어 휴대폰 요금도 내려갑니다. 남은 휴대폰 약정은 상담 때 확인해 드려요.'] },
     { 키: 'people', 글: '집에서 인터넷을 함께 쓰는 사람은 몇 명인가요?',
       답: [['small', '1~2명'], ['mid', '3~4명'], ['big', '5명 이상', '영상 작업이 많거나 사무실도 여기']],
       묻: ['속도는 어떻게 정하나요?', '1~2명은 100메가, 3~4명은 500메가, 그 이상이거나 큰 파일을 자주 주고받으면 1기가가 맞습니다.'] },
@@ -421,7 +441,8 @@ html.fd-loading .dhai-fab{display:none!important}
       묻: ['약정이 남아 있어도 바꿀 수 있나요?', '네. 위약금이 생길 수 있어, 상담 때 남은 위약금과 사은품을 견줘 드립니다.'] }
   ];
   var 이름 = {
-    phone: { kt: 'KT 휴대폰', sk: 'SKT 휴대폰', lg: 'LG U+ 휴대폰', etc: '알뜰폰·기타' },
+    phone: { kt: 'KT 휴대폰', sk: 'SKT 휴대폰', lg: 'LG U+ 휴대폰', etc: '알뜰폰' },
+    usim: { yes: '유심도 옮김', no: '유심 그대로', maybe: '유심 미정' },
     people: { small: '1~2명', mid: '3~4명', big: '5명 이상' },
     tv: { no: '인터넷만', yes: 'TV 함께' },
     pri: { price: '요금 우선', gift: '사은품 우선' },
@@ -461,16 +482,27 @@ html.fd-loading .dhai-fab{display:none!important}
     return 자료;
   }).catch(function () { 자료 = null; });
 
-  /* 유심 번호이동 금액은 첫 화면 계산기(index.html 의 DH_유심표)에서 읽는다 — 그쪽을 고치면 여기도 따라감.
-     못 읽으면 12/9 값으로 */
-  var 유심표 = { sk: 30, kt: 35, lg: 30 };
-  fetch('index.html', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
-    var m = /var DH_유심표\s*=\s*\{([^}]*)\}/.exec(t || '');
-    if (!m) return;
-    var 새 = {};
-    m[1].replace(/(\w+)\s*:\s*(\d+)/g, function (_, k, n) { 새[k] = Number(n); });
-    if (새.sk && 새.kt && 새.lg) 유심표 = 새;
-  }).catch(function () {});
+  /* (정책 계산 내용 지움 — 사장님 기억 파일)
+     (정책 계산 내용 지움 — 사장님 기억 파일)
+       (정책 계산 내용 지움 — 사장님 기억 파일)
+     (정책 계산 내용 지움 — 사장님 기억 파일)
+     (정책 계산 내용 지움 — 사장님 기억 파일) */
+  /* 유심 지원금을 받는 휴대폰 요금제와, 선택약정 25%·결합할인(휴대폰 1대) 뒤 월 요금 — 12/22 사장님 「52만원 주는 요금제 가격, 25% 선택약정·결합할인 적용 문구」
+     KT 초이스90 90,000 − 선약 22,500 − 총액결합(1회선·64,900원 이상 구간) 5,500 = 62,000
+     SKT 베스트 89 89,000 − 선약 22,250 − 요즘가족결합 1회선 3,500 = 63,250
+     LG U+ 플러스플랜115 115,000 − 선약 28,750 − 참쉬운가족결합(휴대폰 1대는 휴대폰 할인 없음) 0 = 86,250
+     결합할인 근거: 당현함가이드 kt-bundle-discount·family-bundle-compare-3carriers(통신사 공식 화면 11월 확인) */
+  var 유심요금제 = { kt: { 이름: 'KT 초이스90', 정가: 90000, 월: 62000 }, sk: { 이름: 'SKT 베스트 89', 정가: 89000, 월: 63250 }, lg: { 이름: 'LG U+ 플러스플랜115', 정가: 115000, 월: 86250 } };
+  function 유심요금글(c, 금액) {
+    var p = 유심요금제[c]; if (!p) return '';
+    return p.이름 + '(월 ' + 돈(p.정가) + '원) 이상 요금제 기준으로, 선택약정 25%와 결합할인을 적용하면 휴대폰 요금은 월 ' + 돈(p.월) + '원이에요. 유심 지원금은 변동될 수 있어요. ';
+  }
+  var KT유심결합 = {};  /* (정책 내용 지움) */
+  var 유심계산 = {
+    kt: function () { return 0; },  /* (정책 내용 지움) */
+    sk: function () { return 40; },
+    lg: function () { return 38; }
+  };
 
   function 묻기(번호, 처음) {
     지금 = 번호;
@@ -523,13 +555,19 @@ html.fd-loading .dhai-fab{display:none!important}
       줄.push(탭 + ' 휴대폰과 묶어 인터넷 요금이 내려가고, 휴대폰 요금도 함께 할인돼요.');
       if (v.덜 > 0) 줄.push('휴대폰 결합 없이 가입하는 다른 통신사 최저 요금보다 월 ' + 돈(v.덜) + '원 저렴해요.');
     } else if (답.pri === 'gift') {
-      줄.push('묶을 휴대폰이 없을 때, 이 속도에서 현금 사은품이 가장 커요.');
+      줄.push('묶을 휴대폰이 없을 때, 이 속도에서 예상 현금 사은품이 가장 커요.');
     } else {
       줄.push('묶을 휴대폰이 없을 때, 이 속도에서 월 요금이 가장 낮아요.');
     }
-    줄.push({ small: '1~2명이 쓰는 집은 100메가로 충분해요.',
-              mid: '3~4명이 함께 쓰는 집에는 500메가가 맞아요.',
-              big: '여럿이 한꺼번에 쓰거나 영상 작업이 많으면 1기가가 맞아요.' }[답.people]);
+    if (v.올림) {
+      줄.push({ small: '1~2명이면 100메가로도 충분하지만', mid: '3~4명이면 500메가로도 충분하지만' }[답.people] +
+        ', 사은품을 우선해 ' + v.속도 + '로 올렸어요. ' + v.올림.속도 + '보다 사은품이 ' + (v.사은품 - v.올림.사은품) + '만원 많고' +
+        (v.월 > v.올림.월 ? ', 월 요금은 ' + 돈(v.월 - v.올림.월) + '원 더 내요.' : ' 월 요금은 같아요.'));
+    } else {
+      줄.push({ small: '1~2명이 쓰는 집은 100메가로 충분해요.',
+                mid: '3~4명이 함께 쓰는 집에는 500메가가 맞아요.',
+                big: '여럿이 한꺼번에 쓰거나 영상 작업이 많으면 1기가가 맞아요.' }[답.people]);
+    }
     if (v.상품.채널) 줄.push(v.상품.채널 + '을 볼 수 있는 TV 상품이에요.');
     return 줄;
   }
@@ -548,7 +586,9 @@ html.fd-loading .dhai-fab{display:none!important}
     return '<span class="fd-d ' + (좋음 ? 'good' : 'bad') + '">' + 이름 + ' ' + (차 > 0 ? '▲' : '▼') + 값 + 단위 + 덧 + '</span>';
   }
   function 더받기글(주) {
-    var 목록 = window.DH찾기.더받기(자료, 답, 주, 유심표);
+    var 목록 = window.DH찾기.더받기(자료, 답, 주, 유심계산).filter(function (o) {
+      return o.종류 !== '유심' || (답.usim !== 'no' && !주.유심);   /* 유심 그대로·이미 유심 넣은 추천이면 빼기 */
+    });
     if (!목록.length) return '';
     var 줄 = 목록.map(function (o) {
       var v = o.v, 제목, 내용, 차 = [];
@@ -569,7 +609,7 @@ html.fd-loading .dhai-fab{display:none!important}
       }
       차.push(오름('월 요금', v.월 - 주.월, '원', false));
       return '<li><b>' + 막(제목) + '</b><span>' + 내용.replace(/&(?!nbsp;)/g, '&amp;') + '</span><em>' + 차.join('') + '</em>' +
-        (o.종류 === '유심' ? '<small>' + 막(자료[v.c].탭이름) + ' 휴대폰결합 요금 기준이에요. 휴대폰 약정이 남았다면 위약금도 상담 때 함께 확인해 드려요.' + (답.phone === 'etc' ? ' 알뜰폰보다 휴대폰 요금이 오를 수 있어 상담 때 합계로 비교해 드려요.' : '') + '</small>' : '') + '</li>';
+        (o.종류 === '유심' ? '<small>' + 막(자료[v.c].탭이름) + ' 휴대폰결합 요금 기준이에요. ' + 유심요금글(v.c, v.유심) + '정확한 금액과 남은 휴대폰 약정은 상담 때 함께 확인해 드려요.' + (답.phone === 'etc' ? ' 알뜰폰보다 휴대폰 요금이 오를 수 있어 상담 때 합계로 비교해 드려요.' : '') + '</small>' : '') + '</li>';
     }).join('');
     return '<div class="fd-more' + (답.pri === 'gift' ? ' on' : '') + '"><h3>사은품을 더 받는 방법</h3><ul>' + 줄 + '</ul>' +
       '<p>마음에 드는 방법이 있으면 상담 때 말씀해 주세요. 휴대폰결합 요금은 요금제에 따라 달라져 상담에서 확정해 드려요.</p></div>';
@@ -595,7 +635,7 @@ html.fd-loading .dhai-fab{display:none!important}
   function 그리기() {
     묻는칸.hidden = true;
     결과칸.hidden = false;
-    var 칩 = '<div class="fd-chips">' + ['phone', 'people', 'tv', 'pri', 'contract'].map(function (k) {
+    var 칩 = '<div class="fd-chips">' + ['phone', 'usim', 'people', 'tv', 'pri', 'contract'].map(function (k) {
       return '<span class="fd-chip">' + 막(이름[k][답[k]]) + '</span>';
     }).join('') + '</div>';
     var r = 자료 ? window.DH찾기.추천(자료, 답) : null;
@@ -609,6 +649,11 @@ html.fd-loading .dhai-fab{display:none!important}
       묶기(null);
       return;
     }
+    /* 12/22 유심 「네」 — 유심을 옮겨 현금 합계가 더 커지는 통신사가 있으면 그쪽을 맨 위 추천으로 */
+    if (답.usim === 'yes') {
+      var 유심안 = window.DH찾기.더받기(자료, 답, r.주, 유심계산).filter(function (o) { return o.종류 === '유심'; })[0];
+      if (유심안 && 유심안.v.사은품 + 유심안.v.유심 > r.주.사은품) { r.곁 = null; r.주 = 유심안.v; }
+    }
     var v = r.주, 탭 = 자료[v.c].탭이름;
     var 기준 = v.결합 ? '3년 약정, ' + 탭 + ' 휴대폰결합 기준' : '3년 약정, 결합 없는 기준';
     var 약정글 = 답.contract === 'none' ? '' :
@@ -621,16 +666,18 @@ html.fd-loading .dhai-fab{display:none!important}
       '<h2 id="fdR" tabindex="-1">' + 막(상품이름(v, 자료)) + '</h2></div>' +
       '<div class="fd-nums"><div class="fd-num"><span>월 요금</span><b>' + 돈(v.월) + '<small>원</small></b>' +
       (v.결합 && v.결합전 > v.월 ? '<s class="fd-was">결합 전 ' + 돈(v.결합전) + '원</s>' : '') + '</div>' +
-      '<div class="fd-num gift"><span>현금 사은품</span><b>' + v.사은품 + '<small>만원</small></b><em class="fd-plus">+ 비밀지원금</em></div></div>' +
+      '<div class="fd-num gift"><span>예상 현금 사은품</span><b>' + v.사은품 + '<small>만원</small></b><em class="fd-plus">' + (v.유심 ? '+ 유심 번호이동 ' + v.유심 + '만원<br>' : '') + '+ 비밀지원금</em></div></div>' +
+      (v.유심 ? '<div class="fd-note">휴대폰 유심을 ' + 막(탭) + '로 옮기는 조건이에요(휴대폰·번호 그대로). ' + 유심요금글(v.c, v.유심) + '정확한 금액과 남은 휴대폰 약정은 상담 때 함께 확인해 드려요.</div>' : '') +
       /* 12/9 사장님: AI 상담으로 넘기지 말고 신청서로 — 단추 하나, 받을 금액을 단추에 적고 아래에 걱정 덜어 주는 한 줄
          12/21 사장님(손님 평가 뒤 시안 2번): 신청·카톡·전화 단추를 요금 상자 바로 아래로 올리고, 「사은품을 더 받는 방법」은 접어 둠 */
-      '<div class="fd-acts"><button type="button" class="fd-btn main fd-cta" id="fdApply">사은품 ' + v.사은품 + '만원 + 비밀지원금 받기 신청</button>' +
+      '<div class="fd-acts"><button type="button" class="fd-btn main fd-cta" id="fdApply">' + (v.유심 ? '현금 ' + (v.사은품 + v.유심) + '만원' : '사은품 ' + v.사은품 + '만원') + ' + 비밀지원금 받기 신청</button>' +
       '<div class="fd-cta2"><a class="fd-kk" href="https://pf.kakao.com/_yxgTAs" target="_blank" rel="noopener" id="fdKakao">카톡 상담</a>' +
       '<a class="fd-tel" href="tel:1600-4670" id="fdTel">전화 상담</a></div>' +
       '</div>' +
+      /* 12/22 사장님 — 「사은품을 더 받는 방법 보기」를 카톡·전화 단추 바로 밑으로, 빨간 글씨 */
+(function (글) { return 글 ? '<details class="fd-fold" ontoggle="this.open&&window.gtag&&gtag(&quot;event&quot;,&quot;finder_fold_open&quot;)"><summary>사은품을 더 받는 방법 보기</summary>' + 글 + '</details>' : ''; })(더받기글(v)) +
       '<p class="fd-foot">' + 막(기준) + '<br>사은품은 개통 당일 현금 지급<br>비밀지원금은 표의 사은품 위에 당현함이 더 얹어 드리는 몫으로, 상담 때 알려 드려요.</p>' +
-      '<ul class="fd-why">' + 이유들(r, 자료).map(function (s) { return '<li>' + 막(s) + '</li>'; }).join('') + '</ul>' +
-      (function (글) { return 글 ? '<details class="fd-fold" ontoggle="this.open&&window.gtag&&gtag(&quot;event&quot;,&quot;finder_fold_open&quot;)"><summary>사은품을 더 받는 방법 보기</summary>' + 글 + '</details>' : ''; })(더받기글(v)) + 약정글 +
+      '<ul class="fd-why">' + 이유들(r, 자료).map(function (s) { return '<li>' + 막(s) + '</li>'; }).join('') + '</ul>' + 약정글 +
       '<div class="fd-links"><a class="fd-link" href="' + 쪽[v.c] + '">' + 막(탭) + ' 요금표 전체 보기</a>' +
       '<button type="button" class="fd-link" id="fdShare">결과 복사</button>' +
       '<button type="button" class="fd-link" id="fdAgain">처음부터 다시</button></div>';
@@ -639,7 +686,7 @@ html.fd-loading .dhai-fab{display:none!important}
   }
 
   function 답요약() {
-    return ['phone', 'people', 'tv', 'pri', 'contract'].map(function (k) { return 이름[k][답[k]]; }).join('·');
+    return ['phone', 'usim', 'people', 'tv', 'pri', 'contract'].map(function (k) { return 이름[k][답[k]]; }).join('·');
   }
 
   function 묶기(v) {
@@ -653,7 +700,7 @@ html.fd-loading .dhai-fab{display:none!important}
         window.고른제품담기([v ? {
           브랜드: 자료[v.c].탭이름,
           이름: 상품이름(v, 자료).replace(자료[v.c].탭이름 + ' ', ''),
-          조건: (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원+비밀지원금 · 찾기: ' + 답요약(),
+          조건: (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' + (v.유심 ? '+유심 번호이동 ' + v.유심 + '만원' : '') + '+비밀지원금 · 찾기: ' + 답요약(),
           값: { 프모: v.월 }
         } : { 브랜드: '인터넷 찾기', 이름: '요금 못 불러옴', 조건: 답요약() }]);
       }
@@ -674,7 +721,7 @@ html.fd-loading .dhai-fab{display:none!important}
       내결과 = !열림 || sessionStorage.getItem('dh_fd_mine') === location.hash;
     } catch (e) { 내결과 = !열림; }
     window.DH_KK_PICKS = window.DH_KK_PICKS || {};
-    var 찾기글 = '[AI 맞춤추천 · 인터넷]\n고른 조건: ' + 답요약() + (v ? '\n추천: ' + 상품이름(v, 자료) + ' · 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' : '\n(요금을 못 불러와 조건만)');
+    var 찾기글 = '[AI 맞춤추천 · 인터넷]\n고른 조건: ' + 답요약() + (v ? '\n추천: ' + 상품이름(v, 자료) + ' · 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' + (v.유심 ? ' · 유심 번호이동 ' + v.유심 + '만원' : '') : '\n(요금을 못 불러와 조건만)');
     if (!내결과) delete window.DH_KK_PICKS.finder;
     else window.DH_KK_PICKS.finder = function () { return 찾기글; };
     /* 12/18 전수 조사 — 결과를 보고 다른 화면으로 옮겨 카톡해도 실리게 같은 탭 기억에 남김(받은 주소로 열린 사람은 안 남김) */
@@ -700,12 +747,13 @@ html.fd-loading .dhai-fab{display:none!important}
   }
 
   /* 주소에 남은 답(#r=kt.mid.yes.gift.none)이 맞으면 바로 결과를 엽니다 */
-  var 열쇠들 = ['phone', 'people', 'tv', 'pri', 'contract'];
+  var 열쇠들 = ['phone', 'usim', 'people', 'tv', 'pri', 'contract'];
   var 남은답 = /^#r=([a-z.]+)$/.exec(location.hash || '');
   var 열림 = false;
   if (남은답) {
     var 조각 = 남은답[1].split('.');
-    if (조각.length === 5 && 열쇠들.every(function (k, i) {
+    if (조각.length === 5) 조각.splice(1, 0, 'maybe');   /* 12/22 이전 결과 주소(질문 5개)도 열리게 */
+    if (조각.length === 6 && 열쇠들.every(function (k, i) {
       return 질문[i].답.some(function (a) { return a[0] === 조각[i]; });
     })) {
       열쇠들.forEach(function (k, i) { 답[k] = 조각[i]; });

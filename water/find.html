@@ -289,6 +289,13 @@ html.fd-loading .dhai-fab{display:none!important}
 .fd .fd-fold{border:0;border-top:1px solid var(--c-line,#EEEFF3);border-radius:0;padding:4px 0 0}
 .fd .fd-fold>summary{padding:0 4px}
 @media (max-width:380px){.fd-photo{width:80px;height:80px}}
+
+/* 5번(12/22) — 「‹ 이전」·「▶ 설명」을 누르기 쉬운 크기로(높이 44px, 글자 15px) */
+.fd-back{display:inline-flex;align-items:center;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--c-line,#D5DAE1);border-radius:10px;background:#fff;font-size:15px}
+.fd-faq summary{display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px;color:var(--c-strong,#1257C9)}
+.fd-faq summary::-webkit-details-marker{display:none}
+.fd-faq summary::before{content:"▶";font-size:11px;transition:transform .15s}
+.fd-faq[open] summary::before{transform:rotate(90deg)}
 </style>
 
 <main class="fd" id="finder">
