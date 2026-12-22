@@ -6,7 +6,15 @@
 <atom:link href="https://danghh.com/guide/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 <language>ko</language>
-<lastBuildDate>Mon, 21 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>인터넷 설치 가능 지역 조회 뒤 설치 불가라면</title>
+<link>https://danghh.com/guide/install-unavailable/</link>
+<guid isPermaLink="true">https://danghh.com/guide/install-unavailable/</guid>
+<category>인터넷 가입</category>
+<pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+<description>인터넷 설치 가능 지역 조회에서 된다고 나와도 설치 불가 연락이 올 수 있어요. 설치 불가 연락을 받으면 사유부터 듣고, 건물 승인이면 관리사무소, 설비 사정이면 다른 통신사 조회, 선이 없는 곳이면 공사비 문의로 넘어가요. 모든 통신사가 안 되는 건물로 확인되면 KT가 대신 놓아 주는 초고속인터넷 보편적 역무를 신청할 수 있어요(2026년 12월 기준).</description>
+</item>
 <item>
 <title>스탠드 정수기 렌탈, 탱크 몇 리터에 월 얼마일까요?</title>
 <link>https://danghh.com/guide/standing-water-compare/</link>
@@ -398,14 +406,6 @@
 <category>인터넷 가입</category>
 <pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
 <description>스카이라이프 인터넷은 KT스카이라이프가 KT 망(KT가 깔아 둔 인터넷 선)을 이용해 파는 인터넷이라 선은 같지만, 요금표와 결합 상품은 KT 인터넷과 따로입니다. 2026년 12월 기준 500M 3년 약정 월 요금(부가세 포함)은 스카이라이프 공식 화면 22,000원(약정할인과 다이렉트할인을 넣은 값), KT 베이직 33,000원(결합 없음, 다이렉트샵 할인가 제외)이고 인터넷만 가입할 때 평일 설치비는 둘 다 36,000원입니다. 인터넷만 쓰거나 가족 KT 휴대폰 월정액 합계가 64,900원 미만이면 3년 부담은 스카이라이프가 낮습니다. 합계가 64,900원 이상이면 휴대폰 요금 할인까지 넣은 집 전체 기준으로 KT가 낮고, 64,900~108,899원이면 그 차이 140,000원은 당현함 사은품 최대치에서 나옵니다.</description>
-</item>
-<item>
-<title>정수기 소음, 웅웅 하는 정수기 소리는 고장일까요?</title>
-<link>https://danghh.com/guide/water-noise-normal/</link>
-<guid isPermaLink="true">https://danghh.com/guide/water-noise-normal/</guid>
-<category>정수기·렌탈</category>
-<pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
-<description>정수기 소음 가운데 압축기의 「웅·윙」 소리와 밸브의 「딱·툭」 소리는 LG전자 안내(고객지원·소식 글)가 정상 작동 소리로 설명합니다. SK매직 설명서는 방열팬 「윙」과 출수 중 밸브 「툭」 소리를 고장이 아니라고 적습니다. 코웨이는 2026년 12월 기준 냉수를 만들 때 주기적으로 「윙~」 소리가 날 수 있고 냉수·온수 준비가 끝나면 멈춘다고 안내합니다. LG전자는 알림음이 이어지거나 물을 다 받은 뒤에도 소리가 이어지면 점검을 권하고, 렌탈 중이면 계약한 브랜드 고객센터나 방문 관리 담당자에게 접수합니다.</description>
 </item>
 </channel>
 </rss>
