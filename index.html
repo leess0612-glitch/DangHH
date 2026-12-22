@@ -3313,6 +3313,24 @@ window.DH_KK_PICKS.calc = function(){
   if (만.렌탈) 조각.push(dh고른값.렌탈 ? '정수기 렌탈 관심' : '렌탈은 지금 안 함');
   return '[사은품 계산기]\n고른 조건: ' + 조각.join(' · ');
 };
+/* 12/22 사장님 「신청서 쓰거나 카톡상담 누르면 해당 내용이 자동으로 들어가야」 — 신청서 요청사항 맨 위에 [계산기] 줄.
+   통화 시간 부품(dh통화붙이기)이 손님 글을 [요청] 으로 묶은 결과 위에 붙인다. 손님이 계산기를 하나라도 누른 뒤에만. */
+(function(){
+  function 감싸기(){
+    if (typeof window.submitForm !== 'function' || window.submitForm.__calc) return;
+    var 옛 = window.submitForm;
+    window.submitForm = function(){
+      var 줄 = ''; try { 줄 = (window.DH_KK_PICKS.calc() || '').split(String.fromCharCode(10))[1] || ''; } catch(e){}
+      줄 = 줄 ? '[계산기] ' + 줄.replace(/^고른 조건: /, '') : '';
+      var 옛통화 = window.dh통화붙이기;
+      if (!줄 || typeof 옛통화 !== 'function') return 옛.apply(this, arguments);
+      window.dh통화붙이기 = function(m){ var 몸 = 옛통화(m); return 몸 ? 줄 + String.fromCharCode(10) + 몸 : 줄; };
+      try { return 옛.apply(this, arguments); } finally { window.dh통화붙이기 = 옛통화; }
+    };
+    window.submitForm.__calc = true;
+  }
+  감싸기(); window.addEventListener('load', 감싸기);
+})();
 function dh통신사고르기(c){ dh계산기만짐.통신사 = 1; dh고른값.통신사 = c; dh계산기그리기(); dhTrack('calc_carrier_' + c, {once:false}); }
 function dh상품고르기(p){ dh계산기만짐.상품 = 1; dh고른값.상품 = p; dh계산기그리기(); }
 function dh속도고르기(s){ dh계산기만짐.속도 = 1; dh고른값.속도 = s; dh계산기그리기(); }
