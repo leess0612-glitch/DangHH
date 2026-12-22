@@ -1505,6 +1505,8 @@ body.apply-open{ overflow:hidden; }
           <div class="dh-calc-result-label">예상 지원금</div>
           <div class="dh-calc-result-num"><em>최대</em> <strong id="dhCalcSum">0</strong>만원 <span class="dh-calc-plus">+ 비밀지원금</span></div>
           <div class="dh-calc-break" id="dhCalcBreak"></div>
+          <!-- 12/22 사장님 「라이브에 넣어」 — 가족 휴대폰 4대 유심 예상 최대(통신사·인터넷만/TV·속도별 계산은 DH가족유심) -->
+          <div class="dh-family" style="margin-top:12px;padding:14px 16px;border-radius:12px;background:#FFF3EB;border:1px solid #FFD8BF;text-align:left"><div style="font-size:14px;font-weight:700;color:#C2410C">가족 휴대폰까지 함께 바꾸면</div><div style="margin-top:2px;font-size:22px;font-weight:800;color:#0F172A;letter-spacing:-.3px">예상 최대 <span style="color:#F26100" id="dhFamilySum">260</span><span style="color:#F26100">만원</span></div><div style="margin-top:4px;font-size:13px;color:#465368;word-break:keep-all">가족 휴대폰 4대까지 유심만 옮기면(휴대폰·번호 그대로) 받는 금액이 크게 늘어나요. 정확한 금액은 상담 때 알려 드려요.</div></div>
           <!-- 2026-09-02: 맨 아래 '추가혜택 …… 상담 시 안내' 줄을 뺐다 (사장님 지시).
                같은 낱말이 한 화면에 세 번 나와 강조가 아니라 반복으로 읽혔다.
                지금은 두 번 — 금액 옆(파랑)과 세부 내역 줄 끝(주황)이다.
@@ -2581,6 +2583,15 @@ var DH_렌탈금액 = 50;   /* 정수기·가전렌탈 함께 하면 더해짐 *
      KT 45+52+50=147 · SK 52+40+50=142 · LG 47+30+50=127 → 기본·단추 차례를 KT 먼저로 */
 var DH_유심표 = { sk: 40, kt: 52, lg: 38 };
 function DH유심(통신사){ return DH_유심표[통신사] || 0; }
+/* (정책 계산 내용 지움 — 사장님 기억 파일)
+   (정책 계산 내용 지움 — 사장님 기억 파일)
+     (정책 계산 내용 지움 — 사장님 기억 파일)
+   (정책 계산 내용 지움 — 사장님 기억 파일) */
+var DH_KT가족결합 = {};  /* (정책 내용 지움) */
+function DH가족유심(통신사){
+  if (통신사 === 'kt') return 0;  /* (정책 내용 지움) */
+  return { sk: 160, lg: 154 }[통신사] || 0;
+}
 
 /* 처음에 미리 눌러둘 조합 — 전부 켠 상태 = 132만원
    화면 명세표(인터넷 52 + 유심 30 + 렌탈 50 = 132만원)와 숫자가 이어져야 하기 때문.
@@ -3282,6 +3293,9 @@ function dh계산기그리기() {
     조각.push('<b class="extra">비밀지원금</b> <span class="soft">(상담 시 안내)</span>');
     내역칸.innerHTML = 조각.join(' + ');
   }
+  /* 가족 휴대폰 4대 칸 — 인터넷(고른 통신사·상품·속도) + 가족 유심 4대 + 렌탈(켰을 때) */
+  var 가족칸 = document.getElementById('dhFamilySum');
+  if (가족칸) 가족칸.textContent = dh기본금액(dh고른값.통신사) + DH가족유심(dh고른값.통신사) + (dh고른값.렌탈 ? DH_렌탈금액 : 0);
 }
 
 /* ★ 12/18 카톡 글에 「사은품 계산기에서 고른 것」을 실음(js/dh-track.js dhKakaoPick).
