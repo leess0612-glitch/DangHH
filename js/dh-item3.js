@@ -134,8 +134,10 @@
       ((p.제원 && p.제원.length)
         ? '<div class="it-spec"><h2>제품 규격</h2><table><tbody>' +
           p.제원.map(function (r) {
+            /* 12/23 사장님 — 설치형태 「언더싱크」는 「언더싱크(빌트인)」으로 함께 적음(자료 값은 그대로) */
+            var 값 = (r[0] === '설치형태' && r[1] === '언더싱크') ? '언더싱크(빌트인)' : r[1];
             return '<tr><th scope="row">' + 막(r[0]) + '</th><td>' +
-                   막(r[1]).replace(/ \/ /g, '<br>') + '</td></tr>';
+                   막(값).replace(/ \/ /g, '<br>') + '</td></tr>';
           }).join('') +
           '</tbody></table></div>'
         : '') +
