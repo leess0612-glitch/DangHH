@@ -655,7 +655,7 @@ a{color:inherit;text-decoration:none}
     <tr><th>이용 목적</th><td>인터넷 가입 및 가전렌탈 상담 연락, 서비스 안내 및 신청 처리</td></tr>
     <tr><th>보유 기간</th><td>상담 목적 달성 후 1년간 보유 후 파기 (관계 법령에 따라 보존이 필요한 경우 해당 기간 보관)</td></tr>
     <tr><th>제3자 제공</th><td>받는 곳: 통신사(KT·SKT·LG U+), 정수기·가전 렌탈사<br>목적: 인터넷·TV·렌탈 가입 처리<br>항목: 이름, 휴대폰 번호, 주소, 생년월일(주소·생년월일은 가입을 진행하실 때만 받음)<br>보유: 가입부터 해지까지</td></tr>
-  <tr><th>광고 성과 측정</th><td>받는 곳: Google LLC, Meta Platforms, Inc.(미국)<br>목적: 광고를 보고 상담·가입하신 수를 측정해 광고를 개선<br>항목: 휴대폰 번호를 되돌릴 수 없게 바꾼 값(해시), 상담·가입 여부와 날짜<br>보유: 각 회사가 대조를 마치면 지움(최대 6개월)</td></tr></table>
+  <tr><th>광고 성과 측정</th><td>받는 곳: Google LLC, Meta Platforms, Inc.(미국)<br>목적: 광고를 보고 상담·가입하신 수를 측정해 광고를 개선<br>항목: 휴대폰 번호를 되돌릴 수 없게 바꾼 값(해시), 광고 클릭 식별자(쿠키), 상담·가입 여부와 날짜<br>보유: 각 회사가 대조를 마치면 지움(최대 6개월)</td></tr></table>
   <p class="bd" style="font-size:13px">필수 항목은 동의를 거부할 수 있으나, 거부 시 상담 신청이 제한됩니다.<br>개인정보 보호책임자: 조성현(유진텔레콤) · <span style="white-space:nowrap">1600-4796</span></p>
   <button type="button" class="x" id="pvClose">닫기</button></div></div></div>
 
@@ -733,7 +733,7 @@ document.querySelectorAll('form.apply').forEach(function(f){
     var 전화=d.slice(0,3)+'-'+d.slice(3,d.length-4)+'-'+d.slice(-4);
     /* 2026-10-27 사장님: 제품 목록은 예시라 넘기지 않음 · 서비스 칸(인터넷/가전렌탈 구분 자리)으로 어느 랜딩인지 알림 */
     dhSend(Object.assign({name:(window.dh이름거르기?window.dh이름거르기(n):n),phone:전화,usim:'N',service:'가전렌탈',memo:(통화줄?통화줄+'\n':'')+'[유튜브 랜딩 렌탈01-yt]'},dhInflow()),function(문구){btn.textContent=문구})
-      .then(function(){btn.disabled=false;btn.textContent=글;f.reset();if(cs&&window.dh통화고르기)dh통화고르기(cs);f.querySelectorAll('.agree input').forEach(function(x){x.checked=true});
+      .then(function(){if(!시험&&window.dhAdsLead)dhAdsLead(d);  /* 2026-12-23 구글 애즈 신청 전환은 접수 성공 뒤에만 + 향상된 전환(해시 번호, 약관 4-1) */btn.disabled=false;btn.textContent=글;f.reset();if(cs&&window.dh통화고르기)dh통화고르기(cs);f.querySelectorAll('.agree input').forEach(function(x){x.checked=true});
         document.getElementById('doneName').textContent=n+'님, ';var dm=document.getElementById('doneMsg');if(dm){if(!dm.__원래)dm.__원래=dm.innerHTML;dm.innerHTML=통화안내||dm.__원래;}document.getElementById('done').classList.add('on');
         if(!시험&&typeof dhNaver==='function') dhNaver('lead');})
       .catch(function(){btn.disabled=false;btn.textContent=글;er.style.display='block';er.textContent='접수가 잠시 안 됩니다. 1600-4796으로 전화 주시거나 카톡으로 남겨 주세요.';});
@@ -808,5 +808,5 @@ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting
   if(뒤)뒤.addEventListener('click',function(){쉼=Date.now();가기(i+1)});
   setInterval(function(){if(Date.now()-쉼<6000)return;var r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;가기(i+1)},3500);})();
 </script>
-<script>/* 구글 애즈 전환(유튜브 광고) */(function(){var M={lead_submit:'AW-18623969359/a-EuCK6kwMgdEM_wzLBF',kakao_click:'AW-18623969359/VlNBCKmlwMgdEM_wzLBF',phone_click:'AW-18623969359/mjqvCKylwMgdEM_wzLBF'};var o=window.dhTrack;if(typeof o!=='function'||o.__aw)return;window.dhTrack=function(a){try{if(M[a]&&window.gtag)gtag('event','conversion',{send_to:M[a]});}catch(e){}return o.apply(this,arguments);};window.dhTrack.__aw=1;})();</script></body>
+<script>/* 구글 애즈 전환(유튜브 광고) */(function(){var M={lead_submit:'AW-18623969359/a-EuCK6kwMgdEM_wzLBF',kakao_click:'AW-18623969359/VlNBCKmlwMgdEM_wzLBF',phone_click:'AW-18623969359/mjqvCKylwMgdEM_wzLBF'};window.dhAdsLead=function(d){try{var t=false;try{t=sessionStorage.getItem('dh_sns_test')==='1'||sessionStorage.getItem('jdh_test')==='1'}catch(e){}if(t||typeof gtag!=='function'||window.DH_BOT||!/(^|\.)danghh\.com$/.test(location.hostname)||/[?&]test(=|&|$)/.test(location.search))return;var u=/^01\d{8,9}$/.test(d||'');if(u)gtag('set','user_data',{phone_number:'+82'+d.slice(1)});gtag('event','conversion',{send_to:M.lead_submit});if(u)gtag('set','user_data',{});}catch(e){}};var o=window.dhTrack;if(typeof o!=='function'||o.__aw)return;window.dhTrack=function(a){try{if(M[a]&&a!=='lead_submit'&&window.gtag)gtag('event','conversion',{send_to:M[a]});}catch(e){}return o.apply(this,arguments);};window.dhTrack.__aw=1;})();</script></body>
 </html>
