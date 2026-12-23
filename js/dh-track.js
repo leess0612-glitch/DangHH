@@ -46,6 +46,9 @@ function dhOnce(key){
    전환 종류 - lead=신청 완료 / custom001=카카오톡 상담 / custom002=전화 걸기
    ※ custom001·002 는 네이버 광고 화면에서 '사용자 정의' 전환으로 신청돼 있어야 집계된다 */
 function dhNaver(종류){
+  /* 12/23 신청 순간 사람표 — 모든 신청창(dh-send·jdh-send·dh-apply)이 「진짜 접수된 뒤」 시험 신청이 아닐 때만 dhNaver('lead') 를 부르므로 여기서 함께 보낸다
+     (보내기 직전 lead_submit 에서 보내면 접수가 실패한 손님도 신청서 손님으로 잡혀 카톡방이 빠진다) */
+  if(종류 === 'lead') dhApplyMark();
   try{
     if(!DH_NAVER_ID || !window.wcs || typeof wcs.trans !== 'function') return;
     if(!window.wcs_add) window.wcs_add = {};
@@ -96,14 +99,33 @@ function dhSnsSend(k, m, 표){
   }catch(e){}
 }
 
+/* ★ 2026-12-23 신청 순간 사람표 (사장님 「이름은 비어 있을 수 있고 카톡방 이름도 다를 수 있다」)
+   카톡 누름은 이미 사람표(dh_uid)와 함께 창고 kk 에 남는다. 신청서를 보내는 순간에도 같은 사람표를 창고 ap 에 한 줄 남겨,
+   출처잇기\잇기.py 가 「같은 사람표의 카톡 누름 → 4분 안에 생긴 카톡방」을 신청서 손님 방으로 알아보게 한다.
+   · 이름·번호는 보내지 않는다. 신청 접수 길(중간 접수처)과 따로 가므로 실패해도 신청은 그대로 된다.
+   · 로봇·?test 방문·danghh.com 이 아닌 곳(내 컴퓨터 시험본 등)은 보내지 않는다(카톡 누름 기록과 같은 규칙). */
+var DH_AP_URL = 'https://danghh-sns-stats.danghh.workers.dev/a';
+function dhApplyMark(){
+  try{
+    if(window.DH_BOT || !/(^|\.)danghh\.com$/.test(location.hostname)) return;
+    try{
+      if(new URLSearchParams(location.search).has('test') || sessionStorage.getItem('dh_sns_test') || sessionStorage.getItem('jdh_test') === '1') return;
+    }catch(e){}
+    var 사람 = ''; try{ 사람 = localStorage.getItem('dh_uid') || ''; }catch(e){}
+    if(!사람) return;
+    var 몸 = JSON.stringify({ u: 사람, p: window.DH_PAGE || '', h: location.hostname, pa: location.pathname });
+    if(navigator.sendBeacon && navigator.sendBeacon(DH_AP_URL, 몸)) return;
+    fetch(DH_AP_URL, { method: 'POST', body: 몸, keepalive: true, mode: 'no-cors' });
+  }catch(e){}
+}
+
 /* 전환 1건을 구글·메타·네이버에 동시에 알림 (개인정보는 보내지 않음) */
 function dhTrack(action, opts){
  try{
   opts = opts || {};
   /* SNS 통계는 누를 때마다 센다(한 번만 세기 장치보다 먼저) — 신청은 입력검사를 통과해 보낼 때(lead_submit) */
   var sns메뉴 = { kakao_click: 'kakao', phone_click: 'phone', lead_submit: 'apply' }[action];
-  if(sns메뉴) dhSnsSend('click', sns메뉴);
-  if(opts.once !== false && !dhOnce(action)) return;
+  if(sns메뉴) dhSnsSend('click', sns메뉴);  if(opts.once !== false && !dhOnce(action)) return;
 
   /* 1) 구글 애널리틱스 */
   if(typeof gtag === 'function'){
@@ -212,8 +234,16 @@ function dhKakaoPick(빼기){
   });
   차례.forEach(function(k){ if(!빼기 || 빼기.indexOf(k) < 0) 더하기(모음[k]); });
   더하기(window.DH_KK_PICK);   /* 12/15 정수기 찾기 시험본이 쓰던 이름도 받는다 */
+  /* ★ 12/23 사장님 「체크한 상태면 유심번호이동 희망이라고 전송」 — 신청서 유심 체크칸은 처음엔 꺼져 있어(8/27) 켜져 있으면 손님이 고른 것.
+     계산기 「네」는 처음부터 켜져 있어 손님마다 같으므로 여기서는 보지 않는다(계산기 글은 손님이 직접 누른 때만 유심을 적음).
+     이미 계산기 글에 유심을 골랐다고 적혀 있으면 두 번 적지 않는다. */
+  var 유심켬 = false;
+  try{ var 유심칸 = document.getElementById('usimCheck'); 유심켬 = !!(유심칸 && 유심칸.checked); }catch(e){}
+  if(유심켬 && !/유심 번호이동|유심 함께|유심 안 함/.test(조각.join('\n'))) 조각.push('[휴대폰] 유심 번호이동 희망');
   /* 너무 길면 줄 단위로 자른다(문장 중간에서 끊기지 않게) */
-  var 글 = 조각.join('\n\n');
+  var 글 = 조각.join('\n\n').replace(/휴대폰 유심 함께/g, '유심 번호이동 희망');   /* 12/23 상담원이 보는 말을 하나로 */
+  /* 계산기에서 「아니요」를 누른 뒤 신청서 체크칸을 켠 경우 — 나중에 고른 체크칸이 맞으므로 「유심 안 함」을 바꿔 적는다(앞뒤가 엇갈린 글 막기) */
+  if(유심켬) 글 = 글.replace(/유심 안 함/g, '유심 번호이동 희망');
   if(글.length > 1200){ 글 = 글.slice(0, 1200); 글 = 글.slice(0, Math.max(글.lastIndexOf('\n'), 0)) + '\n(이하 생략)'; }
   return 글;
 }
