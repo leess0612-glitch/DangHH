@@ -8,10 +8,10 @@
 /* 품목 줄 — 밑줄 탭 */
 .ap-tabs{display:flex;gap:4px;overflow-x:auto;margin:0 0 22px;border-bottom:1px solid var(--c-line);scrollbar-width:none}
 .ap-tabs::-webkit-scrollbar{display:none}
-.ap-tabs a{flex:0 0 auto;position:relative;background:none;border-radius:0;padding:12px 14px 13px;color:var(--c-sub);text-decoration:none;font-weight:600;font-size:16px}
+.ap-tabs a{flex:0 0 auto;position:relative;background:none;border-radius:0;padding:12px 12px 13px;color:var(--c-sub);text-decoration:none;font-weight:600;font-size:16px}
 .ap-tabs a:hover{color:var(--c-title)}
 .ap-tabs a[aria-current="page"]{color:var(--c-title);font-weight:800;background:none}
-.ap-tabs a[aria-current="page"]::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:2px 2px 0 0;background:var(--c-title)}
+.ap-tabs a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:3px;border-radius:2px 2px 0 0;background:var(--c-title)}
 
 /* 틀: 왼쪽 거르개 + 오른쪽 결과 */
 .ap-shop{display:grid;grid-template-columns:232px minmax(0,1fr);gap:36px;align-items:start}
@@ -198,7 +198,7 @@ tr.on .ap-pick{background:var(--c-strong);border-color:var(--c-strong);color:#ff
 @media (min-width:861px){.ap-detail > .ap-photo{position:sticky;top:calc(var(--h-header,64px) + 20px)}}
 
 /* 12/4 품목 탭 맨 끝 — 다른 가전 카톡 문의(첫 화면을 없애며 옮김) */
-.ap-tabs{align-items:center}
+.ap-tabs{align-items:center;flex-wrap:wrap;overflow-x:visible}   /* 12/22 TV 로 13품목 — 여백 14→12px, 더 늘면 다음 줄로(카톡 단추 잘림 막기) */
 .ap-tabs a.ap-tab-ask{margin-left:auto;padding:7px 14px;border:1px solid var(--c-line);border-radius:8px;background:#FEE500;border-color:#FEE500;color:#191919;font-size:14px;font-weight:700}
 .ap-tabs a.ap-tab-ask:hover{background:#F5DC00;color:#191919}
 @media (max-width:720px){.ap-tabs{flex-wrap:wrap;gap:0}.ap-tabs a{padding:11px 10px 12px;font-size:15px}.ap-tabs a[aria-current="page"]::after{left:10px;right:10px}.ap-tabs a.ap-tab-ask{order:-1;flex:1 0 100%;margin:0 0 8px;padding:10px 12px;text-align:center;font-size:14px}}
