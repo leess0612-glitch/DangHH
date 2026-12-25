@@ -449,6 +449,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://danghh.com/guide/as-visit-fee/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://danghh.com/guide/water-no-power-purifier/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -456,7 +462,7 @@
   </url>
   <url>
     <loc>https://danghh.com/guide/symmetric-internet-check/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -930,7 +936,7 @@
   </url>
   <url>
     <loc>https://danghh.com/guide/internet-install-cost/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
