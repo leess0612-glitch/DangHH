@@ -6,7 +6,15 @@
 <atom:link href="https://danghh.com/guide/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 <language>ko</language>
-<lastBuildDate>Thu, 24 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>SK매직 정수기 렌탈 추천, 메가아이스부터 초소형까지</title>
+<link>https://danghh.com/guide/skmagic-water-recommend/</link>
+<guid isPermaLink="true">https://danghh.com/guide/skmagic-water-recommend/</guid>
+<category>정수기·렌탈</category>
+<pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+<description>SK매직 정수기를 렌탈하면 제품값을 한 번에 내지 않고, 필터 발송이나 방문 관리가 들어간 월 렌탈료로 시작해요. 2026년 12월 기준 보도자료로 확인된 최신 정수기는 MEGA ICE 얼음정수기 mini, 공식몰 인기순 1~3번째는 mini·MEGA ICE 얼음정수기·투워터 정수기예요. 가성비는 냉온 직수 모델 가운데 3년 약정 월 렌탈료가 가장 낮은 초소형 라이트 직수 정수기이고, 당현함에서 렌탈하면 사은품 혜택을 최대 50만 원까지 받을 수 있어요.</description>
+</item>
 <item>
 <title>무전원정수기, 코웨이 스위치 정수기 등 6종 비교</title>
 <link>https://danghh.com/guide/water-no-power-purifier/</link>
@@ -398,14 +406,6 @@
 <category>정수기·렌탈</category>
 <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
 <description>냉온정수기 렌탈은 목돈 없이 필터 교체와 방문 점검이 들어간 월 렌탈료로 시작하고, 값은 물을 담는 방식(직수형·탱크형)과 관리 방식에 따라 갈립니다. 2026년 12월 기준 당현함 정수기 요금표에서 5년 약정 방문관리로 맞추면 브랜드별 가장 낮은 냉온정수기는 월 17,900원(쿠쿠)부터 28,700원(LG전자)까지이고, 5년 총액으로는 1,074,000원과 1,722,000원입니다. 당현함에서 신청하면 조건에 따라 사은품 혜택을 최대 50만 원까지 받을 수 있습니다.</description>
-</item>
-<item>
-<title>SK 인터넷 설치 막힐 때, 날짜부터 속도측정까지</title>
-<link>https://danghh.com/guide/sk-internet-install/</link>
-<guid isPermaLink="true">https://danghh.com/guide/sk-internet-install/</guid>
-<category>인터넷 가입</category>
-<pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
-<description>SK 인터넷 설치는 2026년 12월 기준 신청 때 정한 개통 희망일에 기사가 와서 선을 잇고 모뎀·공유기를 다는 방식이고, 날짜는 SK브로드밴드 고객지원의 「방문일정 변경 및 취소」 메뉴나 고객센터 106에서 바꿉니다. 설치비(약관 이름은 출동비)는 인터넷만 평일 36,300원, 평일 18시 이후·주말·공휴일 45,375원이고, B tv와 같은 날 달면 인터넷 몫이 34,100원입니다(부가세 포함). 설치 뒤 속도는 공유기를 거치지 않고 컴퓨터 1대를 랜선으로 직접 이어 SK브로드밴드 측정 메뉴에서 재야 최저속도 보장 기준에 맞습니다.</description>
 </item>
 </channel>
 </rss>
