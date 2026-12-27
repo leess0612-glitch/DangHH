@@ -6,7 +6,15 @@
 <atom:link href="https://danghh.com/guide/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 <language>ko</language>
-<lastBuildDate>Sat, 26 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>스타일러 렌탈, 스타일러 구독 몇 년이 덜 들까요?</title>
+<link>https://danghh.com/guide/clothing-care-rental/</link>
+<guid isPermaLink="true">https://danghh.com/guide/clothing-care-rental/</guid>
+<category>가전렌탈</category>
+<pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+<description>스타일러 렌탈은 목돈 없이 월 구독료를 내고, 구독 기간 내내 무상 A/S와 케어를 받다가 기간을 마치면 제품이 내 것이 되는 방식이에요. 2026년 12월 기준 6년 약정 월 구독료는 LG 스타일러 3벌 베이직이 35,900원, 삼성 에어드레서 대용량 무상수리서비스가 36,300원이에요. 당현함 사은품 최대 50만 원을 넣으면 6년 총액이 200만 원대 초반으로 내려가요.</description>
+</item>
 <item>
 <title>이사 인터넷 이전설치, 해지 뒤 새 가입이 이득일까요?</title>
 <link>https://danghh.com/guide/moving-internet/</link>
@@ -398,14 +406,6 @@
 <category>약정·해지</category>
 <pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
 <description>SK 인터넷 이전설치는 2026년 12월 기준 빌린 셋톱박스·모뎀·공유기·리모컨을 직접 챙겨 가야 새 집에서 설치되고, 신청은 SK브로드밴드 고객지원의 「이전 설치 신청」 메뉴나 고객센터 106에서 합니다. 이전 출동비(기사 방문비)는 다음 달 요금에 붙으며, 약관 출동비 표에서 2023년 8월 1일부터 적용하는 금액은 인터넷만 평일 36,300원, 평일 18시 이후·주말·공휴일 45,375원입니다(부가세 포함). 새 집이 SK 서비스 지역이 아니거나 쓰던 속도·가격을 못 받으면 약관이 정한 서류를 내고 할인반환금(약정 위약금) 없이 해지할 수 있습니다.</description>
-</item>
-<item>
-<title>LG 인터넷 이전설치, 신청은 언제 하고 얼마 낼까요?</title>
-<link>https://danghh.com/guide/lg-internet-move/</link>
-<guid isPermaLink="true">https://danghh.com/guide/lg-internet-move/</guid>
-<category>약정·해지</category>
-<pubDate>Wed, 09 Dec 2026 09:00:00 +0900</pubDate>
-<description>LG 인터넷 이전설치는 쓰던 LG U+ 인터넷을 새 집으로 옮겨 다는 일로, 2026년 12월 기준 이사 날짜가 정해지면 바로 고객센터 101이나 고객지원의 「홈서비스 설치변경 신청」에서 신청합니다. 이전설치비는 2023년 9월 1일 이후 가입자가 평일 낮에 옮기면 36,300원, 2023년 11월 1일 이후 가입자가 평일 19시 이후·주말·공휴일에 옮기면 45,375원(부가세 포함)이고, 모뎀·공유기·셋톱박스는 직접 챙겨 가야 합니다. 새 주소가 서비스 불가 지역이면 증빙서류를 내고 할인반환금(약정 위약금) 없이 해지할 수 있습니다.</description>
 </item>
 </channel>
 </rss>
