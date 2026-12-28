@@ -6,7 +6,15 @@
 <atom:link href="https://danghh.com/guide/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 <language>ko</language>
-<lastBuildDate>Sun, 27 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>웰스 정수기 렌탈 추천, 슬림원부터 미미 정수기까지</title>
+<link>https://danghh.com/guide/wells-water-recommend/</link>
+<guid isPermaLink="true">https://danghh.com/guide/wells-water-recommend/</guid>
+<category>정수기·렌탈</category>
+<pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+<description>웰스 정수기를 렌탈하면 제품값을 한 번에 내지 않고, 정기 점검과 A/S가 들어간 월 렌탈료로 시작해요. 2026년 12월 기준 교원웰스 공식몰 인기순 앞 세 자리는 슬림원·아이스원·슈퍼쿨링II예요. 이 가운데 슈퍼쿨링II와 아이스원 새 판이 2026년 3월에 나왔어요. 냉온 가성비는 3년 약정 6개월 방문 월 34,900원인 슈퍼쿨링 정수기예요. 당현함에서 렌탈하면 사은품을 최대 50만 원까지 받을 수 있어요.</description>
+</item>
 <item>
 <title>인터넷 약정 확인, 인터넷 약정기간 어디서 볼까요?</title>
 <link>https://danghh.com/guide/internet-contract-check/</link>
@@ -398,14 +406,6 @@
 <category>인터넷 가입</category>
 <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
 <description>BTV 리모컨이 안 먹으면 2026년 12월 기준 SK브로드밴드 공식 안내대로 버튼을 눌러 불빛을 보고, 셋톱박스를 껐다 켠 뒤, 별표와 샵 버튼을 3초 이상 함께 눌러 블루투스로 다시 연결합니다. TV 전원과 소리는 셋톱박스와 TV를 HDMI로 이은 뒤 TV 전원 제어 설정으로 따로 맞춥니다. 그래도 안 되면 통신사 고객센터에 고장 접수를 하고, 깨지거나 잃어버린 리모컨은 B world 리모컨 교체 화면에서 구매한다고 SK브로드밴드 공식 블로그 답변이 안내합니다.</description>
-</item>
-<item>
-<title>리모컨비데 추천 전, 버튼형과 뭐가 다른지 봐요</title>
-<link>https://danghh.com/guide/bidet-remote-type/</link>
-<guid isPermaLink="true">https://danghh.com/guide/bidet-remote-type/</guid>
-<category>가전렌탈</category>
-<pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
-<description>리모컨비데는 손에 들거나 벽에 붙인 무선 리모컨으로 조작하고, 본체 버튼형은 변기 옆에 붙은 조작부를 눌러 씁니다. 2026년 12월 기준 고르는 첫 기준은 누가 앉아서 누르는지이고, 변기 옆이 좁은 집은 사양표 가로 폭을 먼저 봅니다. 쿠쿠는 인스퓨어 비데처럼 같은 이름에 리모컨형 모델을 따로 두며, 확인한 두 짝의 월 렌탈료는 리모컨형이 더 들기도 덜 들기도 했습니다.</description>
 </item>
 </channel>
 </rss>
