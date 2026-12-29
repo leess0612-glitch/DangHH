@@ -202,3 +202,18 @@ tr.on .ap-pick{background:var(--c-strong);border-color:var(--c-strong);color:#ff
 .ap-tabs a.ap-tab-ask{margin-left:auto;padding:7px 14px;border:1px solid var(--c-line);border-radius:8px;background:#FEE500;border-color:#FEE500;color:#191919;font-size:14px;font-weight:700}
 .ap-tabs a.ap-tab-ask:hover{background:#F5DC00;color:#191919}
 @media (max-width:720px){.ap-tabs{flex-wrap:wrap;gap:0}.ap-tabs a{padding:11px 10px 12px;font-size:15px}.ap-tabs a[aria-current="page"]::after{left:10px;right:10px}.ap-tabs a.ap-tab-ask{order:-1;flex:1 0 100%;margin:0 0 8px;padding:10px 12px;text-align:center;font-size:14px}}
+
+/* 12/29 제품 규격 글자 표(정수기 .it-spec 과 같은 모양) — 공홈 사양표를 글자로, 상세 그림보다 위 */
+.ap-spec table{width:100%;border-collapse:collapse;font-size:var(--t-table,15px);line-height:1.5;margin-top:10px}
+.ap-spec th,.ap-spec td{padding:10px 8px;text-align:left;vertical-align:top;border-top:1px solid var(--c-line)}
+.ap-spec tr:last-child th,.ap-spec tr:last-child td{border-bottom:1px solid var(--c-line)}
+.ap-spec th[scope="row"]{width:34%;color:var(--c-sub);font-weight:600}
+.ap-spec td{color:var(--c-body);text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+.ap-spec details{margin-top:0}
+.ap-spec details table{margin-top:0}
+.ap-spec details tr:first-child th,.ap-spec details tr:first-child td{border-top:0}
+.ap-spec summary{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:10px;border:1px solid var(--c-line);border-radius:8px;
+  font-size:14px;font-weight:700;color:var(--c-sub);cursor:pointer;list-style:none}
+.ap-spec summary::-webkit-details-marker{display:none}
+.ap-spec details[open] summary{display:none}
+@media (max-width:720px){.ap-spec th[scope="row"]{width:38%}}
