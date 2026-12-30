@@ -419,7 +419,10 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
         if (r.status === 429) { var 막힘 = new Error('too_many'); 막힘.막힘 = true; throw 막힘; }
         if (!r.ok) return 한번(회 + 1);
         return r.json().catch(function () { return null; }).then(function (답) {
-          return (답 && 답.ok) ? undefined : 한번(회 + 1);
+          if (!답 || 답.ok !== true) return 한번(회 + 1);
+          if (window.dhChatGPTConfirmed) {
+            window.dhChatGPTConfirmed(보낼것.req_id, window.dh시험신청(보낼것.name));
+          }
         });
       }, function () {
         clearTimeout(시간끝);
@@ -431,6 +434,7 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
 
   /* 비상구: 구글로 직접 보내기 (예전 dhSend 그대로, 이름만 바꿈) */
   function 구글직접(payload, 상태알림) {
+    var 읽기모드 = window.dhChatGPTConfirmed ? 'cors' : 'no-cors';
     var 최대횟수 = 3, 한번한도 = 40000, 전체한도 = 45000;
     var 시작 = Date.now();
     var 말하기 = function (문구) {
@@ -454,9 +458,20 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
         단계알림.forEach(function (t) { clearTimeout(t); });
       };
       return fetch(SCRIPT_URL, {
-        method: 'POST', mode: 'no-cors', signal: controller.signal,
+        method: 'POST', mode: 읽기모드, signal: controller.signal,
         body: JSON.stringify(payload)
-      }).then(function () { 치우기(); }, function (err) {
+      }).then(function (응답) {
+        치우기();
+        if (!응답.ok || !window.dhChatGPTConfirmed) return;
+        return 응답.json().then(function (답) {
+          if (답 && 답.result === 'success') {
+            if (window.dhChatGPTConfirmed) {
+              window.dhChatGPTConfirmed(payload.req_id, window.dh시험신청(payload.name));
+            }
+          }
+        }, function () {});
+      }, function (err) {
+        읽기모드 = 'no-cors';
         치우기();
         if (회 >= 최대횟수) return Promise.reject(err);
         말하기('연결이 느려요. 다시 시도 중...');

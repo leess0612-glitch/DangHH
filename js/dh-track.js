@@ -424,3 +424,42 @@ function dhKakao(e, a){
     navigator.sendBeacon('https://danghh-ai.danghh.workers.dev/v', JSON.stringify({ p: location.pathname.slice(0, 120), w: navigator.webdriver ? 1 : 0 }));
   }catch(e){}
 })();
+
+/* ChatGPT 광고: 접수처가 확인한 신청번호 한 건만 기록한다. */
+(function () {
+  if (window.dhChatGPTConfirmed) return;
+  if (location.hostname !== 'danghh.com' && location.hostname !== 'www.danghh.com') return;
+  if (window.DH_BOT || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+
+  var pixelId = 'PWvPxd9zdiBPBY4yAGZJUz';
+  var initialized = false;
+  var sent = new Set();
+
+  function initialize() {
+    if (initialized) return;
+    if (!window.oaiq) {
+      var queue = function () { queue.q.push(arguments); };
+      queue.q = [];
+      window.oaiq = queue;
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://bzrcdn.openai.com/sdk/oaiq.min.js';
+      document.head.appendChild(script);
+    }
+    window.oaiq('init', { pixelId: pixelId });
+    initialized = true;
+  }
+
+  window.dhChatGPTConfirmed = function (requestId, isTest) {
+    if (isTest || !requestId || sent.has(requestId)) return;
+    try {
+      initialize();
+      window.oaiq('measure', 'lead_created', { type: 'customer_action' },
+        { event_id: requestId, opt_out: true });
+      sent.add(requestId);
+    } catch (error) { /* 광고 태그 오류가 상담 접수를 막으면 안 된다. */ }
+  };
+
+  /* 광고 클릭 식별자가 있는 방문에서만 미리 초기화해 다른 페이지로 이동해도 이어진다. */
+  if (new URLSearchParams(location.search).get('oppref')) initialize();
+})();
