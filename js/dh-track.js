@@ -438,6 +438,25 @@ function dhKakao(e, a){
   var initialized = false;
   var sent = new Set();
 
+  // Only pass the ad click reference for a direct fallback submission; never include form fields.
+  var clickRefs = new URLSearchParams(location.search).getAll('oppref');
+  var clickRef = clickRefs.length === 1 && clickRefs[0].trim() ? clickRefs[0] : '';
+  var params = new URLSearchParams(location.search);
+  var testVisit = params.has('oaiq_test_session_id') || params.has('test');
+  try {
+    if (testVisit) sessionStorage.setItem('dh_oai_test_visit', '1');
+    if (clickRefs.length) sessionStorage.setItem('dh_oai_click', clickRef);
+    else clickRef = sessionStorage.getItem('dh_oai_click') || '';
+    testVisit = testVisit || sessionStorage.getItem('dh_oai_test_visit') === '1' ||
+      !!sessionStorage.getItem('dh_sns_test') || sessionStorage.getItem('jdh_test') === '1';
+  } catch (error) { /* Storage may be disabled. */ }
+  window.dhMarkFallbackMeasurement = function (payload) {
+    if (testVisit || window.DH_BOT || navigator.globalPrivacyControl || navigator.doNotTrack === '1' ||
+        window.dh시험신청(payload.name)) return;
+    payload.oai_fallback = { measure: true };
+    if (clickRef) payload.oai_fallback.oppref = clickRef;
+  };
+
   function initialize() {
     if (initialized) return;
     if (!window.oaiq) {

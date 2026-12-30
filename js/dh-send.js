@@ -69,6 +69,8 @@ async function dhSend(payload, 상태알림) {
 
 /* 비상구: 구글로 직접 보내기 (예전 dhSend 그대로, 이름만 바꿈) */
 async function dh구글직접(payload, 상태알림) {
+  try { if (window.dhMarkFallbackMeasurement) window.dhMarkFallbackMeasurement(payload); }
+  catch (error) { /* Measurement must not interrupt submission. */ }
   /* ===== 2026-08-21 고침 =====
      전에는 8초 안에 대답이 없으면 '실패'로 보고 다시 보냈다. 그런데 구글이 느릴 때는
      30~57초까지 걸린다(8/19 실측). 그래서 **접수는 됐는데 손님 화면엔 '오류'** 가 뜨고,

@@ -434,6 +434,8 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
 
   /* 비상구: 구글로 직접 보내기 (예전 dhSend 그대로, 이름만 바꿈) */
   function 구글직접(payload, 상태알림) {
+    try { if (window.dhMarkFallbackMeasurement) window.dhMarkFallbackMeasurement(payload); }
+    catch (error) { /* Measurement must not interrupt submission. */ }
     var 최대횟수 = 3, 한번한도 = 40000, 전체한도 = 45000;
     var 시작 = Date.now();
     var 말하기 = function (문구) {
