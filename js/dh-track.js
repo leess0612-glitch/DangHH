@@ -48,7 +48,19 @@ function dhOnce(key){
 function dhNaver(종류){
   /* 12/23 신청 순간 사람표 — 모든 신청창(dh-send·jdh-send·dh-apply)이 「진짜 접수된 뒤」 시험 신청이 아닐 때만 dhNaver('lead') 를 부르므로 여기서 함께 보낸다
      (보내기 직전 lead_submit 에서 보내면 접수가 실패한 손님도 신청서 손님으로 잡혀 카톡방이 빠진다) */
-  if(종류 === 'lead') dhApplyMark();
+  if(종류 === 'lead'){
+    dhApplyMark();
+    /* 2026-12-30 사장님 「신 계정, 기존 계정, 유튜브 포함 모두 고쳐」 — 메타 신청(Lead)·문의(Contact)와 구글 애즈 신청 전환을
+       「보내기 누름」이 아니라 진짜 접수된 뒤(여기)로 옮김. 실패한 신청이 광고 성과에 섞이지 않게.
+       유튜브 랜딩(go/*)은 화면 조각 dhAdsLead 가 구글 신청 전환을 따로 보내므로(dhTrack.__aw) 구글은 여기서 건너뜀 — dhAds 안에서 막힘. */
+    try{
+      if(!window.DH_BOT && typeof fbq === 'function'){
+        fbq('track', 'Lead', { content_name: DH_PAGE + '/lead_submit' });
+        fbq('track', 'Contact', { content_name: DH_PAGE + '/lead_submit' });
+      }
+    }catch(e){}
+    dhAds('lead_submit');
+  }
   try{
     if(!DH_NAVER_ID || !window.wcs || typeof wcs.trans !== 'function') return;
     if(!window.wcs_add) window.wcs_add = {};
@@ -134,15 +146,16 @@ function dhTrack(action, opts){
   /* 2) 메타 픽셀 */
   if(typeof fbq === 'function'){
     var metaName = { lead_submit:'Lead', kakao_click:'Contact', phone_click:'Contact' }[action];
-    if(metaName) fbq('track', metaName, { content_name: DH_PAGE + '/' + action });
+    if(action === 'lead_submit'){ /* 신청은 접수 성공 뒤 dhNaver('lead') 에서 보냄(2026-12-30) */ }
+    else if(metaName) fbq('track', metaName, { content_name: DH_PAGE + '/' + action });
     else fbq('trackCustom', action, { content_name: DH_PAGE });
     /* 2026-12-04 이성수 사장님 「고쳐. 사이트의 모든 곳」 — 메타 광고 세트가 배우는 「문의(Contact)」에
        신청서 제출도 넣는다. 우리 판정(전화+카톡+신청서)과 메타가 찾는 손님 기준을 같게 맞추기 위함.
        신청(Lead) 신호는 위에서 그대로 따로 나간다(잠재 고객 숫자는 바뀌지 않음). */
-    if(action === 'lead_submit') fbq('track', 'Contact', { content_name: DH_PAGE + '/lead_submit' });
+    /* (신청서 제출의 Contact 도 접수 성공 뒤 dhNaver('lead') 로 옮김 — 2026-12-30) */
   }
   /* 4) 구글 애즈 전환 (2026-12-11) */
-  dhAds(action);
+  if(action !== 'lead_submit') dhAds(action);   /* 신청 전환은 접수 성공 뒤(dhNaver('lead'))에서 — 2026-12-30 */
   /* 3) 네이버 (ID를 채운 경우에만)
      2026-08-28 : 옛 방식 wcs.cnv 는 전환을 번호로만 구분해 신청·카톡·전화가 한 덩어리로 뭉쳤다.
      가이드가 시키는 wcs.trans 로 바꿔 종류를 나눈다.
