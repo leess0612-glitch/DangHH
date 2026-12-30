@@ -86,7 +86,6 @@ async function dh구글직접(payload, 상태알림) {
     if (typeof 상태알림 === 'function') { try { 상태알림(문구); } catch (e) {} }
   };
   let 마지막오류 = null;
-  let 읽기모드 = window.dhChatGPTConfirmed ? 'cors' : 'no-cors';
 
   for (let 회 = 1; 회 <= 최대횟수; 회++) {
     const 남은 = 전체한도 - (Date.now() - 시작);
@@ -99,25 +98,15 @@ async function dh구글직접(payload, 상태알림) {
       setTimeout(function () { 말하기('거의 다 됐어요. 화면을 닫지 말아 주세요'); }, 20000)
     ];
     try {
-      const 응답 = await fetch(SCRIPT_URL, {
-        method: 'POST', mode: 읽기모드, signal: controller.signal,
+      await fetch(SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors', signal: controller.signal,
         body: JSON.stringify(payload)
       });
-      if (응답.ok && window.dhChatGPTConfirmed) {
-        const 답 = await 응답.json().catch(() => null);
-        if (답 && 답.result === 'success') {
-          if (window.dhChatGPTConfirmed) {
-            window.dhChatGPTConfirmed(payload.req_id, window.dh시험신청(payload.name));
-          }
-        }
-      }
       clearTimeout(timeout); 단계알림.forEach(clearTimeout);
       return;
     } catch (err) {
       clearTimeout(timeout); 단계알림.forEach(clearTimeout);
       마지막오류 = err;
-      /* CORS 차단 시 기존 비상 경로와 같은 신청번호로 재시도한다. */
-      읽기모드 = 'no-cors';
       if (회 < 최대횟수) {
         말하기('연결이 느려요. 다시 시도 중...');
         await new Promise(r => setTimeout(r, 회 * 1200));

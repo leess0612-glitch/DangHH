@@ -135,6 +135,9 @@ function dhApplyMark(){
 function dhTrack(action, opts){
  try{
   opts = opts || {};
+  if ((action === 'kakao_click' || action === 'phone_click') && window.dhChatGPTContactClick) {
+    window.dhChatGPTContactClick(action);
+  }
   /* SNS 통계는 누를 때마다 센다(한 번만 세기 장치보다 먼저) — 신청은 입력검사를 통과해 보낼 때(lead_submit) */
   var sns메뉴 = { kakao_click: 'kakao', phone_click: 'phone', lead_submit: 'apply' }[action];
   if(sns메뉴) dhSnsSend('click', sns메뉴);  if(opts.once !== false && !dhOnce(action)) return;
@@ -449,6 +452,15 @@ function dhKakao(e, a){
     window.oaiq('init', { pixelId: pixelId });
     initialized = true;
   }
+
+  window.dhChatGPTContactClick = function (action) {
+    if (action !== 'kakao_click' && action !== 'phone_click') return;
+    try {
+      initialize();
+      window.oaiq('measure', 'custom', { type: 'custom' },
+        { custom_event_name: action, opt_out: true });
+    } catch (error) { /* 클릭과 기존 통계는 계속 동작한다. */ }
+  };
 
   window.dhChatGPTConfirmed = function (requestId, isTest) {
     if (isTest || !requestId || sent.has(requestId)) return;
