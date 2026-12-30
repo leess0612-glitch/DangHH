@@ -8,4 +8,5 @@ n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
 (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','4048280455303580');   /* 당현함 포트폴리오 「당현함 픽셀」 — 광고 계정 당현함 광고(1103190795798508)와 연결됨 */
+fbq('init','1885498002603835');   /* 2026-12-30 새 포트폴리오 유진텔레콤 당현함(1487575160206982) 「당현함v 픽셀」 — 광고 계정 act_1180738691022838(원화)용. 아래 PageView·dh-track 신호가 두 픽셀 모두에 간다 */
 fbq('track','PageView');
