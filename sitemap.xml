@@ -443,6 +443,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://danghh.com/guide/lg-settop-models/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://danghh.com/guide/tv-only-cancel/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
@@ -696,7 +702,7 @@
   </url>
   <url>
     <loc>https://danghh.com/guide/iptv-settop-choice/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
