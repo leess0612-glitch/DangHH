@@ -6,7 +6,15 @@
 <atom:link href="https://danghh.com/guide/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 <language>ko</language>
-<lastBuildDate>Tue, 29 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>미니정수기 고르기, 원룸정수기는 폭과 냉온을 봐요</title>
+<link>https://danghh.com/guide/water-single-household/</link>
+<guid isPermaLink="true">https://danghh.com/guide/water-single-household/</guid>
+<category>정수기·렌탈</category>
+<pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+<description>미니정수기는 렌탈로 받으면 목돈 없이 월 렌탈료로 시작하고, 정해진 주기에 필터도 갈아요. 2026년 12월 기준 당현함 정수기 요금표에서 고른 미니·초소형 여덟 모델은 정수만 나오면 폭 95~124mm, 온수까지 나오면 132~164mm이고, 5년 약정 셀프 기본 월 렌탈료는 12,900~36,900원이에요. 당현함에서 렌탈하면 사은품 혜택을 최대 50만 원까지 받을 수 있어요.</description>
+</item>
 <item>
 <title>TV 해지, 인터넷은 두고 TV만 끊으면 위약금은?</title>
 <link>https://danghh.com/guide/tv-only-cancel/</link>
@@ -398,14 +406,6 @@
 <category>인터넷 가입</category>
 <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
 <description>LG 인터넷 설치는 2026년 12월 기준 LG U+ 고객지원 안내로 설치 가능 지역이면 신청 뒤 개통까지 1~2일 정도 걸리고, 지역에 따라 추가 공사가 필요하면 더 걸릴 수 있습니다. 개통일은 LG U+가 신청을 받아 줄 때 알려 줍니다. 설치비는 평일 9~19시 36,300원, 평일 19시 이후·주말·공휴일 45,375원이고(부가세 포함), 회사 사유로 개통 희망일에서 15일 이상 늦어지면 약관에 따라 설치비가 면제되고 이용료가 할인됩니다.</description>
-</item>
-<item>
-<title>얼음정수기 렌탈 비교, 하루 얼음 양부터 따져요</title>
-<link>https://danghh.com/guide/ice-water-brand-compare/</link>
-<guid isPermaLink="true">https://danghh.com/guide/ice-water-brand-compare/</guid>
-<category>정수기·렌탈</category>
-<pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
-<description>얼음정수기 렌탈은 제품값을 한 번에 내지 않고 월 렌탈료로 시작하며, 브랜드는 하루 얼음 양·얼음 크기·놓을 자리 폭 순서로 견주면 좁혀집니다. 2026년 12월 기준 공식 표기가 kg인 모델 가운데 하루 얼음 양은 청호나이스 옴니 플러스 아이스가 약 7.7kg(770알)으로 가장 넉넉하고, 폭은 SK매직 MEGA ICE mini가 195mm로 여섯 모델 중 가장 좁습니다. 당현함에서 얼음정수기 렌탈을 신청하면 사은품 혜택을 최대 50만 원까지 받을 수 있습니다.</description>
 </item>
 </channel>
 </rss>
