@@ -11,7 +11,7 @@
      창 기억(dh_fwd_ref)에 넘겨, 인터넷 화면이 이 주소 대신 그것을 「들어온 곳」으로 씀 -->
 <script>try{sessionStorage.setItem('dh_fwd_ref',JSON.stringify({r:document.referrer||'',t:Date.now()}));}catch(e){}</script>
 <script>location.replace('../internet-find.html' + location.search + (/^#(hubEtc|etc)$/.test(location.hash) ? '#etc' : ''));</script>
-<meta http-equiv="refresh" content="0; url=../internet-find.html">
+<noscript><meta http-equiv="refresh" content="0; url=../internet-find.html"></noscript>
 </head>
 <body><p><a href="../internet-find.html">AI 맞춤추천으로 이동</a></p></body>
 </html>

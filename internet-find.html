@@ -8,7 +8,9 @@ if(navigator.webdriver===true){window.DH_BOT=true;window['ga-disable-G-NBGKQ2Y30
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NBGKQ2Y301"></script>
 <script>/* 12/31 옛 주소(recommend/)에서 넘어왔으면 그 화면이 받은 「들어온 곳」을 씀(10초 안, 한 번만) — 검색·글·광고 출처가 「우리 화면」으로 바뀌지 않게 */
 (function(){try{var f=JSON.parse(sessionStorage.getItem('dh_fwd_ref')||'null');sessionStorage.removeItem('dh_fwd_ref');
-if(f&&Date.now()-f.t<10000&&/\/recommend\/?/.test(document.referrer))window.DH_REF=f.r||'';}catch(e){}})();</script>
+if(f&&Date.now()-f.t<10000&&/\/recommend\/?/.test(document.referrer)){window.DH_REF=f.r||'';
+/* 검수 3회 — 네이버 통계(wcs)·클래리티·메타는 들어온 곳을 바꿔 넣을 칸이 없어, 이 화면의 document.referrer 자체를 원래 출처로 둠 */
+try{Object.defineProperty(document,'referrer',{configurable:true,get:function(){return window.DH_REF;}});}catch(e2){}}}catch(e){}})();</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -760,8 +762,9 @@ html.fd-loading .dhai-fab{display:none!important}
        이 탭에서 손님이 직접 끝낸 결과(새로 고침 포함)는 탭 기억(dh_fd_mine)으로 알아봄 */
     var 내결과 = false;
     try {
-      if (!열림) sessionStorage.setItem('dh_fd_mine', location.hash);
-      내결과 = !열림 || sessionStorage.getItem('dh_fd_mine') === location.hash;
+      /* 12/31 다른 렌탈을 보는 중엔 주소가 #etc 라, 결과 주소(결과해시)로 견줌 */
+      if (!열림) sessionStorage.setItem('dh_fd_mine', 결과해시);
+      내결과 = !열림 || sessionStorage.getItem('dh_fd_mine') === 결과해시;
     } catch (e) { 내결과 = !열림; }
     window.DH_KK_PICKS = window.DH_KK_PICKS || {};
     var 찾기글 = '[AI 맞춤추천 · 인터넷]\n고른 조건: ' + 답요약() + (v ? '\n추천: ' + 상품이름(v, 자료) + ' · 월 ' + 돈(v.월) + '원 · ' + (v.결합 ? '휴대폰결합' : '결합 없음') + ' · 사은품 ' + v.사은품 + '만원' + (v.유심 ? ' · 유심 번호이동 ' + v.유심 + '만원' : '') : '\n(요금을 못 불러와 조건만)');
