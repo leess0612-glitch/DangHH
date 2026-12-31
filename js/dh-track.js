@@ -62,7 +62,23 @@ function dhNaver(종류){
     dhAds('lead_submit');
   }
   try{
-    if(window.DH_BOT || !DH_NAVER_ID || !window.wcs || typeof wcs.trans !== 'function') return;   /* DH_BOT = 로봇 또는 회사 아이피(12/31) */
+    if(window.DH_BOT || !DH_NAVER_ID) return;   /* DH_BOT = 로봇 또는 회사 아이피(12/31) */
+    if(!window.wcs || typeof wcs.trans !== 'function'){
+      /* 12/31 네이버 스크립트를 회사인지 답(최대 1.5초) 뒤에 부르므로, 그 사이 누른 전환은 버리지 않고
+         답을 받은 뒤 스크립트가 올 때까지(최대 8초) 기다렸다가 회사가 아닐 때 한 번만 보낸다(검수에서 찾음) */
+      var 기다림 = window.DH_INSIDE_READY;
+      if(기다림){
+        기다림.then(function(){
+          var 남은 = 40;
+          (function 봄(){
+            if(window.DH_BOT) return;
+            if(window.wcs && typeof wcs.trans === 'function'){ try{ if(!window.wcs_add) window.wcs_add = {}; wcs_add['wa'] = DH_NAVER_ID; wcs.trans({ type: 종류 }); }catch(e){} return; }   /* dhNaver 를 다시 부르면 신청(lead)의 메타·구글 신호가 두 번 나가므로 네이버만 */
+            if(--남은 > 0) setTimeout(봄, 200);
+          })();
+        });
+      }
+      return;
+    }
     if(!window.wcs_add) window.wcs_add = {};
     wcs_add['wa'] = DH_NAVER_ID;
     var _conv = {};
