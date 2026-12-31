@@ -61,6 +61,8 @@
   });
 })(window);
 
+/* 아래 메타 픽셀은 window.DH_NO_PIXEL 인 화면(개인정보처리방침·이용약관 — 원래 픽셀 없음)에서는 붙이지 않는다. 회사 확인(위)만 쓴다(12/31) */
+if(!window.DH_NO_PIXEL){
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
@@ -71,3 +73,4 @@ fbq('init','1885498002603835');   /* 2026-12-30 새 포트폴리오 유진텔레
 /* 방문(PageView)은 회사인지 답을 받은 뒤 보낸다(회사면 fbq 가 빈 함수라 안 나감) */
 if(window.DH_INSIDE_READY) window.DH_INSIDE_READY.then(function(){ if(!window.DH_BOT) fbq('track','PageView'); });
 else if(!window.DH_BOT) fbq('track','PageView');
+}
