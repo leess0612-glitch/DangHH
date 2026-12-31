@@ -19,6 +19,8 @@
     w['ga-disable-G-NBGKQ2Y301'] = true; w['ga-disable-AW-18623969359'] = true;
     w.fbq = w._fbq = function(){};
     try{ if(typeof w.clarity === 'function') w.clarity('stop'); }catch(e){}
+    /* 구글 광고 재방문 표시(viewthroughconversion·rmkt)는 ga-disable 로 안 막혀서 동의 거부로 막는다. 화면의 gtag 는 DH_BOT 이면 아무것도 안 넣으므로 dataLayer 에 직접 넣는다 */
+    try{ w.dataLayer = w.dataLayer || []; (function(){ w.dataLayer.push(arguments); })('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' }); }catch(e){}
   }
   function 적기(안){
     try{ sessionStorage.setItem(기억칸, 안 ? '1' : '0'); }catch(e){}
