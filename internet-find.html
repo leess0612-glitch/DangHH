@@ -730,7 +730,15 @@ html.fd-loading .dhai-fab{display:none!important}
           값: { 프모: v.월 }
         } : { 브랜드: '인터넷 찾기', 이름: '요금 못 불러옴', 조건: 답요약() }]);
       }
-      if (typeof window.신청창열기 === 'function') window.신청창열기();
+      if (typeof window.신청창열기 === 'function') {
+        window.신청창열기();
+        /* 12/31 같은 화면에 다른 렌탈 칸이 생겨, 거기서 렌탈로 바꿔 둔 신청창 갈래를 인터넷으로 되돌림 */
+        var 인갈 = document.getElementById('tab-internet'), 렌갈 = document.getElementById('tab-rental');
+        if (인갈 && 렌갈 && typeof toggleService === 'function') {
+          if (!인갈.classList.contains('active')) toggleService('internet');
+          if (렌갈.classList.contains('active')) toggleService('rental');
+        }
+      }
       else location.href = 'tel:1600-4670';
     });
     /* 결과 주소 — 답을 주소 뒤(#r=…)에 남겨, 다시 열거나 가족에게 보내도 같은 결과가 열립니다(아정당·다주다 결과 주소 방식) */
@@ -1008,14 +1016,14 @@ window.렌탈신청창열기 = window.렌탈신청창열기 || function () {
   var 묻기 = document.getElementById('fdAsk'), 결과 = document.getElementById('fdResult'), 기타 = document.getElementById('hubEtc'), 소개 = document.getElementById('fdSub');
   if (!탭.length || !묻기 || !결과 || !기타) return;
   var 인터넷소개 = 소개 ? 소개.textContent : '';
-  var 결과보임 = null, 앞해시 = '';   /* 인터넷 결과 주소(#r=…)는 다른 렌탈을 봤다가 돌아와도 그대로 살림 — 결과 복사·카톡 번호가 이 주소를 씀 */
+  var 결과보임 = false, 앞해시 = '';   /* 인터넷 결과 주소(#r=…)는 다른 렌탈을 봤다가 돌아와도 그대로 살림 — 결과 복사·카톡 번호가 이 주소를 씀 */
   function 보기(어느, 기록) {
     var 기타보기 = 어느 === 'etc';
     if (기타보기 === !기타.hidden) return;
-    if (기타보기) { 결과보임 = !결과.hidden; 묻기.hidden = true; 결과.hidden = true; 기타.hidden = false; }
+    if (기타보기) { 결과보임 = !결과.hidden; 기타.hidden = false; 묻기.hidden = true; 결과.hidden = true; }
     else {
       기타.hidden = true;
-      if (결과보임) 결과.hidden = false; else 묻기.hidden = false;
+      결과.hidden = !결과보임; 묻기.hidden = 결과보임;
     }
     탭.forEach(function (a) { if (a.getAttribute('data-tab') === 어느) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (소개) 소개.textContent = 기타보기 ? '비데·공기청정기 등은 질문 없이 상담원이 맞춰 드려요' : 인터넷소개;
@@ -1025,6 +1033,14 @@ window.렌탈신청창열기 = window.렌탈신청창열기 || function () {
     }
     try { if (window.gtag) window.gtag('event', 'finder_tab', { to: 어느 }); } catch (e) {}
   }
+  /* 결과지킴 — 「찾고 있어요」(2초)나 결과 주소 불러오기 중에 다른 렌탈로 옮겨도, 늦게 뜬 인터넷 결과가 칸을 덮지 않게.
+     다른 렌탈을 보는 동안 결과·질문 칸이 열리면 다시 닫고 「결과 있음」만 기억, 주소도 #etc 로 되돌림 */
+  if (window.MutationObserver) new MutationObserver(function () {
+    if (기타.hidden) { 결과보임 = !결과.hidden; return; }
+    if (!결과.hidden) { 결과보임 = true; 결과.hidden = true; }
+    if (!묻기.hidden) { 결과보임 = false; 묻기.hidden = true; }
+    if (/^#r=/.test(location.hash)) { 앞해시 = location.hash; try { history.replaceState(null, '', location.pathname + location.search + '#etc'); } catch (e) {} }
+  }).observe(document.getElementById('finder'), { subtree: true, attributes: true, attributeFilter: ['hidden'] });
   탭.forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); 보기(a.getAttribute('data-tab'), true); });
   });
