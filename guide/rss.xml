@@ -6,7 +6,15 @@
 <atom:link href="https://danghh.com/guide/rss.xml" rel="self" type="application/rss+xml"/>
 <description>인터넷 가입 순서, 결합할인, 약정 위약금, 정수기·가전렌탈 고르는 법을 통신사와 렌탈 브랜드 공식 자료 기준으로 정리한 당현함 가이드입니다.</description>
 <language>ko</language>
-<lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 09:00:00 +0900</lastBuildDate>
+<item>
+<title>가게 와이파이 손님용 분리, 게스트 와이파이 되는 범위</title>
+<link>https://danghh.com/guide/store-wifi-split/</link>
+<guid isPermaLink="true">https://danghh.com/guide/store-wifi-split/</guid>
+<category>인터넷 가입</category>
+<pubDate>Thu, 31 Dec 2026 09:00:00 +0900</pubDate>
+<description>가게 와이파이는 공유기의 게스트 와이파이 기능이 있으면 인터넷 회선 하나로 손님용과 업무용을 나눌 수 있어요. 2026년 12월 기준 SK브로드밴드 공식 블로그는 이 기능의 지원 여부와 나뉘는 범위가 공유기마다 다르다고 안내해서, 공유기 이름부터 확인하는 것이 첫 단계예요. 회선부터 따로 두려면 100M 3년 약정 기준 월 22,000원(공유기 임대료 빼고)이 더 들어요.</description>
+</item>
 <item>
 <title>미니정수기 고르기, 원룸정수기는 폭과 냉온을 봐요</title>
 <link>https://danghh.com/guide/water-single-household/</link>
@@ -398,14 +406,6 @@
 <category>인터넷 가입</category>
 <pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
 <description>LG 인터넷 가입은 2026년 12월 기준 LG U+ 온라인, 고객센터 전화, 판매점에서 명의자 본인 이름으로 할 수 있고(LG U+ 매장은 가기 전에 확인), 설치 가능 지역이면 신청 뒤 개통까지 1~2일 정도 걸립니다. 500M 인터넷 3년 약정은 결합이 없으면 공식 정가 월 33,000원, U+ 휴대폰과 참 쉬운 가족 결합을 하면 월 23,100원입니다(부가세 포함). 평일 낮(9~19시) 설치비 36,300원을 더하고 당현함 사은품 최대치 23만 원을 빼면 3년 994,300원, 휴대폰 결합이면 637,900원이며, 사은품은 설치가 끝나고 오후 5시 30분 전에 당현함에 연락하면 그날, 넘기면 다음 날 계좌이체로 받습니다.</description>
-</item>
-<item>
-<title>커피머신 렌탈, 사무실·가정용은 무엇부터 볼까요?</title>
-<link>https://danghh.com/guide/coffee-machine-rental/</link>
-<guid isPermaLink="true">https://danghh.com/guide/coffee-machine-rental/</guid>
-<category>가전렌탈</category>
-<pubDate>Sun, 13 Dec 2026 09:00:00 +0900</pubDate>
-<description>커피머신 렌탈은 가정용·사무실 모델을 목돈 없이 월 요금으로 들이고, 방문 관리와 직접 관리 가운데 맞는 쪽을 고르는 방법입니다. 2026년 12월 기준 당현함 요금표에서 가정용은 필립스·쿠쿠처럼 택배로 받는 모델이 있고, 사무실은 4개월마다 방문 관리가 붙는 현대큐밍 모델을 고를 수 있습니다. 업소용 반자동·전자동은 선납금이 붙는 모델도 있어 견적을 받고, 당현함 렌탈 사은품은 최대 50만 원입니다.</description>
 </item>
 </channel>
 </rss>
