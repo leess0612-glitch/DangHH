@@ -233,7 +233,7 @@ function 구글광고인가() {
      { 직접:true }       -> 어디서 왔는지 알 수 없다 (주소 직접 입력·앱에서 열기)
      { summary, source } -> 다른 사이트에서 넘어왔다                    */
 function 넘어온곳찾기() {
-  var 주소 = document.referrer || '';
+  var 주소 = (window.DH_REF != null ? window.DH_REF : document.referrer) || '';  /* 12/31 옛 recommend/ 넘김 */
   if (!주소) return { 직접: true };
   var 집 = '';
   try { 집 = new URL(주소).hostname.replace(/^www\./, ''); }
@@ -372,7 +372,7 @@ function 카페글(주소객체) {
    우리 페이지끼리 이동한 경우는 부르는 쪽(넘어온곳찾기)이 먼저 걸러 준다 */
 function 거쳐온글() {
   var 빈것 = { 글: '', 낱말: '' };
-  var 주소 = document.referrer || '';
+  var 주소 = (window.DH_REF != null ? window.DH_REF : document.referrer) || '';  /* 12/31 옛 recommend/ 넘김 */
   if (!주소) return 빈것;
   var 객체;
   try { 객체 = new URL(주소); } catch (e) { return 빈것; }

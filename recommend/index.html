@@ -7,11 +7,9 @@
 <title>AI 맞춤추천 | 당현함</title>
 <!-- 2026-12-31 사장님 「두번째 페이지는 삭제해」 — 고르기 화면을 없애고 인터넷 AI 맞춤추천 한 화면(탭: 인터넷·정수기·다른 렌탈)으로 모음.
      옛 주소(광고·글·즐겨찾기)로 오면 그 화면으로 넘김. #hubEtc 는 「다른 렌탈」 탭으로 -->
-<!-- 검수 1회 ③ — 넘기기 전에 어디서 왔는지(검색·글·광고)를 여기서 먼저 적어 둠. 넘긴 뒤에는 이 주소가 「우리 화면」으로 보여 출처가 지워지기 때문 -->
-<script>if(navigator.webdriver===true){window.DH_BOT=true;}</script>
-<script>var DH_PAGE = 'danghh-recommend-redirect';</script>
-<script src="../js/dh-track.js?v=11"></script>
-<script src="../js/dh-inflow.js?v=74"></script>
+<!-- 검수 2회 — 통계 부품은 여기서 돌리지 않음(광고 방문이 두 번 세어짐). 대신 처음 들어온 곳(검색·글·광고 앞 화면)을
+     창 기억(dh_fwd_ref)에 넘겨, 인터넷 화면이 이 주소 대신 그것을 「들어온 곳」으로 씀 -->
+<script>try{sessionStorage.setItem('dh_fwd_ref',JSON.stringify({r:document.referrer||'',t:Date.now()}));}catch(e){}</script>
 <script>location.replace('../internet-find.html' + location.search + (/^#(hubEtc|etc)$/.test(location.hash) ? '#etc' : ''));</script>
 <meta http-equiv="refresh" content="0; url=../internet-find.html">
 </head>

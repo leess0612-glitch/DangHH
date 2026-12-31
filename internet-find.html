@@ -6,11 +6,14 @@
 <script>/* 2026-09-22 — 프로그램이 자동으로 조종하는 브라우저(사이트 확인용)의 방문·신청은 구글·메타·네이버 통계에 넣지 않습니다. 손님 브라우저는 그대로 셉니다. */
 if(navigator.webdriver===true){window.DH_BOT=true;window['ga-disable-G-NBGKQ2Y301']=true;window.fbq=window._fbq=function(){};}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NBGKQ2Y301"></script>
+<script>/* 12/31 옛 주소(recommend/)에서 넘어왔으면 그 화면이 받은 「들어온 곳」을 씀(10초 안, 한 번만) — 검색·글·광고 출처가 「우리 화면」으로 바뀌지 않게 */
+(function(){try{var f=JSON.parse(sessionStorage.getItem('dh_fwd_ref')||'null');sessionStorage.removeItem('dh_fwd_ref');
+if(f&&Date.now()-f.t<10000&&/\/recommend\/?/.test(document.referrer))window.DH_REF=f.r||'';}catch(e){}})();</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-NBGKQ2Y301');
+  gtag('config', 'G-NBGKQ2Y301', window.DH_REF != null ? { page_referrer: window.DH_REF } : {});
 </script>
 
 <!-- Meta Pixel Code (공용 부품 js/dh-meta.js) -->
@@ -22,7 +25,7 @@ if(navigator.webdriver===true){window.DH_BOT=true;window['ga-disable-G-NBGKQ2Y30
 <script>/* 이 화면을 통계에서 부를 이름 */
 var DH_PAGE = 'danghh-internet-find';</script>
 <script src="js/dh-track.js?v=11"></script>
-<script src="js/dh-inflow.js?v=74"></script>
+<script src="js/dh-inflow.js?v=75"></script>
 <script src="js/dh-nocash.js?v=70"></script>
 <script src="js/dh-topnav.js?v=10"></script>
 <script src="js/dh-find.js?v=17"></script>
@@ -484,7 +487,8 @@ html.fd-loading .dhai-fab{display:none!important}
      떠 있는 단추를 누른 화면도 이것으로 남는다(GA 에는 finder_float 이벤트로도 남음) */
   var 들어온화면 = '';
   try {
-    var 앞 = document.referrer ? new URL(document.referrer) : null;
+    var 앞주소 = window.DH_REF != null ? window.DH_REF : document.referrer;
+    var 앞 = 앞주소 ? new URL(앞주소) : null;
     if (앞 && 앞.host === location.host && !/internet-find/.test(앞.pathname)) { 들어온화면 = decodeURIComponent(앞.pathname); sessionStorage.setItem('dh_find_from', 들어온화면); }
     else 들어온화면 = sessionStorage.getItem('dh_find_from') || '';
   } catch (e) {}
@@ -658,9 +662,10 @@ html.fd-loading .dhai-fab{display:none!important}
     Promise.all([준비, new Promise(function (ok) { setTimeout(ok, 2100); })]).then(function () { clearInterval(돌기); document.documentElement.classList.remove('fd-loading'); 그리기(); });
   }
 
+  function 기타보는중() { var e = document.getElementById('hubEtc'); return !!(e && !e.hidden); }
   function 그리기() {
     묻는칸.hidden = true;
-    결과칸.hidden = false;
+    if (기타보는중()) { if (window.dhFdHeld) window.dhFdHeld(); } else 결과칸.hidden = false;
     var 칩 = '<div class="fd-chips">' + ['phone', 'usim', 'people', 'tv', 'pri'].map(function (k) {
       return '<span class="fd-chip">' + 막(이름[k][답[k]]) + '</span>';
     }).join('') + '</div>';
@@ -717,8 +722,10 @@ html.fd-loading .dhai-fab{display:none!important}
 
   function 묶기(v) {
     var 제목 = document.getElementById('fdR');
-    제목.focus({ preventScroll: true });
-    결과칸.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (!기타보는중()) {
+      제목.focus({ preventScroll: true });
+      결과칸.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }
 
     document.getElementById('fdApply').addEventListener('click', function () {
       통계('finder_apply');
@@ -742,7 +749,9 @@ html.fd-loading .dhai-fab{display:none!important}
       else location.href = 'tel:1600-4670';
     });
     /* 결과 주소 — 답을 주소 뒤(#r=…)에 남겨, 다시 열거나 가족에게 보내도 같은 결과가 열립니다(아정당·다주다 결과 주소 방식) */
-    try { history.replaceState(null, '', '#r=' + 열쇠들.map(function (k) { return 답[k]; }).join('.')); } catch (e) {}
+    var 결과해시 = '#r=' + 열쇠들.map(function (k) { return 답[k]; }).join('.');
+    if (기타보는중()) { if (window.dhFdHeld) window.dhFdHeld(결과해시); }
+    else { try { history.replaceState(null, '', 결과해시); } catch (e) {} }
     /* 전환 기록(kakao_click·phone_click)은 dh-track.js 가 tel:·카톡 링크 누름을 알아서 잡으므로 여기선 찾기 통계만 */
     var 톡 = document.getElementById('fdKakao'), 콜 = document.getElementById('fdTel');
     if (톡) 톡.addEventListener('click', function () { 통계('finder_kakao'); });
@@ -1020,7 +1029,7 @@ window.렌탈신청창열기 = window.렌탈신청창열기 || function () {
   function 보기(어느, 기록) {
     var 기타보기 = 어느 === 'etc';
     if (기타보기 === !기타.hidden) return;
-    if (기타보기) { 결과보임 = !결과.hidden; 기타.hidden = false; 묻기.hidden = true; 결과.hidden = true; }
+    if (기타보기) { 결과보임 = 결과보임 || !결과.hidden; 기타.hidden = false; 묻기.hidden = true; 결과.hidden = true; document.documentElement.classList.remove('fd-loading'); }
     else {
       기타.hidden = true;
       결과.hidden = !결과보임; 묻기.hidden = 결과보임;
@@ -1033,6 +1042,7 @@ window.렌탈신청창열기 = window.렌탈신청창열기 || function () {
     }
     try { if (window.gtag) window.gtag('event', 'finder_tab', { to: 어느 }); } catch (e) {}
   }
+  window.dhFdHeld = function (해시) { 결과보임 = true; if (해시) 앞해시 = 해시; };
   /* 결과지킴 — 「찾고 있어요」(2초)나 결과 주소 불러오기 중에 다른 렌탈로 옮겨도, 늦게 뜬 인터넷 결과가 칸을 덮지 않게.
      다른 렌탈을 보는 동안 결과·질문 칸이 열리면 다시 닫고 「결과 있음」만 기억, 주소도 #etc 로 되돌림 */
   if (window.MutationObserver) new MutationObserver(function () {
