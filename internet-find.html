@@ -8,7 +8,8 @@ if(navigator.webdriver===true){window.DH_BOT=true;window['ga-disable-G-NBGKQ2Y30
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NBGKQ2Y301"></script>
 <script>/* 12/31 옛 주소(recommend/)에서 넘어왔으면 그 화면이 받은 「들어온 곳」을 씀(10초 안, 한 번만) — 검색·글·광고 출처가 「우리 화면」으로 바뀌지 않게 */
 (function(){try{var f=JSON.parse(sessionStorage.getItem('dh_fwd_ref')||'null');sessionStorage.removeItem('dh_fwd_ref');
-if(f&&Date.now()-f.t<10000&&/\/recommend\/?/.test(document.referrer)){window.DH_REF=f.r||'';
+if(f&&Date.now()-f.t<60000)sessionStorage.setItem('dh_fwd_ok',JSON.stringify(f));else f=JSON.parse(sessionStorage.getItem('dh_fwd_ok')||'null');
+if(f&&/\/recommend\/?/.test(document.referrer)){window.DH_REF=f.r||'';
 /* 검수 3회 — 네이버 통계(wcs)·클래리티·메타는 들어온 곳을 바꿔 넣을 칸이 없어, 이 화면의 document.referrer 자체를 원래 출처로 둠 */
 try{Object.defineProperty(document,'referrer',{configurable:true,get:function(){return window.DH_REF;}});}catch(e2){}}}catch(e){}})();</script>
 <script>
@@ -1021,6 +1022,31 @@ window.렌탈신청창열기 = window.렌탈신청창열기 || function () {
 })();
 </script>
 <script>
+/* 검수 4회 — 신청창을 어디서 열든 갈래를 지금 보는 탭에 맞춤: 다른 렌탈이면 렌탈, 인터넷이면 인터넷.
+   인터넷 쪽에서 열 때 다른 렌탈에서 담아 둔 「AI 맞춤추천 · 상담 요청」은 비움 */
+(function () {
+  var 원 = window.신청창열기;
+  if (typeof 원 !== 'function' || 원.__탭맞춤) return;
+  var 새 = function () {
+    var 결과 = 원.apply(this, arguments);
+    var 기타 = document.getElementById('hubEtc'), 렌탈쪽 = !!(기타 && !기타.hidden);
+    var 인 = document.getElementById('tab-internet'), 렌 = document.getElementById('tab-rental');
+    if (인 && 렌 && typeof toggleService === 'function') {
+      var 켤 = 렌탈쪽 ? 렌 : 인, 끌 = 렌탈쪽 ? 인 : 렌;
+      if (!켤.classList.contains('active')) toggleService(렌탈쪽 ? 'rental' : 'internet');
+      if (끌.classList.contains('active')) toggleService(렌탈쪽 ? 'internet' : 'rental');
+    }
+    try {
+      if (!렌탈쪽 && window.고른제품 && window.고른제품비우기) {
+        var g = window.고른제품();
+        if (g.length && g.every(function (x) { return x && x.브랜드 === 'AI 맞춤추천'; })) window.고른제품비우기();
+      }
+    } catch (e) {}
+    return 결과;
+  };
+  새.__탭맞춤 = true;
+  window.신청창열기 = 새;
+})();
 /* 12/31 사장님 「다른 렌탈을 누르면 페이지 이동 말고 이 화면 안에서」 — 인터넷 ↔ 다른 렌탈 탭은 주소를 옮기지 않고 칸만 바꿈.
    주소 끝 #etc(옛 recommend/#hubEtc 포함)로 들어오면 다른 렌탈 칸부터 보여 줌 */
 (function () {
@@ -1039,10 +1065,8 @@ window.렌탈신청창열기 = window.렌탈신청창열기 || function () {
     }
     탭.forEach(function (a) { if (a.getAttribute('data-tab') === 어느) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (소개) 소개.textContent = 기타보기 ? '비데·공기청정기 등은 질문 없이 상담원이 맞춰 드려요' : 인터넷소개;
-    if (기록) {
-      if (기타보기 && !/^#(etc|hubEtc)$/.test(location.hash)) 앞해시 = location.hash;
-      try { history.replaceState(null, '', location.pathname + location.search + (기타보기 ? '#etc' : 앞해시)); } catch (e) {}
-    }
+    if (기타보기 && /^#r=/.test(location.hash)) 앞해시 = location.hash;
+    if (기록 || !기타보기) { try { history.replaceState(null, '', location.pathname + location.search + (기타보기 ? '#etc' : 앞해시)); } catch (e) {} }
     try { if (window.gtag) window.gtag('event', 'finder_tab', { to: 어느 }); } catch (e) {}
   }
   window.dhFdHeld = function (해시) { 결과보임 = true; if (해시) 앞해시 = 해시; };
@@ -1058,7 +1082,14 @@ window.렌탈신청창열기 = window.렌탈신청창열기 || function () {
     a.addEventListener('click', function (e) { e.preventDefault(); 보기(a.getAttribute('data-tab'), true); });
   });
   if (/^#(etc|hubEtc)$/.test(location.hash)) 보기('etc', false);
-  window.addEventListener('hashchange', function () { if (/^#(etc|hubEtc)$/.test(location.hash)) 보기('etc', false); else if (!기타.hidden) 보기('net', false); });
+  window.addEventListener('hashchange', function (e) {
+    if (/^#(etc|hubEtc)$/.test(location.hash)) {
+      var 옛 = /#r=[a-z.]+$/.exec((e && e.oldURL) || '');
+      if (옛 && 기타.hidden) 앞해시 = 옛[0];
+      보기('etc', false);
+      try { history.replaceState(null, '', location.pathname + location.search + '#etc'); } catch (e2) {}
+    } else if (!기타.hidden) { 앞해시 = /^#r=/.test(location.hash) ? location.hash : 앞해시; 보기('net', false); }
+  });
 })();
 </script>
 <script src='js/dh-aichat.js?v=21' defer></script>
