@@ -661,7 +661,7 @@
   /* 「AI 맞춤추천」 — 12/31 고르기 화면(recommend/)을 없애고 화면에 맞는 찾기로 바로. 인터넷 찾기·정수기 찾기 안에서는 띄우지 않음(위 탭이 있음) */
   var 찾기주소 = 뿌리 + (function (길) {
     if (/\/guide\/internet-/.test(길)) return 'internet-find.html';   /* 인터넷+정수기 결합 글 등은 인터넷 */
-    if (/water|purifier|ice-maker/i.test(길)) return 'water/find.html';
+    if (/water|purifier/i.test(길) || /^\/rental(-[a-z]+)?(\.html)?$/.test(길)) return 'water/find.html';   /* 정수기렌탈 첫 화면(rental.html·rental-c.html)도 정수기 */
     if (/\/appliance\/|rental|subscription|bidet|clothing|coffee|humidifier|massage|mattress|refrigerator|robot-vacuum|washer|as-visit/i.test(길)) return 'internet-find.html#etc';
     return 'internet-find.html';
   })(location.pathname);

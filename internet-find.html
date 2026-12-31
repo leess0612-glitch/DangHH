@@ -1041,6 +1041,10 @@ window.렌탈신청창열기 = window.렌탈신청창열기 || function () {
         var g = window.고른제품();
         if (g.length && g.every(function (x) { return x && x.브랜드 === 'AI 맞춤추천'; })) window.고른제품비우기();
       }
+      if (렌탈쪽 && window.고른제품 && window.고른제품비우기) {   /* 반대로 렌탈 쪽에선 인터넷 결과(브랜드=통신사 이름·「인터넷 찾기」)를 비움 — 이 화면에 담기는 건 이 둘뿐 */
+        var h = window.고른제품();
+        if (h.length && !h.some(function (x) { return x && x.브랜드 === 'AI 맞춤추천'; })) window.고른제품비우기();
+      }
     } catch (e) {}
     return 결과;
   };
