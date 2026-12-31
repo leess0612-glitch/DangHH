@@ -659,7 +659,7 @@
     return r.width > 0 && r.height > 0;
   }
   /* 「AI 맞춤추천」 — 어느 화면이든 첫 고르기 화면(recommend/)으로. 고르기 화면·인터넷 찾기·정수기 찾기 안에서는 띄우지 않음(위 갈림 단추가 있음) */
-  var 찾기주소 = 뿌리 + 'recommend/';  /* 12/21 — 어느 화면이든 먼저 「인터넷 / 정수기 / 다른 렌탈」 고르는 첫 화면으로 */
+  var 찾기주소 = 뿌리 + 'internet-find.html';  /* 12/31 고르기 화면(recommend/) 없앰 — 인터넷 AI 맞춤추천 한 화면(탭으로 정수기·다른 렌탈)으로 */
   var 찾기있음 = !/\/(internet-find(-test)?(\.html)?|recommend\/(index\.html|test\.html)?|water\/find(-test)?\.html)\/?$/.test(location.pathname);
   var 찾기아이콘 = '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></i>';
   function 찾기링크(클래스, 글) {

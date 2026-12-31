@@ -256,12 +256,24 @@ html.fd-loading .dhai-fab{display:none!important}
 .fd-fold>summary{color:#DC2626}
 </style>
 
+<style>
+/* ═════ 다른 렌탈 칸 (12/31 고르기 화면에서 옮겨 옴 — 탭으로 같은 화면에서 바뀜) ═════ */
+.hub-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hub-chip{min-height:44px;padding:0 14px;border:1px solid var(--c-line,#D5DAE1);border-radius:999px;background:#fff;color:var(--c-body,#0F172A);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hub-chip[aria-pressed="true"]{border-color:var(--c-strong,#1257C9);background:var(--c-strong-bg,#EFF6FF);color:var(--c-strong,#1257C9)}
+.hub-chip[aria-pressed="true"]::before{content:"✓ "}
+.hub-chip:focus-visible{outline:3px solid var(--c-strong,#1257C9);outline-offset:2px}
+.hub-picked{margin:-8px 0 0;font-size:14px;color:var(--c-sub,#465368);word-break:keep-all}
+.hub-picked b{color:var(--c-title,#0F172A)}
+.hub-apply-idle{box-shadow:none}
+.fd-tabs a{cursor:pointer}
+</style>
 <main class="fd" id="finder">
   <div class="fd-wrap">
     <div class="fd-top">
       <h1>AI 맞춤추천</h1>
-      <p>다섯 가지만 고르면 요금제와 사은품을 보여 드려요</p>
-      <nav class="fd-tabs" aria-label="무엇을 추천받을지 고르기"><a aria-current="page">인터넷</a><a href="water/find.html">정수기</a><a href="recommend/#hubEtc">다른 렌탈</a></nav>
+      <p id="fdSub">다섯 가지만 고르면 요금제와 사은품을 보여 드려요</p>
+      <nav class="fd-tabs" aria-label="무엇을 추천받을지 고르기"><a href="#" data-tab="net" aria-current="page">인터넷</a><a href="water/find.html">정수기</a><a href="#etc" data-tab="etc">다른 렌탈</a></nav>
     </div>
 
     <section class="fd-card" id="fdAsk" aria-live="polite">
@@ -274,6 +286,27 @@ html.fd-loading .dhai-fab{display:none!important}
     </section>
 
     <section class="fd-card" id="fdResult" hidden></section>
+    <section class="fd-card fd-etc" id="hubEtc" hidden aria-labelledby="hubEtcQ">
+      <h2 class="fd-q" id="hubEtcQ">비데·공기청정기 등 다른 가전</h2>
+      <p class="fd-hint">질문 없이 상담원이 요금과 혜택을 맞춰 드려요. 관심 있는 것을 모두 고르세요.</p>
+      <div class="hub-chips" role="group" aria-label="상담받을 품목">
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="공기청정기">공기청정기</button>
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="비데">비데</button>
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="매트리스">매트리스</button>
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="침대·프레임">침대·프레임</button>
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="냉장고">냉장고</button>
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="김치냉장고">김치냉장고</button>
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="세탁기">세탁기</button>
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="건조기">건조기</button>
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="세탁건조기">세탁건조기</button>
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="의류관리기">의류관리기</button>
+        <button type="button" class="hub-chip" aria-pressed="false" data-k="그 밖의 가전">그 밖의 가전</button>
+      </div>
+      <p class="hub-picked" id="hubPicked" aria-live="polite">아직 고르지 않았어요. 골라도 되고, 고르지 않고 바로 상담받아도 돼요.</p>
+      <div class="fd-acts"><button type="button" class="fd-btn sub hub-apply-idle" id="hubApply">무료 상담 신청</button>
+      <div class="fd-cta2"><a class="fd-kk" href="https://pf.kakao.com/_yxgTAs" target="_blank" rel="noopener" id="hubKakao">카톡 상담</a>
+      <a class="fd-tel" href="tel:1600-4670" id="hubTel">전화 상담</a></div></div>
+    </section>
   </div>
 </main>
 
@@ -909,6 +942,96 @@ if(window.wcs && !window.DH_BOT) {
 }
 </script>
 <script src="js/dh-pick.js?v=63"></script>
+<script>
+/* 다른 렌탈 상담은 신청창을 '렌탈'로 열어 둡니다(고르기 화면에서 옮겨 옴). 공용 부품(js/dh-apply.js)은 손대지 않음 */
+window.렌탈신청창열기 = window.렌탈신청창열기 || function () {
+  if (typeof 신청창열기 !== 'function') return;
+  신청창열기();
+  var 인 = document.getElementById('tab-internet');
+  var 렌 = document.getElementById('tab-rental');
+  if (!인 || !렌 || typeof toggleService !== 'function') return;
+  if (!렌.classList.contains('active')) toggleService('rental');
+  if (인.classList.contains('active')) toggleService('internet');
+};
+</script>
+<script>
+/* AI 맞춤추천 첫 화면 — 고른 품목은 카톡 「고른 내용 복사」(공용 부품 dhKakaoResult)와 신청창 요청사항에 함께 실림 */
+(function () {
+  function 통계(이름, 덧) { try { if (window.gtag) window.gtag('event', 이름, 덧 || {}); } catch (e) {} }
+  var 칩 = [].slice.call(document.querySelectorAll('.hub-chip'));
+  if (!칩.length) return;
+  var 글칸 = document.getElementById('hubPicked');
+  function 고른것() { return 칩.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; }).map(function (b) { return b.getAttribute('data-k'); }); }
+  function 새로() {
+    var g = 고른것();
+    글칸.innerHTML = g.length ? '고른 것: <b>' + g.join(' · ') + '</b>' : '아직 고르지 않았어요. 골라도 되고, 고르지 않고 바로 상담받아도 돼요.';
+    /* 12/22 사장님 4번 「시안대로」 — 품목을 고르기 전엔 테두리 단추, 고르면 파란 큰 단추 「N개 무료 상담 신청」 */
+    var 단추 = document.getElementById('hubApply');
+    단추.className = g.length ? 'fd-btn main fd-cta' : 'fd-btn sub hub-apply-idle';
+    단추.textContent = g.length ? g.length + '개 무료 상담 신청' : '무료 상담 신청';
+    if (typeof window.dhKakaoResult === 'function')
+      window.dhKakaoResult('aihub', g.length ? '[AI 맞춤추천 · 상담 요청]\n관심 품목: ' + g.join('·') : '', true);
+  }
+  칩.forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      새로();
+    });
+  });
+  /* 이 탭에서 앞서 고른 품목(카톡 탭 기억 dh_kk_saved.aihub)이 있으면 칩을 되살려 화면·카톡·신청창을 같게 맞춤 */
+  try {
+    var 남김 = (JSON.parse(sessionStorage.getItem('dh_kk_saved') || '{}') || {}).aihub || '';
+    var 앞 = 남김.split('관심 품목: ')[1];
+    if (앞) {
+      앞 = 앞.split('·');
+      칩.forEach(function (b) { if (앞.indexOf(b.getAttribute('data-k')) >= 0) b.setAttribute('aria-pressed', 'true'); });
+      새로();
+    }
+  } catch (e) {}
+  document.getElementById('hubApply').addEventListener('click', function () {
+    var g = 고른것();
+    통계('ai_hub_apply', { n: g.length });
+    if (typeof window.고른제품담기 === 'function')
+      window.고른제품담기([{ 브랜드: 'AI 맞춤추천', 이름: '상담 요청', 조건: g.length ? '관심 품목 ' + g.join('·') : '품목 정하지 않고 상담' }]);
+    if (typeof window.렌탈신청창열기 === 'function') window.렌탈신청창열기();
+    else location.href = 'tel:1600-4670';
+  });
+  document.getElementById('hubKakao').addEventListener('click', function () { 통계('ai_hub_kakao'); });
+  document.getElementById('hubTel').addEventListener('click', function () { 통계('ai_hub_tel'); });
+})();
+</script>
+<script>
+/* 12/31 사장님 「다른 렌탈을 누르면 페이지 이동 말고 이 화면 안에서」 — 인터넷 ↔ 다른 렌탈 탭은 주소를 옮기지 않고 칸만 바꿈.
+   주소 끝 #etc(옛 recommend/#hubEtc 포함)로 들어오면 다른 렌탈 칸부터 보여 줌 */
+(function () {
+  var 탭 = [].slice.call(document.querySelectorAll('.fd-tabs a[data-tab]'));
+  var 묻기 = document.getElementById('fdAsk'), 결과 = document.getElementById('fdResult'), 기타 = document.getElementById('hubEtc'), 소개 = document.getElementById('fdSub');
+  if (!탭.length || !묻기 || !결과 || !기타) return;
+  var 인터넷소개 = 소개 ? 소개.textContent : '';
+  var 결과보임 = null, 앞해시 = '';   /* 인터넷 결과 주소(#r=…)는 다른 렌탈을 봤다가 돌아와도 그대로 살림 — 결과 복사·카톡 번호가 이 주소를 씀 */
+  function 보기(어느, 기록) {
+    var 기타보기 = 어느 === 'etc';
+    if (기타보기 === !기타.hidden) return;
+    if (기타보기) { 결과보임 = !결과.hidden; 묻기.hidden = true; 결과.hidden = true; 기타.hidden = false; }
+    else {
+      기타.hidden = true;
+      if (결과보임) 결과.hidden = false; else 묻기.hidden = false;
+    }
+    탭.forEach(function (a) { if (a.getAttribute('data-tab') === 어느) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (소개) 소개.textContent = 기타보기 ? '비데·공기청정기 등은 질문 없이 상담원이 맞춰 드려요' : 인터넷소개;
+    if (기록) {
+      if (기타보기 && !/^#(etc|hubEtc)$/.test(location.hash)) 앞해시 = location.hash;
+      try { history.replaceState(null, '', location.pathname + location.search + (기타보기 ? '#etc' : 앞해시)); } catch (e) {}
+    }
+    try { if (window.gtag) window.gtag('event', 'finder_tab', { to: 어느 }); } catch (e) {}
+  }
+  탭.forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); 보기(a.getAttribute('data-tab'), true); });
+  });
+  if (/^#(etc|hubEtc)$/.test(location.hash)) 보기('etc', false);
+  window.addEventListener('hashchange', function () { if (/^#(etc|hubEtc)$/.test(location.hash)) 보기('etc', false); else if (!기타.hidden) 보기('net', false); });
+})();
+</script>
 <script src='js/dh-aichat.js?v=21' defer></script>
 </body>
 </html>
