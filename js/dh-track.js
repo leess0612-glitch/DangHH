@@ -374,6 +374,11 @@ function dhKakaoModal(글, 주소, 새창){
 function dhKakao(e, a){
   try{
     dhKakaoSend('-', dhKakaoPick() || '');                /* 광고 분석용 창고에는 상세에서 고른 것까지 모두 */
+    if (a && /^\/(?:index\.html|plans(?:-[a-z]+)?\.html)?$/.test(location.pathname) &&
+        a.hostname === 'pf.kakao.com' && /^\/_yxgTAs(?:\/chat)?\/?$/.test(a.pathname)) {
+      a.pathname = '/_yxgTAs/chat';
+      return;
+    }
     var 복사할 = dhKakaoPick(DH_KK_COPY_SKIP);            /* 손님이 붙여 넣을 글 */
     if(!복사할 || !e || !a) return;                        /* 고른 게 없으면 그대로 카톡으로 */
     e.preventDefault();

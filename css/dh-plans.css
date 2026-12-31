@@ -842,3 +842,8 @@ body, p, li, dd, dt, h1, h2, h3, h4, span, strong, em, b, a, div, label, button,
 /* 셋톱박스 월 요금 표 — 제품 이름을 상세페이지로 잇는 링크 (새 창) 2026-09-14 */
 .know .term-tbl .rn .settop-link{color:var(--primary,#1257C9);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;}
 .know .term-tbl .rn .settop-link:hover{opacity:.82;}
+
+.plan-quote-hint { margin: 12px 0; font-weight: 600; }
+.plan-quote { background: transparent; color: var(--primary, #1257c9); border: 0; padding: 6px 2px; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.plan-quote:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.plan-quote-summary { background: #eff6ff; color: #173c6b; border-radius: 8px; padding: 12px; margin: 0 0 12px; line-height: 1.5; }

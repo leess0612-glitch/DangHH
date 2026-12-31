@@ -118,11 +118,18 @@
         head.innerHTML = prod.html.replace(/class="best"/g, 'class="rc-best"').replace(/class="pname"/g, 'class="rc-name"').replace(/class="ch"/g, 'class="rc-ch"');
         cur.appendChild(head);
         cur._fees = [];
+        cur._rowGifts = [];
         for (var s = 0; s < sp.length; s++) {
           var sd = document.createElement('div'); sd.className = 'rc-speed';
-          var gift = row[3 + s * 2];
+          var giftColumn = 3 + s * 2;
+          var gift = row[giftColumn];
+          var rowGifts = false;
+          for (var next = r + 1; next < g.length && g[next][0] && !g[next][0].first; next++) {
+            if (g[next][giftColumn] && gift && g[next][giftColumn].text !== gift.text) rowGifts = true;
+          }
+          cur._rowGifts.push(rowGifts);
           sd.innerHTML = '<div class="rc-speed-top"><span class="rc-speed-name">' + sp[s] + '</span>' +
-            (gift && gift.text ? '<span class="rc-gift">' + gift.html + '</span>' : '') + '</div><div class="rc-fees"></div>';
+            (!rowGifts && gift && gift.text ? '<span class="rc-gift">' + gift.html + '</span>' : '') + '</div><div class="rc-fees"></div>';
           cur._fees.push(sd.querySelector('.rc-fees'));
           cur.appendChild(sd);
         }
@@ -133,7 +140,14 @@
         for (var s2 = 0; s2 < sp.length; s2++) {
           var fee = row[2 + s2 * 2]; if (!fee) continue;
           var line = document.createElement('div'); line.className = 'rc-fee';
-          line.innerHTML = '<span class="rc-kind">' + kind + '</span><span class="rc-won">' + fee.text + '</span>';
+          line.innerHTML = '<span class="rc-kind">' + kind + '</span><span class="rc-won">' + (/(^|\s)plan-quote-fee(\s|$)/.test(fee.cls) ? fee.html : fee.text) + '</span>';
+          var rowGift = row[3 + s2 * 2];
+          if (cur._rowGifts[s2] && rowGift && rowGift.text !== '—') {
+            var giftLabel = document.createElement('small');
+            giftLabel.textContent = '사은품 ' + rowGift.text;
+            line.querySelector('.rc-kind').appendChild(document.createElement('br'));
+            line.querySelector('.rc-kind').appendChild(giftLabel);
+          }
           if (cur._fees[s2]) cur._fees[s2].appendChild(line);
         }
       }

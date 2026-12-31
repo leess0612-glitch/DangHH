@@ -56,7 +56,7 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
     if (!나) return;
     var s = document.createElement('script');
     s.id = 'dhCallhopeJs';
-    s.src = 나.replace(/[^/]*$/, 'dh-callhope.js?v=7');
+    s.src = 나.replace(/[^/]*$/, 'dh-callhope.js?v=8');
     s.onload = function () { if (document.getElementById('applyOverlay') && window.dh통화칸넣기) window.dh통화칸넣기(); };
     document.head.appendChild(s);
   })();
@@ -344,10 +344,28 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
   /* ───────────────────────────────────────────────────────────
      3) 열고 닫기
      ─────────────────────────────────────────────────────────── */
+  function 인터넷선택() {
+    return 고른서비스.internet && typeof window.DH_APPLY_CALC === 'function' ? window.DH_APPLY_CALC() : '';
+  }
+
+  function 선택표시() {
+    var 글 = 인터넷선택();
+    var 상자 = document.getElementById('planQuoteSummary');
+    if (!글) { if (상자) 상자.remove(); return; }
+    if (!상자) {
+      상자 = document.createElement('p');
+      상자.id = 'planQuoteSummary';
+      상자.className = 'plan-quote-summary';
+      document.getElementById('formContent').prepend(상자);
+    }
+    상자.textContent = '선택한 조건 · ' + 글.replace(/^\[[^\]]+\]\s*/, '');
+  }
+
   function 열기() {
     var 창 = 상자만들기();
     if (!창 || 창.classList.contains('open')) return;
     if (window.dh통화칸넣기) window.dh통화칸넣기();   /* 통화 희망 시간 칸 — 열 때마다 지금 시각으로 목록을 새로 만든다 */
+    선택표시();
     창.classList.add('open');
     창.setAttribute('aria-hidden', 'false');
     document.body.classList.add('apply-open');
@@ -546,6 +564,7 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
     고른서비스[종류] = !고른서비스[종류];
     var 탭 = document.getElementById('tab-' + 종류);
     if (탭) 탭.classList.toggle('active', 고른서비스[종류]);
+    선택표시();
   };
 
   window.요청사항펴기 = function () {
@@ -579,6 +598,7 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
     var name = window.dh이름거르기(document.getElementById('inputName').value);
     var phone = document.getElementById('inputPhone').value.trim();
     var memo = document.getElementById('inputMemo').value.trim();
+    var 선택 = 인터넷선택();
     if (!고른서비스.internet && !고른서비스.rental) { alert('서비스를 하나 이상 선택해주세요.'); return; }
     if (!phone || phone.replace(/\D/g, '').length !== 11) {
       alert('휴대폰 번호 11자리를 정확히 입력해주세요.\n(예: 010-1234-5678)'); return;
@@ -604,7 +624,8 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
       try { 보낼값 = Object.assign(보낼값, dhInflow()); } catch (e) {}
     }
 
-    if (window.dh통화붙이기) 보낼값.memo = window.dh통화붙이기(보낼값.memo);   /* 통화 희망 시간 줄 */
+    if (window.dh통화붙이기) 보낼값.memo = window.dh통화붙이기(보낼값.memo, 선택);
+    else if (선택) 보낼값.memo = 선택 + (memo ? '\n[요청] ' + memo : '');
     dhSend(보낼값, function (문구) { btn.textContent = 문구; }).then(function () {
       document.getElementById('formContent').style.display = 'none';
       document.getElementById('formSuccess').style.display = 'block';
@@ -617,6 +638,7 @@ window.dh시험신청 = window.dh시험신청 || function (이름) { return /테
   };
 
   window.resetForm = function () {
+    if (window.DH_APPLY_CALC) { window.DH_APPLY_CALC = null; 선택표시(); }
     document.getElementById('formContent').style.display = 'block';
     document.getElementById('formSuccess').style.display = 'none';
     document.getElementById('inputName').value = '';

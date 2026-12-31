@@ -247,7 +247,7 @@
     function 결과그리기() {
       if (요금실패) {
         결과칸.innerHTML = '<div class="dhc-res"><div class="l">예상 현금 사은품</div><div class="n" style="font-size:22px">상담 때 바로 알려 드려요</div>' +
-          '<div class="dhc-btns"><button type="button" data-apply>무료 상담 신청</button><a class="kk" href="https://pf.kakao.com/_yxgTAs" data-kakao>카톡 상담</a></div></div>';
+          '<div class="dhc-btns"><button type="button" data-apply>무료 상담 신청</button><a class="kk" href="https://pf.kakao.com/_yxgTAs/chat" data-kakao>카톡 상담</a></div></div>';
         return;
       }
       var 값 = 요금 ? 값구하기(요금, c, 상태) : null;
@@ -261,7 +261,7 @@
         '<div class="l" style="margin-top:8px">예상 현금 사은품</div>' +
         '<div class="n">' + (합 == null ? '…' : '<small>최대</small>' + 합 + '만원') + '</div>' +
         '<div class="p">' + (상태.유심 && !대상아님 ? '+ 유심 지원금 + 추가 비밀지원금' : '+ 추가 비밀지원금') + '</div>' +
-        '<div class="dhc-btns"><button type="button" data-apply>무료 상담 신청</button><a class="kk" href="https://pf.kakao.com/_yxgTAs" data-kakao>카톡 상담</a></div>' +
+        '<div class="dhc-btns"><button type="button" data-apply>무료 상담 신청</button><a class="kk" href="https://pf.kakao.com/_yxgTAs/chat" data-kakao>카톡 상담</a></div>' +
         '<div class="dhc-g">다른 곳이 더 준다면? 차액 120%, 최소 1만원 더</div>' +
         (상태.유심 ? '<div class="s">유심 지원금은 고른 요금제·대수로 상담 때 확정해 드려요</div>' : '') +
         '</div>';
@@ -294,8 +294,8 @@
       if (t.hasAttribute('data-apply')) {
         기록('calc2_apply_' + c);
         if (typeof window.신청창열기 === 'function') {
+          window.DH_APPLY_CALC = 신청줄;
           window.신청창열기();
-          신청감싸기();
           /* 신청창의 유심 체크·렌탈 탭을 계산기에서 고른 대로 맞춘다(첫 화면 계산기와 같은 원칙 — 손님이 직접 누른 것만) */
           if (유심만짐()) { var 유 = document.getElementById('usimCheck'); if (유) 유.checked = !!상태.유심; }
           if (만짐.렌탈) {
@@ -335,7 +335,6 @@
     /* 신청서 — 요청사항 손님 글 뒤에 [계산기] 줄을 붙여 보낸다(dh-pick.js 와 같은 방식, 공용 신청창 파일은 그대로).
        짧게 두고 손님 글 뒤에 붙인다(손님 글이 먼저 남게). */
     function 신청줄() { return Object.keys(만짐).length ? '[계산기] ' + 고른조건() : ''; }
-    신청감싸기();
 
     /* ── 요금제 고르기 창 ── */
     var 거르기 = '전체';
@@ -448,32 +447,6 @@
     그리기();
     요금자료받기().then(function (d) { 요금 = d; 결과그리기(); }).catch(function () { 요금실패 = true; 결과그리기(); });
   }
-
-  /* 신청 보내기를 감싼다 — 보낼 때만 요청사항 칸에 [계산기] 줄을 붙였다가 곧바로 손님 글로 되돌린다 */
-  function 신청감싸기() {
-    if (typeof window.submitForm !== 'function' || window.submitForm.__calc) return;
-    var 옛보내기 = window.submitForm;
-    window.submitForm = function () {
-      var 줄 = '';
-      try { 줄 = window.DH_APPLY_CALC ? window.DH_APPLY_CALC() : ''; } catch (e) {}
-      if (!줄) return 옛보내기.apply(this, arguments);
-      /* 통화 시간 부품(dh-callhope.js)이 있으면 그 결과 맨 아래에 붙인다 — 구글 쪽이 200자에서 뒤를 자르므로 손님 글이 먼저 남게 */
-      var 옛통화 = window.dh통화붙이기;
-      if (typeof 옛통화 === 'function') {
-        window.dh통화붙이기 = function (memo) { var 몸 = 옛통화(memo); return 몸 ? 몸 + '\n' + 줄 : 줄; };
-        try { return 옛보내기.apply(this, arguments); }
-        finally { window.dh통화붙이기 = 옛통화; }
-      }
-      var 칸 = document.getElementById('inputMemo');
-      if (!칸) return 옛보내기.apply(this, arguments);
-      var 원문 = 칸.value;
-      칸.value = (원문.trim() ? 원문.trim() + '\n' : '') + 줄;
-      try { return 옛보내기.apply(this, arguments); }
-      finally { 칸.value = 원문; }
-    };
-    window.submitForm.__calc = true;
-  }
-  window.addEventListener('load', 신청감싸기);
 
   /* 요금표 아래 「+ 핸드폰 유심」 글자 줄 — AI·검색이 읽을 수 있게 화면 파일에 글자로 직접 적어 둔다(숫자 없이).
      여기서는 모양만 입힌다(자바스크립트로 채운 글은 AI 가 못 읽으니 글은 화면 파일에만 둔다). */

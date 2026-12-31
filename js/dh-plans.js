@@ -718,7 +718,7 @@ var 요금자료 = {
   }
   function 감싸기(s) { return String(s); }
 
-  function 표HTML(자료) {
+  function 표HTML(자료, c) {
     var h = '';
 
     /* 결합 방법 안내 */
@@ -739,6 +739,7 @@ var 요금자료 = {
 
     /* 요금·사은품 표 — 업계 표준 형식(속도마다 요금·사은품을 나란히) */
     /* 폰에서만 보이는 안내 — 표 바로 위에 둔다 */
+    h += '<p class="plan-quote-hint">월요금을 누르면 선택한 조건으로 상담을 신청할 수 있어요.</p>';
     h += '<p class="scroll-hint">표를 옆으로 밀면 다른 속도가 보여요</p>';
     h += '<div class="rate-wrap"><div class="table-scroll"><table class="rate two-line">';
     h += '<thead><tr><th class="prod-head" rowspan="2">인터넷 상품</th>' +
@@ -748,7 +749,7 @@ var 요금자료 = {
     자료.속도.forEach(function () { h += '<th class="fee-head">요금</th><th class="gift-head">사은품</th>'; });
     h += '</tr></thead><tbody>';
 
-    자료.상품.forEach(function (p) {
+    자료.상품.forEach(function (p, 상품번호) {
       var 줄수 = p.요금.length;
       /* 줄마다 사은품이 다른 상품(예: 스카이라이프 30% 할인)은 칸을 합치지 않고 줄마다 적는다 */
       var 줄별사은품 = p.요금.some(function (r) { return r.length > 2; });
@@ -762,7 +763,12 @@ var 요금자료 = {
         }
         h += '<th class="kind">' + r[0] + '</th>';
         r[1].forEach(function (v, j) {
-          h += '<td>' + 감싸기(v) + '</td>';
+          if (/^[\d,]+원$/.test(v)) {
+            h += '<td class="plan-quote-fee"><button type="button" class="plan-quote" data-carrier="' + c +
+              '" data-product="' + 상품번호 + '" data-row="' + i + '" data-speed="' + j + '">' + v + '</button></td>';
+          } else {
+            h += '<td>' + 감싸기(v) + '</td>';
+          }
           if (줄별사은품) {
             h += '<td class="gift">' + 사은품글((r[2] || p.사은품)[j]) + '</td>';
           } else if (i === 0) {
@@ -1902,7 +1908,7 @@ var 요금자료 = {
     if (그렸나[c]) return;
     var 자료 = 요금자료[c];
     if (!자료 || !판들[c]) return;
-    판들[c].querySelector('.rate-body').innerHTML = 표HTML(자료);
+    판들[c].querySelector('.rate-body').innerHTML = 표HTML(자료, c);
 
     /* '잠깐!' 상자를 요금표 제목(1/3)보다 위에 둔다 (2026-09-04 사장님 지시) */
     if (자료.넘김1 && !판들[c].querySelector('.gonext.top')) {
@@ -1921,8 +1927,26 @@ var 요금자료 = {
     그렸나[c] = true;
   }
 
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('button.plan-quote');
+    if (!button) return;
+    var data = 요금자료[button.dataset.carrier];
+    var product = data.상품[button.dataset.product];
+    var row = product.요금[button.dataset.row];
+    var speed = Number(button.dataset.speed);
+    var gift = (row[2] || product.사은품)[speed];
+    var parts = [data.탭이름, product.이름, data.속도[speed], row[0], '월 ' + row[1][speed]];
+    if (gift && gift !== '—') parts.push('사은품 ' + gift);
+    window.DH_APPLY_CALC = function () { return '[선택] ' + parts.join(' · '); };
+    window.신청창열기();
+    if (!document.getElementById('tab-internet').classList.contains('active')) window.toggleService('internet');
+  });
+
+  var 이전통신사;
   function 고르기(c, 주소도바꿀까) {
     if (통신사들.indexOf(c) === -1) c = 통신사들[0];
+    if (이전통신사 && 이전통신사 !== c) window.DH_APPLY_CALC = null;
+    이전통신사 = c;
     통신사들.forEach(function (x) {
       var 켬 = (x === c);
       탭들[x].setAttribute('aria-selected', 켬 ? 'true' : 'false');

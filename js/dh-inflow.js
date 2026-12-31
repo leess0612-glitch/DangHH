@@ -666,6 +666,12 @@ global.dhInflowReset = dhInflowReset;
   function 이화면의집(p) {
     if (/\/rental-c\.html$/.test(p) || /\/water-c(\/|$)/.test(p)) return 'coway';
     if (/\/rental\.html$/.test(p)) return 'rental';
+    // 종합 렌탈 페이지를 거치던 현금지원 광고는 전용 요금표에서도 같은 상품 범위를 쓴다.
+    if (/^\/water\/(?:index\.html)?$/.test(p)) {
+      var params = new URLSearchParams(global.location.search);
+      if (params.get('utm_source') === 'chatgpt' && params.get('utm_medium') === 'paid' &&
+          params.get('utm_campaign') === 'water_consult') return 'rental';
+    }
     /* 2026-09-21 — 맨 위 주소의 index.html 만 첫 화면입니다. 예전 /\/index\.html$/ 은 settop/x/index.html 처럼
        하위 폴더 index.html 로 직접 열면 코웨이 문 기억을 「첫 화면」으로 바꿔 버렸습니다(검사 중 발견). */
     if (/^\/index\.html$/.test(p) || /^\/?$/.test(p)) return 'index';
