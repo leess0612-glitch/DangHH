@@ -34,6 +34,15 @@
     w.DH_INSIDE_READY = typeof Promise === 'function' ? Promise.resolve(!!w.DH_INSIDE) : null;   /* 로봇·이미 아는 창·시험본: 묻지 않는다 */
     return;
   }
+  /* 화면 맨 아래에 직접 넣어 둔 네이버 방문 줄(if(window.wcs && !window.DH_BOT) wcs_do();)도 답을 받은 뒤에 나가게 한다.
+     네이버 스크립트가 window.wcs_do = … 로 함수를 넣는 순간을 가로채, 부르면 답을 기다렸다가 회사가 아닐 때만 진짜 함수를 부른다. */
+  try{
+    var 진짜 = null;
+    var 기다려부름 = function(){ var 이것 = this, 값 = arguments; w.DH_INSIDE_READY.then(function(){ if(!w.DH_BOT && 진짜) 진짜.apply(이것, 값); }); };
+    Object.defineProperty(w, 'wcs_do', { configurable: true, enumerable: true,
+      get: function(){ return 진짜 ? 기다려부름 : undefined; },
+      set: function(f){ 진짜 = typeof f === 'function' ? f : null; } });
+  }catch(e){}
   w.DH_INSIDE_READY = new Promise(function(끝){
     var 끝남 = false;
     function 마침(v){ if(끝남) return; 끝남 = true; 끝(v); }
