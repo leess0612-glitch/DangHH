@@ -52,7 +52,10 @@ var 매체이름 = {
   instagram:'인스타', facebook:'페이스북', threads:'스레드',
   youtube:'유튜브', tiktok:'틱톡', band:'밴드',
   kakao:'카카오', daangn:'당근', tistory:'티스토리',
-  x:'엑스', twitter:'엑스', linkedin:'링크드인', pinterest:'핀터레스트', line:'라인'
+  x:'엑스', twitter:'엑스', linkedin:'링크드인', pinterest:'핀터레스트', line:'라인',
+  /* 2026-12-31 : 메타 광고 주소의 utm_source={{site_source_name}} 가 실제로 나간 앱을 짧게 넣는다
+     (fb 페이스북 · ig 인스타 · msg 메신저 · an 오디언스 네트워크). 광고 하나가 페북·인스타에 함께 나가도 갈라 적는다 */
+  fb:'페이스북', ig:'인스타', msg:'메신저', an:'오디언스 네트워크'
 };
 
 /* -- 이름표 2 : 방식 (어떤 형태의 광고·링크인가) ------------------ */
