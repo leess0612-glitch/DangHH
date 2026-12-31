@@ -62,7 +62,7 @@ function dhNaver(종류){
     dhAds('lead_submit');
   }
   try{
-    if(!DH_NAVER_ID || !window.wcs || typeof wcs.trans !== 'function') return;
+    if(window.DH_BOT || !DH_NAVER_ID || !window.wcs || typeof wcs.trans !== 'function') return;   /* DH_BOT = 로봇 또는 회사 아이피(12/31) */
     if(!window.wcs_add) window.wcs_add = {};
     wcs_add['wa'] = DH_NAVER_ID;
     var _conv = {};
@@ -170,8 +170,9 @@ function dhTrack(action, opts){
 }
 
 /* 네이버 스크립트는 ID가 채워졌을 때만 불러옴 */
-(function(){
-  if(!DH_NAVER_ID) return;
+/* 12/31 회사 아이피 제외 — 회사인지 답(js/dh-meta.js 의 DH_INSIDE_READY)을 받은 뒤 불러온다 */
+(window.DH_INSIDE_READY || { then: function(f){ f(); } }).then(function(){
+  if(!DH_NAVER_ID || window.DH_BOT) return;
   var s=document.createElement('script'); s.async=true; s.src='//wcs.naver.net/wcslog.js';
   s.onload=function(){
     try{
@@ -183,7 +184,7 @@ function dhTrack(action, opts){
     }catch(e){}
   };
   document.head.appendChild(s);
-})();
+});
 
 /* 전화·카카오 링크 클릭 자동 감지 (버튼이 몇 개든 자동으로 잡힘) */
 document.addEventListener('click', function(e){
@@ -416,8 +417,10 @@ function dhKakao(e, a){
       clarity('set', 'dh_page', window.DH_PAGE || location.pathname);
     }catch(e){}
   }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', 붙이기);
-  else 붙이기();
+  /* 12/31 회사 아이피면 붙이지 않는다 — 회사인지 답을 받은 뒤 붙인다 */
+  function 때되면(){ (window.DH_INSIDE_READY || { then: function(f){ f(); } }).then(붙이기); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', 때되면);
+  else 때되면();
 })();
 
 /* 긁기 살피기 (2026-12-22 사장님 「크롤링 추적 최대한 완벽하게」) — 화면이 열릴 때마다 AI 상담 다리(/v)에 「화면 하나 봄」만 한 번 알린다.
@@ -478,6 +481,7 @@ function dhKakao(e, a){
   }
 
   window.dhChatGPTContactClick = function (action) {
+    if (window.DH_BOT) return;   /* 회사 아이피(12/31) */
     if (action !== 'kakao_click' && action !== 'phone_click') return;
     try {
       initialize();
@@ -487,7 +491,7 @@ function dhKakao(e, a){
   };
 
   window.dhChatGPTConfirmed = function (requestId, isTest) {
-    if (isTest || !requestId || sent.has(requestId)) return;
+    if (isTest || window.DH_BOT || !requestId || sent.has(requestId)) return;   /* DH_BOT = 회사 아이피 포함(12/31) */
     try {
       initialize();
       window.oaiq('measure', 'lead_created', { type: 'customer_action' },
