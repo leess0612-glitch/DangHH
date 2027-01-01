@@ -47,7 +47,7 @@
      코웨이 쪽을 뺍니다. 후기 사진 띠의 코웨이 정수기 사진(rband-39·44·45)도 같은 날 뺐습니다. */
   function 보일고지() {
     var 렌탈문정수기 = false;   /* 렌탈 화면에서 넘어온 손님의 정수기 화면(js/dh-nocash.js 맨 위와 같은 규칙) */
-    try { 렌탈문정수기 = sessionStorage.getItem('dh_door') === 'rental' && /\/water\//.test(location.pathname || ''); } catch (e) {}
+    try { 렌탈문정수기 = sessionStorage.getItem('dh_door') === 'rental' && /\/water\/|\/internet-find(\.html)?$/.test(location.pathname || ''); } catch (e) {}   /* 12/31 맞춤추천 화면(정수기 칸 포함)도 */
     if (!렌탈문정수기 && !/^\/rental(\.html)?$/.test(location.pathname || '')) return 고지;
     return 고지.filter(function (s) { return s.indexOf('코웨이') < 0; });
   }
@@ -186,7 +186,7 @@
      발바닥 부품은 거의 모든 화면이 부르므로, 여기서 AI 상담 부품(dh-aichat.js)을 같이 불러옵니다.
      화면에 이미 dh-aichat.js 줄이 있으면 그 줄이 그대로 쓰이고(두 번 뜨지 않음), 다른 화면 안에 끼워진 화면(iframe)에서는 띄우지 않습니다.
      AI 상담 판을 올릴 때는 아래 AI판 숫자도 같이 올립니다. */
-  var AI판 = '21';
+  var AI판 = '23';
   var 나 = document.currentScript && document.currentScript.src;
   function AI상담붙이기() {
     try {

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://danghh.com/internet-find.html">
+<title>AI 맞춤추천 | 당현함</title>
+<!-- 2026-12-31 정수기 찾기를 AI 맞춤추천 한 화면(인터넷·정수기·다른 렌탈)의 「정수기」 칸으로 옮김.
+     옛 주소(광고·글·즐겨찾기·코웨이 문의 water-c 판)로 오면 그 칸으로 넘김. 옛 결과 주소 #r=… 는 #w=… 로.
+     처음 들어온 곳(검색·글·광고)은 창 기억(dh_fwd_ref)으로 넘겨 출처가 「우리 화면」으로 바뀌지 않게 -->
+<script>/* 코웨이 판 주소로 왔으면 코웨이 문을 먼저 기억(새 탭·받은 링크로 열어도 홈·메뉴가 코웨이 전용으로, 화면은 혜택 말투로) */
+try{sessionStorage.setItem('dh_door','coway');}catch(e){}
+try{sessionStorage.setItem('dh_fwd_ref',JSON.stringify({r:document.referrer||'',t:Date.now()}));}catch(e){}
+location.replace('../internet-find.html' + location.search + (/^#r=[a-z.]+$/.test(location.hash) ? '#w=' + location.hash.slice(3) : '#water'));</script>
+<noscript><meta http-equiv="refresh" content="0; url=../internet-find.html#water"></noscript>
+</head>
+<body><p><a href="../internet-find.html#water">AI 맞춤추천으로 이동</a></p></body>
+</html>

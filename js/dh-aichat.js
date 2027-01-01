@@ -658,10 +658,10 @@
     var r = el.getBoundingClientRect();
     return r.width > 0 && r.height > 0;
   }
-  /* 「AI 맞춤추천」 — 12/31 고르기 화면(recommend/)을 없애고 화면에 맞는 찾기로 바로. 인터넷 찾기·정수기 찾기 안에서는 띄우지 않음(위 탭이 있음) */
+  /* 「AI 맞춤추천」 — 12/31 맞춤추천은 한 화면(internet-find.html, 탭 인터넷·정수기·다른 렌탈). 화면에 맞는 칸부터 열림. 맞춤추천 화면 안에서는 띄우지 않음(위 탭이 있음) */
   var 찾기주소 = 뿌리 + (function (길) {
     if (/\/guide\/internet-/.test(길)) return 'internet-find.html';   /* 인터넷+정수기 결합 글 등은 인터넷 */
-    if (/water|purifier/i.test(길) || /^\/rental(-[a-z]+)?(\.html)?$/.test(길)) return 'water/find.html';   /* 정수기렌탈 첫 화면(rental.html·rental-c.html)도 정수기 */
+    if (/water|purifier/i.test(길) || /^\/rental(-[a-z]+)?(\.html)?$/.test(길)) return 'internet-find.html#water';   /* 정수기 화면·정수기 글·정수기 전용·코웨이 전용은 맞춤추천의 정수기 칸부터 */
     if (/\/appliance\/|rental|subscription|bidet|clothing|coffee|humidifier|massage|mattress|refrigerator|robot-vacuum|washer|as-visit/i.test(길)) return 'internet-find.html#etc';
     return 'internet-find.html';
   })(location.pathname);
@@ -763,7 +763,24 @@
     if (자리 !== 'stack' && 뭉치 && 뭉치.접기) 뭉치.접기();
     if (자리 !== 지난자리) { 뿌리칸.setAttribute('data-dhai-mode', 자리); 지난자리 = 자리; }
   }
+  /* 2027-01-01 — 혜택 말투로 바꾸는 동안(js/dh-nocash.js, 최대 2.5초) 본문 전체가 감춰져(body visibility:hidden) 모든 부품이 「안 보임」으로 재짐.
+     그때 잰 값이 기억돼 코웨이 문 맞춤추천에서 「+」가 안 생기고 띠 높이도 0 이었음 → 감춤 중에는 재지 않고, 풀리면 곧바로 한 번 잼 */
+  var 감춤기다림 = false;
+  function 감춤중() {
+    if (!document.getElementById('dh-nocash-wait')) return false;
+    if (!감춤기다림) {
+      감춤기다림 = true;
+      (function 살피기() {
+        if (document.getElementById('dh-nocash-wait')) { setTimeout(살피기, 80); return; }
+        감춤기다림 = false;
+        try { 띠찾기(); } catch (e) {}
+        아래띠맞추기();
+      })();
+    }
+    return true;
+  }
   function 아래띠맞추기() {
+    if (감춤중()) return;
     try { 자리정하기(); } catch (e) { /* 자리 고르기가 안 돼도 따로 뜨는 단추는 그대로 */ }
     var 높이 = 0, 띠만 = 0, 폭 = window.innerWidth, 키 = window.innerHeight;   /* 높이: 단추가 피할 것 전부 · 띠만: 대화창이 피할 가로 띠만 */
     var 볼것 = Array.prototype.slice.call(document.querySelectorAll(비킬것));
