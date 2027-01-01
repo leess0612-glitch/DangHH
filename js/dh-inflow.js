@@ -114,6 +114,7 @@ var 넘어온곳 = [
   ['daangn.',       '당근',              'daangn'],
   ['linkstory.',    '링크스토리',        'linkstory'],
   ['chatgpt.',      'ChatGPT',           'chatgpt'],
+  ['openai.',       'ChatGPT',           'chatgpt'],   /* 2027-01-01 안드로이드 지피티 앱이 보내는 android-app://com.openai.chatgpt */
   ['gemini.',       '제미나이',          'gemini'],
   ['perplexity.',   '퍼플렉시티',        'perplexity'],
   ['x.com',         '엑스',              'x'],
@@ -491,11 +492,60 @@ function 지금판단() {
     return;
   }
 
-  if (불러오기()) return;
+  /* ★2027-01-01 : 출처가 비어 온 손님 중 AI 대화 앱(챗지피티 등)에서 온 흔적이 있으면 「AI 추정」으로 따로 적는다.
+     사장님 「직접방문으로 잡히는 지피티 손님 구별하게 고쳐」 — 12/17부터 지피티 유입이 줄고 직접방문이 두 배가 됨.
+     지피티가 링크에서 출처(referrer)와 꼬리표를 빼고 보내는 일이 있어(10월 GPT-6 때 보고), 그 손님이 「직접방문」에 섞였다.
+     흔적이 없으면 예전과 똑같이 굴러간다. */
+  var ai = AI흔적();
+  var 예전 = 불러오기();
+  /* 1/1 검수: 추정이라 확실한 기록(광고·검색 등)은 덮지 않는다 — 기록이 없거나 직접방문일 때만 */
+  if (ai && (!예전 || 예전.source === '(direct)')) {
+    저장하기({
+      summary : 'AI 추정 (' + ai + ')', source: 'ai-guess',
+      campaign: '', detail: '', page: location.pathname || '/'
+    });
+    AI추정알림(ai);
+    return;
+  }
+
+  if (예전) return;
   저장하기({
     summary : '직접방문', source: '(direct)',
     campaign: '', detail: '', page: location.pathname || '/'
   });
+}
+
+/* -- AI 대화 앱에서 온 흔적 찾기 (2027-01-01) -----------------------
+   출처·꼬리표가 둘 다 없을 때만 부른다. 돌려주는 값: '' = 흔적 없음
+     '글귀링크'  : 주소 끝에 #:~:text= (본문 글귀로 바로 가는 꼬리)가 붙어 왔다.
+                   AI 대화 앱이 인용 링크에 붙인다. 브라우저가 주소창에서는 지우지만
+                   화면 열림 기록(performance navigation)에는 남는다 — 1/1 실측: 크롬·엣지 잡힘(웨일·삼성 인터넷도 같은 엔진),
+                   아이폰 사파리·파이어폭스는 못 재 봄. 사람이 문자·메일로 보낸 글귀 강조 링크도 섞일 수 있어 「추정」.
+                   구글 검색 요약도 이 꼬리를 붙이지만 그때는 구글 출처가 같이 와서 여기까지 오지 않는다.
+     (브라우저 이름으로 가르는 것은 1/1 검수에서 뺌 — 그 브라우저로 주소를 직접 쳐도 AI 로 세어져서)
+   ■ 한계: 꼬리 없이 연 지피티 손님, 사파리처럼 기록에 꼬리를 안 남기는 브라우저는 여전히 직접방문으로 남는다. */
+function AI흔적() {
+  try {
+    /* 1/1 검수: 카톡·네이버·인스타·페북·밴드·라인·다음·구글 앱 안 브라우저는 출처를 안 보내는 일이 잦고,
+       사람이 복사한 「글귀 강조 링크」를 친구에게 보내 여는 곳이라 AI 로 보지 않는다(예전처럼 직접방문) */
+    if (/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|BAND\/|Line\/|DaumApps|GSA\//i.test(navigator.userAgent || '')) return '';
+    var 열림 = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (열림 && 열림.type === 'navigate' && String(열림.name || '').indexOf('#:~:text=') > -1) return '글귀링크';
+  } catch (e) {}
+  return '';
+}
+/* 구글 통계에도 한 번 남긴다(이벤트 ai_guess, 방법 ai_way) — 통계 장치가 늦게 뜰 수 있어 5초까지 기다림 */
+function AI추정알림(방법) {
+  var 남은 = 10;
+  (function 보내기() {
+    try {
+      if (typeof global.gtag === 'function') {
+        global.gtag('event', 'ai_guess', { ai_way: 방법, dh_page: global.DH_PAGE || '' });
+        return;
+      }
+    } catch (e) { return; }
+    if (--남은 > 0) global.setTimeout(보내기, 500);
+  })();
 }
 
 /* 마지막 받침 : 클릭 기록 장치(dh-track.js)가 창 저장소(sessionStorage)에 둔 SNS 꼬리표(dh_sns).
